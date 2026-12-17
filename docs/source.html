@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Running from source | MonoLog Vault</title>
+  <meta name="description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:title" content="Running from source | MonoLog Vault">
+  <meta property="og:description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://monologvault.org/docs/source.html">
+  <meta property="og:image" content="https://monologvault.org/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+  <div class="metabar">
+    <span>Encrypted vaults &middot; peer-to-peer sync &middot; post-quantum cryptography</span>
+    <span><a href="https://github.com/Monologvault/monolog">Source code</a><a href="/security/#reporting">Report a vulnerability</a><a href="/about/#contact">Contact</a></span>
+  </div>
+  <div class="masthead">
+    <a href="/"><img src="/assets/logo-64.png" width="64" height="64" alt="MonoLog Vault logo"></a>
+    <div>
+      <a class="title" href="/">MonoLog Vault</a>
+      <div class="motto">Your files, on your devices, encrypted. No server. No account.</div>
+    </div>
+    <div class="release">Latest: <b>0.1.0 Preview</b><br>Released 13 December 2026<br><a href="/downloads/">Downloads &raquo;</a></div>
+  </div>
+  <ul class="mainnav">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/downloads/">Downloads</a></li>
+    <li><a href="/docs/" class="on">Documentation</a></li>
+    <li><a href="/security/">Security</a></li>
+    <li><a href="/license/">License</a></li>
+    <li><a href="/news/">News</a></li>
+  </ul>
+  <div class="crumbs"><a href="/">Home</a> &raquo; <a href="/docs/">Documentation</a> &raquo; Running from source</div>
+  <div class="body">
+    <div class="content" id="content">
+
+      <h1>Running from source</h1>
+      <div class="toc"><b>Contents</b><ol>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#liboqs">Building liboqs</a></li>
+        <li><a href="#install">Installing MonoLog Vault</a></li>
+        <li><a href="#run">Running</a></li>
+        <li><a href="#build">Building the packaged app</a></li>
+        <li><a href="#layout">Repository layout</a></li></ol></div>
+
+      <h2 id="requirements">1. Requirements</h2>
+      <ul>
+        <li>Python 3.10 or newer (developed on 3.11)</li>
+        <li>Git, CMake and a C compiler (Visual Studio Build Tools on Windows, Xcode command-line tools on macOS,
+          <code>build-essential</code> on Debian/Ubuntu)</li>
+      </ul>
+
+      <h2 id="liboqs">2. Building liboqs</h2>
+      <p><code>liboqs-python</code> is only a binding: it needs the liboqs shared library. Build it once:</p>
+<pre><code>git clone --depth 1 --branch 0.15.0 https://github.com/open-quantum-safe/liboqs
+cmake -S liboqs -B liboqs/build -DBUILD_SHARED_LIBS=ON -DOQS_USE_OPENSSL=OFF -DOQS_BUILD_ONLY_LIB=ON
+cmake --build liboqs/build --config Release</code></pre>
+      <p>Then put the folder containing <code>oqs.dll</code>, <code>liboqs.so</code> or <code>liboqs.dylib</code>
+        on <code>PATH</code> (Windows), or set <code>OQS_INSTALL_PATH</code> to the install prefix. If
+        <code>liboqs-python</code> finds nothing, it tries to download and build liboqs by itself.
+        liboqs 0.14 and 0.15 interoperate.</p>
+
+      <h2 id="install">3. Installing MonoLog Vault</h2>
+<pre><code>git clone https://github.com/Monologvault/monolog.git
+cd monolog
+python -m venv .venv
+.venv\Scripts\activate                # Windows
+# source .venv/bin/activate           # macOS / Linux
+pip install -r requirements.txt       # pinned, tested versions
+pip install -e . --no-deps            # makes the monolog package importable</code></pre>
+      <div class="notice red"><b>Never run <code>pip install oqs</code>.</b> A PyPI package named
+        <code>oqs</code> exists, but it is unrelated, and it overwrites liboqs-python's files.</div>
+
+      <h2 id="run">4. Running</h2>
+<pre><code>python -m monolog          # desktop app   (or: monolog)
+python -m monolog.cli      # command line  (or: monolog-cli)</code></pre>
+      <p>From a source checkout, both keep their working files (<code>Vaults/</code>) in the
+        repository folder, which Git ignores. Sync ledgers always go to the per-user app data folder
+        (<code>MONOLOG_LEDGER_DIR</code> overrides it). The installed app uses <code>~/MonoLog</code> instead.
+        <code>MONOLOG_HOME</code> overrides either.</p>
+
+      <h2 id="build">5. Building the packaged app</h2>
+<pre><code>pip install -r requirements-dev.txt          # PyInstaller and Pillow
+winget install JRSoftware.InnoSetup          # Windows only, for the installer
+python packaging/build.py                    # --no-installer to skip the Setup.exe</code></pre>
+      <p>This builds a standalone app with PyInstaller into <code>dist/windows</code>, <code>dist/linux</code>
+        or <code>dist/macos</code> (plus a zip or tar.gz). On Windows it then wraps that folder with Inno
+        Setup into <code>MonoLog-Setup-&lt;version&gt;-preview.exe</code> and writes <code>SHA256SUMS.txt</code>.</p>
+      <ul>
+        <li>The build bundles the liboqs library of the build machine and generates
+          <code>THIRD_PARTY_NOTICES.md</code>, which needs the liboqs source of the same version. Set
+          <code>MONOLOG_LIBOQS_SRC</code> to it if the build cannot find it.</li>
+        <li>PyInstaller cannot cross-compile: build once on each system and processor type.</li>
+        <li>The version number lives in one place, <code>src/monolog/__init__.py</code>.</li>
+      </ul>
+
+      <h2 id="layout">6. Repository layout</h2>
+<pre><code>LICENSE.md               PolyForm Noncommercial 1.0.0, with the commercial-licensing contact
+PREVIEW_TERMS.md         Experimental Preview Terms and Conditions
+THIRD_PARTY_NOTICES.md   Licenses of everything bundled in the app
+SECURITY.md              Reporting vulnerabilities, known issues, memory limitations
+CONTRIBUTING.md          How to help
+src/monolog/             The Python package
+  cli.py                 Command-line app
+  gui/                   Desktop app (PySide6)
+  crypto_core/ daemons/ network/ orchestrator/ system/ vaultmap/   Backend
+packaging/               PyInstaller spec, build script, Inno Setup installer
+benchmarks/              Sync and raw-TCP benchmarks and their results
+docs/                    Guidebook, network specification, security review, release notes
+legacy/                  Earlier command-line apps, kept for reference</code></pre>
+
+    </div>
+    <div class="sidebar">
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="/docs/">Contents</a></li>
+        <li><a href="/docs/guide.html">User guide</a></li>
+        <li><a href="/docs/sync.html">Syncing devices</a></li>
+        <li><a href="/docs/architecture.html">Architecture</a></li>
+        <li><a href="/docs/source.html">Running from source</a></li>
+        <li><a href="/docs/benchmarks.html">Benchmarks</a></li>
+        <li><a href="/docs/faq.html">FAQ</a></li>
+      </ul>
+      <h4>Papers &amp; specifications</h4>
+      <ul>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/MonoLog_Guidebook_v7.0.pdf">MonoLog Guidebook v7.0</a> (PDF)</li>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/Network-Specification-v4.0.txt">Network Specification v4.0</a></li>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/A%20Decentralized%20File%20Synchronization%20Architecture%20with%20Post-Quantum%20Cryptography%20and%20Append-Only%20Storage.md">Architecture paper</a></li>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/SECURITY_REVIEW.md">Security review</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="map">
+      <div><h4>About</h4><ul>
+        <li><a href="/about/">What it is</a></li>
+        <li><a href="/about/#features">Features</a></li>
+        <li><a href="/about/#status">Project status</a></li>
+        <li><a href="/about/#contact">Contact</a></li></ul></div>
+      <div><h4>Downloads</h4><ul>
+        <li><a href="/downloads/">All downloads</a></li>
+        <li><a href="/downloads/windows/">Windows</a></li>
+        <li><a href="/downloads/linux/">Linux</a></li>
+        <li><a href="/downloads/macos/">macOS</a></li></ul></div>
+      <div><h4>Documentation</h4><ul>
+        <li><a href="/docs/guide.html">User guide</a></li>
+        <li><a href="/docs/sync.html">Syncing devices</a></li>
+        <li><a href="/docs/architecture.html">Architecture</a></li>
+        <li><a href="/docs/source.html">Running from source</a></li>
+        <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
+      <div><h4>Security &amp; legal</h4><ul>
+        <li><a href="/security/">Security policy</a></li>
+        <li><a href="/security/#known-issues">Known issues</a></li>
+        <li><a href="/license/">License</a></li>
+        <li><a href="/license/#preview-terms">Preview terms</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
+        <li><a href="/news/">News</a></li></ul></div>
+    </div>
+    <div class="legal">Copyright &copy; 2026 MonoLog Vault. Source-available under the
+      <a href="/license/">PolyForm Noncommercial License 1.0.0</a>.
+      This site uses no cookies, analytics or trackers.</div>
+  </div>
+</div>
+</body>
+</html>

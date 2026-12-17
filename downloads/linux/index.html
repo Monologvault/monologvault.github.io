@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux downloads | MonoLog Vault</title>
+  <meta name="description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:title" content="Linux downloads | MonoLog Vault">
+  <meta property="og:description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://monologvault.org/downloads/linux/">
+  <meta property="og:image" content="https://monologvault.org/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+  <div class="metabar">
+    <span>Encrypted vaults &middot; peer-to-peer sync &middot; post-quantum cryptography</span>
+    <span><a href="https://github.com/Monologvault/monolog">Source code</a><a href="/security/#reporting">Report a vulnerability</a><a href="/about/#contact">Contact</a></span>
+  </div>
+  <div class="masthead">
+    <a href="/"><img src="/assets/logo-64.png" width="64" height="64" alt="MonoLog Vault logo"></a>
+    <div>
+      <a class="title" href="/">MonoLog Vault</a>
+      <div class="motto">Your files, on your devices, encrypted. No server. No account.</div>
+    </div>
+    <div class="release">Latest: <b>0.1.0 Preview</b><br>Released 13 December 2026<br><a href="/downloads/">Downloads &raquo;</a></div>
+  </div>
+  <ul class="mainnav">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/downloads/" class="on">Downloads</a></li>
+    <li><a href="/docs/">Documentation</a></li>
+    <li><a href="/security/">Security</a></li>
+    <li><a href="/license/">License</a></li>
+    <li><a href="/news/">News</a></li>
+  </ul>
+  <div class="crumbs"><a href="/">Home</a> &raquo; <a href="/downloads/">Downloads</a> &raquo; Linux</div>
+  <div class="body">
+    <div class="content" id="content">
+
+      <h1>MonoLog Vault for Linux</h1>
+      <div class="notice blue"><b>No packaged build yet.</b> The packaged app is built with
+        PyInstaller, which has to run on the system it builds for. Until a Linux build is made,
+        run MonoLog Vault from its source code. It works the same.</div>
+      <h2>0.1.0 Preview &mdash; 13 December 2026</h2>
+      <table class="data">
+        <tr><th>Download</th><th>Architecture</th><th>Status</th></tr>
+        <tr><td>Linux app (tar.gz)</td><td>x86-64</td><td class="na">Not available yet</td></tr>
+        <tr><td>Linux app (tar.gz)</td><td>ARM64 (aarch64)</td><td class="na">Not available yet</td></tr>
+        <tr><td><a href="https://github.com/Monologvault/monolog">Source code</a></td><td>any</td><td>Available</td></tr>
+      </table>
+
+      <h2>Run from source on Linux</h2>
+      <p>You need Python 3.10 or newer, Git, CMake and a C compiler. On Debian or Ubuntu:</p>
+<pre><code>sudo apt install python3 python3-venv git cmake build-essential</code></pre>
+      <p>Build liboqs once (the post-quantum library):</p>
+<pre><code>git clone --depth 1 --branch 0.15.0 https://github.com/open-quantum-safe/liboqs
+cmake -S liboqs -B liboqs/build -DBUILD_SHARED_LIBS=ON -DOQS_USE_OPENSSL=OFF -DOQS_BUILD_ONLY_LIB=ON
+cmake --build liboqs/build --config Release
+sudo cmake --install liboqs/build</code></pre>
+      <p>Then get MonoLog Vault and start it:</p>
+<pre><code>git clone https://github.com/Monologvault/monolog.git
+cd monolog
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e . --no-deps
+python -m monolog          # desktop app
+python -m monolog.cli      # command line</code></pre>
+      <ul>
+        <li>Never run <code>pip install oqs</code>: that is an unrelated package and it breaks
+          <code>liboqs-python</code>.</li>
+        <li>The device identity key is stored through Secret Service (GNOME Keyring or KWallet), so a
+          keyring daemon must be running.</li>
+        <li>Allow incoming connections on TCP port 65432 and mDNS (UDP 5353) in your firewall if you want to sync.</li>
+        <li><b>Known issue H8:</b> on Linux, the vault lock file does not stop a second process from
+          opening the same vault. Run only one copy of MonoLog per vault.</li>
+      </ul>
+      <p>More detail: <a href="/docs/source.html">Running from source</a>.</p>
+
+    </div>
+    <div class="sidebar">
+      <h4>Downloads</h4>
+      <ul>
+        <li><a href="/downloads/">All downloads</a></li>
+        <li><a href="/downloads/windows/">Windows</a></li>
+        <li><a href="/downloads/linux/">Linux</a></li>
+        <li><a href="/downloads/macos/">macOS</a></li>
+        <li><a href="/downloads/#verify">Verifying a download</a></li>
+        <li><a href="https://github.com/Monologvault/monolog">Source code</a></li>
+      </ul>
+      <div class="box"><b>Latest release</b><br>0.1.0 Preview<br>13 December 2026<br>
+        <a href="https://github.com/Monologvault/monolog/blob/main/docs/release-notes/0.1.0-preview.md">Release notes</a></div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="map">
+      <div><h4>About</h4><ul>
+        <li><a href="/about/">What it is</a></li>
+        <li><a href="/about/#features">Features</a></li>
+        <li><a href="/about/#status">Project status</a></li>
+        <li><a href="/about/#contact">Contact</a></li></ul></div>
+      <div><h4>Downloads</h4><ul>
+        <li><a href="/downloads/">All downloads</a></li>
+        <li><a href="/downloads/windows/">Windows</a></li>
+        <li><a href="/downloads/linux/">Linux</a></li>
+        <li><a href="/downloads/macos/">macOS</a></li></ul></div>
+      <div><h4>Documentation</h4><ul>
+        <li><a href="/docs/guide.html">User guide</a></li>
+        <li><a href="/docs/sync.html">Syncing devices</a></li>
+        <li><a href="/docs/architecture.html">Architecture</a></li>
+        <li><a href="/docs/source.html">Running from source</a></li>
+        <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
+      <div><h4>Security &amp; legal</h4><ul>
+        <li><a href="/security/">Security policy</a></li>
+        <li><a href="/security/#known-issues">Known issues</a></li>
+        <li><a href="/license/">License</a></li>
+        <li><a href="/license/#preview-terms">Preview terms</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
+        <li><a href="/news/">News</a></li></ul></div>
+    </div>
+    <div class="legal">Copyright &copy; 2026 MonoLog Vault. Source-available under the
+      <a href="/license/">PolyForm Noncommercial License 1.0.0</a>.
+      This site uses no cookies, analytics or trackers.</div>
+  </div>
+</div>
+</body>
+</html>

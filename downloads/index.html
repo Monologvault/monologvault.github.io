@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downloads | MonoLog Vault</title>
+  <meta name="description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:title" content="Downloads | MonoLog Vault">
+  <meta property="og:description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://monologvault.org/downloads/">
+  <meta property="og:image" content="https://monologvault.org/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+  <div class="metabar">
+    <span>Encrypted vaults &middot; peer-to-peer sync &middot; post-quantum cryptography</span>
+    <span><a href="https://github.com/Monologvault/monolog">Source code</a><a href="/security/#reporting">Report a vulnerability</a><a href="/about/#contact">Contact</a></span>
+  </div>
+  <div class="masthead">
+    <a href="/"><img src="/assets/logo-64.png" width="64" height="64" alt="MonoLog Vault logo"></a>
+    <div>
+      <a class="title" href="/">MonoLog Vault</a>
+      <div class="motto">Your files, on your devices, encrypted. No server. No account.</div>
+    </div>
+    <div class="release">Latest: <b>0.1.0 Preview</b><br>Released 13 December 2026<br><a href="/downloads/">Downloads &raquo;</a></div>
+  </div>
+  <ul class="mainnav">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/downloads/" class="on">Downloads</a></li>
+    <li><a href="/docs/">Documentation</a></li>
+    <li><a href="/security/">Security</a></li>
+    <li><a href="/license/">License</a></li>
+    <li><a href="/news/">News</a></li>
+  </ul>
+  <div class="crumbs"><a href="/">Home</a> &raquo; Downloads</div>
+  <div class="body">
+    <div class="content" id="content">
+
+      <h1>Download MonoLog Vault</h1>
+      <table class="data" style="width:auto">
+        <tr><th>Latest version</th><td><b>0.1.0 Preview</b> (experimental)</td></tr>
+        <tr><th>Released</th><td>13 December 2026</td></tr>
+        <tr><th>Release notes</th><td><a href="https://github.com/Monologvault/monolog/blob/main/docs/release-notes/0.1.0-preview.md">0.1.0 Preview</a></td></tr>
+        <tr><th>Source code</th><td><a href="https://github.com/Monologvault/monolog">github.com/Monologvault/monolog</a></td></tr>
+      </table>
+      <div class="notice red"><b>Experimental preview.</b> MonoLog Vault has not been independently
+        security-audited, and some known weaknesses are serious. Don't use it as the only copy of
+        important data. See <a href="/security/#known-issues">known issues</a>.</div>
+      <h2>Choose your operating system</h2>
+      <p id="os-hint" class="small">Pick the system you want to run MonoLog Vault on.</p>
+      <div class="os-choice">
+        <a href="/downloads/windows/" data-os="windows"><b>Windows</b>
+          <span>Installer and portable zip for 64-bit Windows 10 and 11.<br>32-bit and ARM64: not yet.</span></a>
+        <a href="/downloads/linux/" data-os="linux"><b>Linux</b>
+          <span>No packaged build yet.<br>Run from source.</span></a>
+        <a href="/downloads/macos/" data-os="macos"><b>macOS</b>
+          <span>No packaged build yet.<br>Run from source.</span></a>
+      </div>
+
+      <h2>All releases</h2>
+      <table class="data">
+        <tr><th>Version</th><th>Released</th><th>Windows</th><th>Linux</th><th>macOS</th><th>Notes</th></tr>
+        <tr><td><b>0.1.0 Preview</b></td><td>13 December 2026</td>
+          <td><a href="/downloads/windows/">x64</a></td><td class="na">source only</td><td class="na">source only</td>
+          <td><a href="https://github.com/Monologvault/monolog/blob/main/docs/release-notes/0.1.0-preview.md">Release notes</a></td></tr>
+      </table>
+
+      <h2>Why only Windows so far?</h2>
+      <p>The packaged app is built with PyInstaller, which can only build for the system it runs on.
+        A Linux build has to be made on Linux, and a macOS build on a Mac, for each processor type.
+        Until those builds exist, Linux and macOS users can run MonoLog Vault from its source code,
+        which works on all three systems.</p>
+
+      <h2 id="verify">Verifying a download</h2>
+      <p>The downloads are not code-signed yet. Each release publishes a <code>SHA256SUMS.txt</code> file
+        with the SHA-256 checksum of every download. Compare the checksum before you run anything:</p>
+      <table class="data">
+        <tr><th style="width:110px">System</th><th>Command</th></tr>
+        <tr><td>Windows</td><td><code>Get-FileHash .\MonoLog-Setup-0.1.0-preview.exe -Algorithm SHA256</code> (PowerShell)</td></tr>
+        <tr><td>Linux</td><td><code>sha256sum -c SHA256SUMS.txt</code></td></tr>
+        <tr><td>macOS</td><td><code>shasum -a 256 -c SHA256SUMS.txt</code></td></tr>
+      </table>
+      <p>If the result does not match the line for that file, don't run the file, and please
+        <a href="/security/#reporting">tell us</a>.</p>
+      <script>
+        (function () {
+          var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
+          var os = /win/i.test(ua) ? "windows" : /mac/i.test(ua) ? "macos" : /linux|x11/i.test(ua) ? "linux" : "";
+          var names = { windows: "Windows", macos: "macOS", linux: "Linux" };
+          if (!os) return;
+          var link = document.querySelector('.os-choice a[data-os="' + os + '"]');
+          if (link) link.className = "here";
+          document.getElementById("os-hint").innerHTML = "It looks like you are using <b>" + names[os] + "</b>. Its downloads are highlighted below.";
+        })();
+      </script>
+
+    </div>
+    <div class="sidebar">
+      <h4>Downloads</h4>
+      <ul>
+        <li><a href="/downloads/">All downloads</a></li>
+        <li><a href="/downloads/windows/">Windows</a></li>
+        <li><a href="/downloads/linux/">Linux</a></li>
+        <li><a href="/downloads/macos/">macOS</a></li>
+        <li><a href="/downloads/#verify">Verifying a download</a></li>
+        <li><a href="https://github.com/Monologvault/monolog">Source code</a></li>
+      </ul>
+      <div class="box"><b>Latest release</b><br>0.1.0 Preview<br>13 December 2026<br>
+        <a href="https://github.com/Monologvault/monolog/blob/main/docs/release-notes/0.1.0-preview.md">Release notes</a></div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="map">
+      <div><h4>About</h4><ul>
+        <li><a href="/about/">What it is</a></li>
+        <li><a href="/about/#features">Features</a></li>
+        <li><a href="/about/#status">Project status</a></li>
+        <li><a href="/about/#contact">Contact</a></li></ul></div>
+      <div><h4>Downloads</h4><ul>
+        <li><a href="/downloads/">All downloads</a></li>
+        <li><a href="/downloads/windows/">Windows</a></li>
+        <li><a href="/downloads/linux/">Linux</a></li>
+        <li><a href="/downloads/macos/">macOS</a></li></ul></div>
+      <div><h4>Documentation</h4><ul>
+        <li><a href="/docs/guide.html">User guide</a></li>
+        <li><a href="/docs/sync.html">Syncing devices</a></li>
+        <li><a href="/docs/architecture.html">Architecture</a></li>
+        <li><a href="/docs/source.html">Running from source</a></li>
+        <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
+      <div><h4>Security &amp; legal</h4><ul>
+        <li><a href="/security/">Security policy</a></li>
+        <li><a href="/security/#known-issues">Known issues</a></li>
+        <li><a href="/license/">License</a></li>
+        <li><a href="/license/#preview-terms">Preview terms</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
+        <li><a href="/news/">News</a></li></ul></div>
+    </div>
+    <div class="legal">Copyright &copy; 2026 MonoLog Vault. Source-available under the
+      <a href="/license/">PolyForm Noncommercial License 1.0.0</a>.
+      This site uses no cookies, analytics or trackers.</div>
+  </div>
+</div>
+</body>
+</html>

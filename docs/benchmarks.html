@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarks | MonoLog Vault</title>
+  <meta name="description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:title" content="Benchmarks | MonoLog Vault">
+  <meta property="og:description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://monologvault.org/docs/benchmarks.html">
+  <meta property="og:image" content="https://monologvault.org/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+  <div class="metabar">
+    <span>Encrypted vaults &middot; peer-to-peer sync &middot; post-quantum cryptography</span>
+    <span><a href="https://github.com/Monologvault/monolog">Source code</a><a href="/security/#reporting">Report a vulnerability</a><a href="/about/#contact">Contact</a></span>
+  </div>
+  <div class="masthead">
+    <a href="/"><img src="/assets/logo-64.png" width="64" height="64" alt="MonoLog Vault logo"></a>
+    <div>
+      <a class="title" href="/">MonoLog Vault</a>
+      <div class="motto">Your files, on your devices, encrypted. No server. No account.</div>
+    </div>
+    <div class="release">Latest: <b>0.1.0 Preview</b><br>Released 13 December 2026<br><a href="/downloads/">Downloads &raquo;</a></div>
+  </div>
+  <ul class="mainnav">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/downloads/">Downloads</a></li>
+    <li><a href="/docs/" class="on">Documentation</a></li>
+    <li><a href="/security/">Security</a></li>
+    <li><a href="/license/">License</a></li>
+    <li><a href="/news/">News</a></li>
+  </ul>
+  <div class="crumbs"><a href="/">Home</a> &raquo; <a href="/docs/">Documentation</a> &raquo; Benchmarks</div>
+  <div class="body">
+    <div class="content" id="content">
+
+      <h1>Benchmarks</h1>
+      <p>How long it takes to sync one file between two computers, by file size. <b>MonoLog</b> is the
+        full encrypted sync (chunking, AES-256-GCM, the post-quantum session, writing into the receiving
+        vault through the single writer, checkpointed commits). <b>Raw TCP</b> is a plain, unencrypted
+        socket transfer of the same files between the same computers, as a baseline.</p>
+      <table class="data">
+        <tr><th rowspan="2">File size</th><th rowspan="2" class="num">Files</th>
+          <th colspan="4" style="text-align:center">MonoLog encrypted sync</th>
+          <th colspan="2" style="text-align:center">Raw TCP</th><th rowspan="2" class="num">MonoLog vs raw</th></tr>
+        <tr><th class="num">Mean ms</th><th class="num">Median ms</th><th class="num">p95 ms</th><th class="num">MiB/s</th>
+          <th class="num">Mean ms</th><th class="num">MiB/s</th></tr>
+        <tr><td>8KB</td><td class="num">500</td><td class="num">27.0</td><td class="num">27.7</td><td class="num">28.5</td><td class="num">0.3</td><td class="num">18.6</td><td class="num">0.4</td><td class="num">1.45&times;</td></tr>
+        <tr><td>32KB</td><td class="num">500</td><td class="num">21.5</td><td class="num">21.5</td><td class="num">22.3</td><td class="num">1.5</td><td class="num">10.8</td><td class="num">2.9</td><td class="num">2.00&times;</td></tr>
+        <tr><td>128KB</td><td class="num">500</td><td class="num">32.5</td><td class="num">32.1</td><td class="num">37.0</td><td class="num">3.8</td><td class="num">19.5</td><td class="num">6.4</td><td class="num">1.67&times;</td></tr>
+        <tr><td>512KB</td><td class="num">500</td><td class="num">63.7</td><td class="num">61.2</td><td class="num">74.4</td><td class="num">7.8</td><td class="num">35.2</td><td class="num">14.2</td><td class="num">1.81&times;</td></tr>
+        <tr><td>2MB</td><td class="num">500</td><td class="num">152.9</td><td class="num">143.1</td><td class="num">227.4</td><td class="num">13.1</td><td class="num">103.4</td><td class="num">19.3</td><td class="num">1.48&times;</td></tr>
+        <tr><td>8MB</td><td class="num">500</td><td class="num">436.8</td><td class="num">420.7</td><td class="num">584.8</td><td class="num">18.3</td><td class="num">314.3</td><td class="num">25.5</td><td class="num">1.39&times;</td></tr>
+        <tr><td>32MB</td><td class="num">200</td><td class="num">1,705.6</td><td class="num">1,617.7</td><td class="num">2,141.8</td><td class="num">18.8</td><td class="num">1,333.4</td><td class="num">24.0</td><td class="num">1.28&times;</td></tr>
+        <tr><td>128MB</td><td class="num">50</td><td class="num">6,601.7</td><td class="num">6,050.6</td><td class="num">11,066.4</td><td class="num">19.4</td><td class="num">4,871.5</td><td class="num">26.3</td><td class="num">1.36&times;</td></tr>
+      </table>
+      <p class="small">Times are per file, averaged over the number of files shown. MiB/s is file size
+        divided by the mean time. Measured between two laptops on the same local network; the hardware and
+        network were not recorded in detail, so treat these numbers as indicative, not as a specification.
+        The raw TCP baseline used 200 files per size.</p>
+      <h2>Reproducing</h2>
+      <p>Both benchmarks sweep file sizes from 8 KB to 128 MB and delete each step's data before the next.
+        At the default plan the largest step alone is 64 GB on each computer; both scripts check free disk
+        space first.</p>
+<pre><code>python benchmarks/bench_raw.py server          # receiver
+python benchmarks/bench_raw.py client [--files 500] [--sizes 8K,32K,128K,512K,2M,8M,32M,128M]
+python benchmarks/bench_app.py                 # interactive: pair, then receiver / sender sweep</code></pre>
+      <p>Raw results are in <a href="https://github.com/Monologvault/monolog/tree/main/benchmarks/results">benchmarks/results</a>.</p>
+
+    </div>
+    <div class="sidebar">
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="/docs/">Contents</a></li>
+        <li><a href="/docs/guide.html">User guide</a></li>
+        <li><a href="/docs/sync.html">Syncing devices</a></li>
+        <li><a href="/docs/architecture.html">Architecture</a></li>
+        <li><a href="/docs/source.html">Running from source</a></li>
+        <li><a href="/docs/benchmarks.html">Benchmarks</a></li>
+        <li><a href="/docs/faq.html">FAQ</a></li>
+      </ul>
+      <h4>Papers &amp; specifications</h4>
+      <ul>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/MonoLog_Guidebook_v7.0.pdf">MonoLog Guidebook v7.0</a> (PDF)</li>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/Network-Specification-v4.0.txt">Network Specification v4.0</a></li>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/A%20Decentralized%20File%20Synchronization%20Architecture%20with%20Post-Quantum%20Cryptography%20and%20Append-Only%20Storage.md">Architecture paper</a></li>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/SECURITY_REVIEW.md">Security review</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="map">
+      <div><h4>About</h4><ul>
+        <li><a href="/about/">What it is</a></li>
+        <li><a href="/about/#features">Features</a></li>
+        <li><a href="/about/#status">Project status</a></li>
+        <li><a href="/about/#contact">Contact</a></li></ul></div>
+      <div><h4>Downloads</h4><ul>
+        <li><a href="/downloads/">All downloads</a></li>
+        <li><a href="/downloads/windows/">Windows</a></li>
+        <li><a href="/downloads/linux/">Linux</a></li>
+        <li><a href="/downloads/macos/">macOS</a></li></ul></div>
+      <div><h4>Documentation</h4><ul>
+        <li><a href="/docs/guide.html">User guide</a></li>
+        <li><a href="/docs/sync.html">Syncing devices</a></li>
+        <li><a href="/docs/architecture.html">Architecture</a></li>
+        <li><a href="/docs/source.html">Running from source</a></li>
+        <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
+      <div><h4>Security &amp; legal</h4><ul>
+        <li><a href="/security/">Security policy</a></li>
+        <li><a href="/security/#known-issues">Known issues</a></li>
+        <li><a href="/license/">License</a></li>
+        <li><a href="/license/#preview-terms">Preview terms</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
+        <li><a href="/news/">News</a></li></ul></div>
+    </div>
+    <div class="legal">Copyright &copy; 2026 MonoLog Vault. Source-available under the
+      <a href="/license/">PolyForm Noncommercial License 1.0.0</a>.
+      This site uses no cookies, analytics or trackers.</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | MonoLog Vault</title>
+  <meta name="description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:title" content="About | MonoLog Vault">
+  <meta property="og:description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://monologvault.org/about/">
+  <meta property="og:image" content="https://monologvault.org/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+  <div class="metabar">
+    <span>Encrypted vaults &middot; peer-to-peer sync &middot; post-quantum cryptography</span>
+    <span><a href="https://github.com/Monologvault/monolog">Source code</a><a href="/security/#reporting">Report a vulnerability</a><a href="/about/#contact">Contact</a></span>
+  </div>
+  <div class="masthead">
+    <a href="/"><img src="/assets/logo-64.png" width="64" height="64" alt="MonoLog Vault logo"></a>
+    <div>
+      <a class="title" href="/">MonoLog Vault</a>
+      <div class="motto">Your files, on your devices, encrypted. No server. No account.</div>
+    </div>
+    <div class="release">Latest: <b>0.1.0 Preview</b><br>Released 13 December 2026<br><a href="/downloads/">Downloads &raquo;</a></div>
+  </div>
+  <ul class="mainnav">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/" class="on">About</a></li>
+    <li><a href="/downloads/">Downloads</a></li>
+    <li><a href="/docs/">Documentation</a></li>
+    <li><a href="/security/">Security</a></li>
+    <li><a href="/license/">License</a></li>
+    <li><a href="/news/">News</a></li>
+  </ul>
+  <div class="crumbs"><a href="/">Home</a> &raquo; About</div>
+  <div class="body">
+    <div class="content" id="content">
+
+      <h1>About MonoLog Vault</h1>
+      <div class="notice red"><b>Experimental preview.</b> MonoLog Vault has not been independently
+        security-audited, and some known weaknesses are serious. Don't use it as the only copy of
+        important data. See <a href="/security/#known-issues">known issues</a>.</div>
+      <div class="toc"><b>On this page</b><ol>
+        <li><a href="#what">What it is</a></li>
+        <li><a href="#why">Why it exists</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#not">What it is not</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#built-with">Built with</a></li>
+        <li><a href="#status">Project status</a></li>
+        <li><a href="#contact">Contact</a></li></ol></div>
+
+      <h2 id="what">What it is</h2>
+      <p>MonoLog Vault is an offline-first, encrypted file vault with peer-to-peer sync. Everything
+        you store lives inside a single <code>.scaf</code> container file: encrypted, versioned and
+        append-only. Devices keep their copies of a vault in sync directly over the local network.</p>
+      <p>It has two front ends over the same backend: a <b>desktop app</b> (Qt) and a
+        <b>command-line app</b>. They are fully compatible. A vault, a pairing or a sync works the
+        same from either, and the desktop app on one computer syncs with the command line on another.</p>
+
+      <h2 id="why">Why it exists</h2>
+      <p>Most sync tools put a server in the middle: your files, or at least their names and sizes,
+        pass through someone else's computer, and you need an account to use them. MonoLog Vault
+        tries the opposite approach. The vault is a file you own. The devices that share it talk to
+        each other directly. The only secrets are the ones you type in.</p>
+      <p>It also uses the post-quantum algorithms NIST standardised in 2024 for pairing and sync,
+        so that traffic recorded today is meant to stay protected against future quantum computers.</p>
+
+      <h2 id="features">Features</h2>
+      <table class="data">
+        <tr><th style="width:190px">Feature</th><th>What it means</th></tr>
+        <tr><td>One file per vault</td><td>A <code>.scaf</code> container holds the encrypted file
+          chunks, the encrypted file list and the wrapped data key. Copy just that file to move a vault,
+          even by USB drive.</td></tr>
+        <tr><td>Self-healing sync ledger</td><td>Each device keeps its own sync state for a vault (its
+          <i>ledger</i>) in its app data folder, not next to the vault. If the ledger is missing, the
+          vault rebuilds it from its own metadata when it is opened.</td></tr>
+        <tr><td>Two-secret key</td><td>A master password and a numeric PIN are chained through two
+          Argon2id passes (the PIN derives the salt for the password), so unlocking needs both.</td></tr>
+        <tr><td>Versioned, append-only storage</td><td>Edits and deletes never overwrite data. Deleted
+          files and old versions stay restorable until you defragment the vault.</td></tr>
+        <tr><td>Ghost Mode editing</td><td>Opening a file decrypts it to a temporary folder and opens it
+          in its usual app. When you are done, your edits come back as a new version and the temporary
+          copy is overwritten and deleted.</td></tr>
+        <tr><td>Post-quantum peer sync</td><td>Devices find each other with mDNS, authenticate with
+          ML-DSA-65 signatures and agree session keys with ML-KEM-1024.</td></tr>
+        <tr><td>Clone to a new device</td><td>A device with no vault can download a full copy from a
+          device in Pairing Mode and set its own password and PIN for it.</td></tr>
+        <tr><td>Vault-bound trust</td><td>A device is trusted for one specific vault. Devices with
+          different vaults never sync. A vault can be shared by up to 5 devices.</td></tr>
+        <tr><td>Key rotation</td><td>Rotating the master key re-encrypts all live data under a new key
+          and cuts off every previously paired device.</td></tr>
+        <tr><td>Compromised devices</td><td>A device can be marked compromised; its copy of the vault
+          erases itself the next time it connects.</td></tr>
+        <tr><td>Crash recovery</td><td>Before the vault header is rewritten, the old bytes are saved
+          next to the vault, so an interrupted write can be rolled back.</td></tr>
+        <tr><td>Auto-lock</td><td>The desktop app locks the vault after 10 minutes without input.</td></tr>
+      </table>
+
+      <h2 id="not">What it is not</h2>
+      <ul>
+        <li><b>Not audited.</b> Nobody independent has reviewed the design or the code.
+          <a href="/security/#known-issues">Known issues</a> are listed openly.</li>
+        <li><b>Not a backup.</b> A bug in a preview can make a vault unreadable. Keep your own copies.</li>
+        <li><b>Not a cloud service.</b> Devices must be on the same local network to sync. There is no
+          way to sync over the internet, and no server to recover your data from.</li>
+        <li><b>Not recoverable without your secrets.</b> If you forget the master password or the PIN,
+          the vault cannot be opened. There is no reset.</li>
+        <li><b>Not stable yet.</b> The file format and the sync protocol may change before 1.0.</li>
+      </ul>
+
+      <h2 id="privacy">Privacy</h2>
+      <ul>
+        <li>The app contains <b>no telemetry and no analytics</b>, and it makes no internet connections.</li>
+        <li>On the local network it announces the computer's hostname, a device identifier and the port
+          it listens on (via mDNS), so that your other devices can find it. Anyone on the same network
+          can see that announcement.</li>
+        <li>When two devices pair, they exchange device names and models.</li>
+        <li>This website uses no cookies, analytics or trackers.</li>
+      </ul>
+
+      <h2 id="built-with">Built with</h2>
+      <table class="data">
+        <tr><th>Component</th><th>Used for</th></tr>
+        <tr><td>Python 3.11</td><td>The application and its backend</td></tr>
+        <tr><td>Qt 6 via PySide6</td><td>The desktop app</td></tr>
+        <tr><td>liboqs 0.15 (Open Quantum Safe) and liboqs-python</td><td>ML-KEM and ML-DSA</td></tr>
+        <tr><td>cryptography (OpenSSL)</td><td>AES-256-GCM, Argon2id, SHA3-256, HKDF</td></tr>
+        <tr><td>msgpack, portalocker</td><td>The metadata map, and locking a vault file while it is open</td></tr>
+        <tr><td>zeroconf</td><td>Device discovery (mDNS)</td></tr>
+        <tr><td>keyring</td><td>Storing each device's identity key in the operating system's credential store</td></tr>
+        <tr><td>PyInstaller and Inno Setup</td><td>The Windows app and installer</td></tr>
+      </table>
+      <p>The full list, with every license, is in
+        <a href="https://github.com/Monologvault/monolog/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+
+      <h2 id="status">Project status</h2>
+      <p>MonoLog Vault is an <b>experimental preview</b>. Version 0.1.0 is the first public build.
+        It works end to end, but it has open security issues and rough edges. Work still to be done
+        includes:</p>
+      <ul>
+        <li>fixing the critical and high-severity issues in the <a href="/security/#known-issues">known issues</a> list;</li>
+        <li>moving key handling into a small native component, so secrets can be locked in memory and
+          wiped reliably (<a href="/security/#memory">why</a>);</li>
+        <li>code-signing the Windows installer;</li>
+        <li>packaged builds for Linux and macOS.</li>
+      </ul>
+      <p>Pull requests are not accepted during the preview. Bug reports, testing and private security
+        reports are very welcome; see
+        <a href="https://github.com/Monologvault/monolog/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+
+      <h2 id="contact">Contact</h2>
+      <table class="data">
+        <tr><th style="width:190px">Topic</th><th>Where</th></tr>
+        <tr><td>Security vulnerabilities</td><td><a href="mailto:security@monologvault.org">security@monologvault.org</a>,
+          or privately on GitHub (<a href="/security/#reporting">how</a>). Never in a public issue.</td></tr>
+        <tr><td>Commercial licensing</td><td><a href="mailto:licensing@monologvault.org">licensing@monologvault.org</a></td></tr>
+        <tr><td>Bugs and questions</td><td><a href="https://github.com/Monologvault/monolog/issues">GitHub issues</a></td></tr>
+        <tr><td>Everything else</td><td><a href="mailto:admin@monologvault.org">admin@monologvault.org</a></td></tr>
+      </table>
+
+    </div>
+  </div>
+  <div class="footer">
+    <div class="map">
+      <div><h4>About</h4><ul>
+        <li><a href="/about/">What it is</a></li>
+        <li><a href="/about/#features">Features</a></li>
+        <li><a href="/about/#status">Project status</a></li>
+        <li><a href="/about/#contact">Contact</a></li></ul></div>
+      <div><h4>Downloads</h4><ul>
+        <li><a href="/downloads/">All downloads</a></li>
+        <li><a href="/downloads/windows/">Windows</a></li>
+        <li><a href="/downloads/linux/">Linux</a></li>
+        <li><a href="/downloads/macos/">macOS</a></li></ul></div>
+      <div><h4>Documentation</h4><ul>
+        <li><a href="/docs/guide.html">User guide</a></li>
+        <li><a href="/docs/sync.html">Syncing devices</a></li>
+        <li><a href="/docs/architecture.html">Architecture</a></li>
+        <li><a href="/docs/source.html">Running from source</a></li>
+        <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
+      <div><h4>Security &amp; legal</h4><ul>
+        <li><a href="/security/">Security policy</a></li>
+        <li><a href="/security/#known-issues">Known issues</a></li>
+        <li><a href="/license/">License</a></li>
+        <li><a href="/license/#preview-terms">Preview terms</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
+        <li><a href="/news/">News</a></li></ul></div>
+    </div>
+    <div class="legal">Copyright &copy; 2026 MonoLog Vault. Source-available under the
+      <a href="/license/">PolyForm Noncommercial License 1.0.0</a>.
+      This site uses no cookies, analytics or trackers.</div>
+  </div>
+</div>
+</body>
+</html>

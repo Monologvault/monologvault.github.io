@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syncing devices | MonoLog Vault</title>
+  <meta name="description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:title" content="Syncing devices | MonoLog Vault">
+  <meta property="og:description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://monologvault.org/docs/sync.html">
+  <meta property="og:image" content="https://monologvault.org/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+  <div class="metabar">
+    <span>Encrypted vaults &middot; peer-to-peer sync &middot; post-quantum cryptography</span>
+    <span><a href="https://github.com/Monologvault/monolog">Source code</a><a href="/security/#reporting">Report a vulnerability</a><a href="/about/#contact">Contact</a></span>
+  </div>
+  <div class="masthead">
+    <a href="/"><img src="/assets/logo-64.png" width="64" height="64" alt="MonoLog Vault logo"></a>
+    <div>
+      <a class="title" href="/">MonoLog Vault</a>
+      <div class="motto">Your files, on your devices, encrypted. No server. No account.</div>
+    </div>
+    <div class="release">Latest: <b>0.1.0 Preview</b><br>Released 13 December 2026<br><a href="/downloads/">Downloads &raquo;</a></div>
+  </div>
+  <ul class="mainnav">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/downloads/">Downloads</a></li>
+    <li><a href="/docs/" class="on">Documentation</a></li>
+    <li><a href="/security/">Security</a></li>
+    <li><a href="/license/">License</a></li>
+    <li><a href="/news/">News</a></li>
+  </ul>
+  <div class="crumbs"><a href="/">Home</a> &raquo; <a href="/docs/">Documentation</a> &raquo; Syncing devices</div>
+  <div class="body">
+    <div class="content" id="content">
+
+      <h1>Syncing devices</h1>
+      <div class="toc"><b>Contents</b><ol>
+        <li><a href="#concepts">Pairing, cloning and syncing</a></li>
+        <li><a href="#network">Network requirements</a></li>
+        <li><a href="#clone">Setting up a second device</a></li>
+        <li><a href="#sync">Syncing</a></li>
+        <li><a href="#devices">Trusted devices</a></li>
+        <li><a href="#sever">Lost or stolen devices</a></li>
+        <li><a href="#two-nodes">Two nodes on one computer</a></li>
+        <li><a href="#trouble">Troubleshooting</a></li></ol></div>
+
+      <h2 id="concepts">1. Pairing, cloning and syncing</h2>
+      <table class="data">
+        <tr><th style="width:120px">Term</th><th>Meaning</th></tr>
+        <tr><td>Pairing</td><td>Two devices exchange public keys and confirm a 6-digit PIN derived from both,
+          so each knows it is talking to the right device. Afterwards each trusts the other for one vault.</td></tr>
+        <tr><td>Cloning</td><td>A device with no vault receives a full copy of one from a device in Pairing Mode,
+          then sets its own password and PIN for its copy.</td></tr>
+        <tr><td>Syncing</td><td>Trusted devices compare their ledgers and exchange only the changes the other
+          side is missing.</td></tr>
+      </table>
+
+      <h2 id="network">2. Network requirements</h2>
+      <ul>
+        <li>Both devices on the <b>same local network</b>. There is no sync over the internet.</li>
+        <li>The network must allow device discovery (mDNS). <b>Guest networks and phone hotspots often
+          isolate devices</b> and block it.</li>
+        <li>Allow MonoLog through the firewall on <b>private networks</b> when the system asks. It listens on
+          TCP port <b>65432</b>. If another program has that port, the desktop app picks another one and
+          announces it.</li>
+        <li><b>Pair only on a network you trust.</b> Pairing can be attacked from inside the same network
+          (<a href="/security/#known-issues">C3</a>).</li>
+      </ul>
+
+      <h2 id="clone">3. Setting up a second device</h2>
+      <ol>
+        <li>Install the same version of MonoLog Vault on both devices.</li>
+        <li>On the device that has the vault, open it and turn on <b>Mesh &rarr; Pairing Mode</b>. It stays
+          on for 10 minutes.</li>
+        <li>On the new device, choose <b>Clone from Peer</b> (the link button on the Home page; option 3 in
+          the command line) and pick the first device from the list.</li>
+        <li>The new device shows a 6-digit PIN. Type it on the device in Pairing Mode.</li>
+        <li>The vault is copied over. Set a password and PIN for the new copy.</li>
+      </ol>
+      <p>A vault can be shared by at most <b>5 devices</b>. A sixth is refused.</p>
+
+      <h2 id="sync">4. Syncing</h2>
+      <p>Use <b>Mesh &rarr; Connect to Peer &rarr; Sync</b> for a one-off sync, or leave <b>Auto-Sync</b> on:
+        it syncs with trusted devices every 15 seconds. When Auto-Sync is paused, its button is highlighted.</p>
+      <p>If the same file was changed on two devices between syncs, MonoLog keeps both: the other version
+        is saved as a conflicted copy instead of being lost. The <b>Sync Ledger</b> shows what was exchanged.</p>
+
+      <h2 id="devices">5. Trusted devices</h2>
+      <p><b>Mesh &rarr; Trusted Devices</b> lists the devices paired with the open vault. For each you can:
+        set a nickname, pause syncing with it, revoke it, or arm and disarm the compromised-device wipe.</p>
+
+      <h2 id="sever">6. Lost or stolen devices</h2>
+      <table class="data">
+        <tr><th style="width:190px">Option</th><th>Effect</th></tr>
+        <tr><td>Mark as compromised</td><td>The next time that device connects, its copy of the vault erases
+          itself. It only works if the device connects again.</td></tr>
+        <tr><td>Rotate the master key</td><td>Re-encrypts all live data under a new data key. This changes the
+          vault's identity, so every previously paired device is cut off at once. Pair the devices you still
+          trust again afterwards.</td></tr>
+      </table>
+      <div class="notice red">Remote wipe currently has serious weaknesses
+        (<a href="/security/#known-issues">C1, C2</a>). Don't rely on it.</div>
+
+      <h2 id="two-nodes">7. Two nodes on one computer (testing)</h2>
+      <p>Set <code>SV_NODE</code> before starting. It offsets the port, gives the node its own identity in
+        the keyring and its own trusted-devices list:</p>
+<pre><code>$env:SV_NODE = "2"; python -m monolog.cli    # listens on 65433, separate identity</code></pre>
+      <p>Leave <code>SV_NODE</code> unset on real devices.</p>
+
+      <h2 id="trouble">8. Troubleshooting</h2>
+      <table class="data">
+        <tr><th style="width:240px">Problem</th><th>Try</th></tr>
+        <tr><td>The other device is not in the list</td><td>Check both are on the same network, not a guest
+          network or hotspot; allow MonoLog in the firewall; make sure Pairing Mode is on (for cloning).</td></tr>
+        <tr><td>Pairing fails after the PIN</td><td>Type the PIN shown on the <i>new</i> device into the device
+          in Pairing Mode, within the 10 minutes.</td></tr>
+        <tr><td>Devices stopped syncing after a key rotation</td><td>Expected: rotation cuts off every paired
+          device. Pair them again.</td></tr>
+        <tr><td>Pairing is refused as full</td><td>The vault already has 5 devices. Revoke one first.</td></tr>
+      </table>
+
+    </div>
+    <div class="sidebar">
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="/docs/">Contents</a></li>
+        <li><a href="/docs/guide.html">User guide</a></li>
+        <li><a href="/docs/sync.html">Syncing devices</a></li>
+        <li><a href="/docs/architecture.html">Architecture</a></li>
+        <li><a href="/docs/source.html">Running from source</a></li>
+        <li><a href="/docs/benchmarks.html">Benchmarks</a></li>
+        <li><a href="/docs/faq.html">FAQ</a></li>
+      </ul>
+      <h4>Papers &amp; specifications</h4>
+      <ul>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/MonoLog_Guidebook_v7.0.pdf">MonoLog Guidebook v7.0</a> (PDF)</li>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/Network-Specification-v4.0.txt">Network Specification v4.0</a></li>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/A%20Decentralized%20File%20Synchronization%20Architecture%20with%20Post-Quantum%20Cryptography%20and%20Append-Only%20Storage.md">Architecture paper</a></li>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/SECURITY_REVIEW.md">Security review</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="map">
+      <div><h4>About</h4><ul>
+        <li><a href="/about/">What it is</a></li>
+        <li><a href="/about/#features">Features</a></li>
+        <li><a href="/about/#status">Project status</a></li>
+        <li><a href="/about/#contact">Contact</a></li></ul></div>
+      <div><h4>Downloads</h4><ul>
+        <li><a href="/downloads/">All downloads</a></li>
+        <li><a href="/downloads/windows/">Windows</a></li>
+        <li><a href="/downloads/linux/">Linux</a></li>
+        <li><a href="/downloads/macos/">macOS</a></li></ul></div>
+      <div><h4>Documentation</h4><ul>
+        <li><a href="/docs/guide.html">User guide</a></li>
+        <li><a href="/docs/sync.html">Syncing devices</a></li>
+        <li><a href="/docs/architecture.html">Architecture</a></li>
+        <li><a href="/docs/source.html">Running from source</a></li>
+        <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
+      <div><h4>Security &amp; legal</h4><ul>
+        <li><a href="/security/">Security policy</a></li>
+        <li><a href="/security/#known-issues">Known issues</a></li>
+        <li><a href="/license/">License</a></li>
+        <li><a href="/license/#preview-terms">Preview terms</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
+        <li><a href="/news/">News</a></li></ul></div>
+    </div>
+    <div class="legal">Copyright &copy; 2026 MonoLog Vault. Source-available under the
+      <a href="/license/">PolyForm Noncommercial License 1.0.0</a>.
+      This site uses no cookies, analytics or trackers.</div>
+  </div>
+</div>
+</body>
+</html>

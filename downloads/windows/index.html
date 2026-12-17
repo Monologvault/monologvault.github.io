@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows downloads | MonoLog Vault</title>
+  <meta name="description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:title" content="Windows downloads | MonoLog Vault">
+  <meta property="og:description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://monologvault.org/downloads/windows/">
+  <meta property="og:image" content="https://monologvault.org/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+  <div class="metabar">
+    <span>Encrypted vaults &middot; peer-to-peer sync &middot; post-quantum cryptography</span>
+    <span><a href="https://github.com/Monologvault/monolog">Source code</a><a href="/security/#reporting">Report a vulnerability</a><a href="/about/#contact">Contact</a></span>
+  </div>
+  <div class="masthead">
+    <a href="/"><img src="/assets/logo-64.png" width="64" height="64" alt="MonoLog Vault logo"></a>
+    <div>
+      <a class="title" href="/">MonoLog Vault</a>
+      <div class="motto">Your files, on your devices, encrypted. No server. No account.</div>
+    </div>
+    <div class="release">Latest: <b>0.1.0 Preview</b><br>Released 13 December 2026<br><a href="/downloads/">Downloads &raquo;</a></div>
+  </div>
+  <ul class="mainnav">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/downloads/" class="on">Downloads</a></li>
+    <li><a href="/docs/">Documentation</a></li>
+    <li><a href="/security/">Security</a></li>
+    <li><a href="/license/">License</a></li>
+    <li><a href="/news/">News</a></li>
+  </ul>
+  <div class="crumbs"><a href="/">Home</a> &raquo; <a href="/downloads/">Downloads</a> &raquo; Windows</div>
+  <div class="body">
+    <div class="content" id="content">
+
+      <h1>MonoLog Vault for Windows</h1>
+      <div class="notice red"><b>Experimental preview.</b> MonoLog Vault has not been independently
+        security-audited, and some known weaknesses are serious. Don't use it as the only copy of
+        important data. See <a href="/security/#known-issues">known issues</a>.</div>
+      <h2>0.1.0 Preview &mdash; 13 December 2026</h2>
+      <table class="data">
+        <tr><th>Download</th><th>Architecture</th><th class="num">Size</th><th>Description</th></tr>
+        <tr><td><a href="/downloads/0.1.0/MonoLog-Setup-0.1.0-preview.exe"><b>Windows installer (64-bit)</b></a></td><td>x64</td>
+          <td class="num">29.2 MB</td><td>Recommended. Installs for your account only, no administrator rights needed.</td></tr>
+        <tr><td><a href="/downloads/0.1.0/MonoLog-windows.zip">Windows portable zip (64-bit)</a></td><td>x64</td>
+          <td class="num">37.6 MB</td><td>The same app, nothing to install: unzip and run <code>MonoLog.exe</code>.</td></tr>
+        <tr><td>Windows installer (32-bit)</td><td>x86</td><td class="num na">&ndash;</td>
+          <td class="na">Not available.</td></tr>
+        <tr><td>Windows installer (ARM64)</td><td>ARM64</td><td class="num na">&ndash;</td>
+          <td class="na">Not available. Windows 11 on ARM can run x64 apps under emulation, so the 64-bit
+            installer may work, but it has not been tested.</td></tr>
+        <tr><td><a href="/downloads/0.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a></td><td>&ndash;</td>
+          <td class="num">184 bytes</td><td>Checksums of the files above.</td></tr>
+      </table>
+      <p class="small">Build updated on 17 December 2026: safer install and uninstall, and sync ledgers
+        moved out of the vault folder (<a href="/news/#build-update">details</a>).</p>
+
+      <h3>Checksums</h3>
+      <table class="data">
+        <tr><th>File</th><th>SHA-256</th></tr>
+        <tr><td>MonoLog-Setup-0.1.0-preview.exe</td><td class="hash">3c729898a1b1264667a5fe37ab51372a792729f1b2a7b1e02041031408af3467</td></tr>
+        <tr><td>MonoLog-windows.zip</td><td class="hash">b2dc36fdbdf17f969767047381408eb910446e899388d16e53dfc46023151d35</td></tr>
+      </table>
+      <p>To check, run this in PowerShell in your Downloads folder and compare the result:</p>
+<pre><code>Get-FileHash .\MonoLog-Setup-0.1.0-preview.exe -Algorithm SHA256</code></pre>
+
+      <h2>System requirements</h2>
+      <ul>
+        <li>Windows 10 or Windows 11, 64-bit.</li>
+        <li>About 90 MB of disk space for the app, plus space for your vaults.</li>
+        <li>For syncing: a second device on the same local network, which allows device discovery
+          (mDNS). Guest networks and phone hotspots often block it.</li>
+      </ul>
+
+      <h2>Installing</h2>
+      <ol>
+        <li>Download the installer and check its checksum.</li>
+        <li>Run it. Because it is not code-signed yet, Windows SmartScreen shows
+          <i>"Windows protected your PC"</i>. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Read and accept the <a href="/license/#preview-terms">Experimental Preview Terms</a> and the
+          <a href="/license/">license</a>.</li>
+        <li>The app is installed in <code>%LOCALAPPDATA%\Programs\MonoLog</code> with a Start menu entry.</li>
+        <li>If MonoLog is <b>already installed</b>, Setup does not install over it. It offers three choices:
+          <b>Close</b> (leave it as it is), <b>Uninstall</b>, or <b>Report a problem</b> (an email to
+          <a href="mailto:admin@monologvault.org">admin@monologvault.org</a>).</li>
+        <li>The first time it starts, allow it through Windows Firewall on <b>private networks</b>
+          if you want to sync between devices.</li>
+      </ol>
+
+      <h2>Where your data goes</h2>
+      <table class="data">
+        <tr><th style="width:220px">What</th><th>Where</th></tr>
+        <tr><td>Vaults (default)</td><td><code>%USERPROFILE%\MonoLog\Vaults</code>. You can also create
+          or open vaults anywhere else on disk.</td></tr>
+        <tr><td>Sync ledgers</td><td><code>%LOCALAPPDATA%\MonoLog\Ledgers</code>, one per vault</td></tr>
+        <tr><td>Settings and log</td><td><code>%USERPROFILE%\MonoLog</code></td></tr>
+        <tr><td>Device identity key</td><td>Windows Credential Manager</td></tr>
+        <tr><td>Trusted devices</td><td><code>known_devices.db</code> in the temp folder</td></tr>
+      </table>
+
+      <h2>Upgrading and uninstalling</h2>
+      <p>To uninstall, use <b>Settings &rarr; Apps &rarr; Installed apps &rarr; MonoLog</b>, or run the
+        installer and choose <b>Uninstall</b>. To upgrade, uninstall first, then run the new installer.</p>
+      <table class="data">
+        <tr><th style="width:50%">Uninstalling keeps</th><th>Uninstalling removes</th></tr>
+        <tr><td><ul style="margin:0">
+            <li>your vaults (<code>.scaf</code>), wherever they are;</li>
+            <li>their sync ledgers;</li>
+            <li>crash-recovery backups next to a vault (<code>.ahs</code>, <code>.als</code>, <code>.ams</code>),
+              which only exist after an interrupted write.</li></ul></td>
+          <td><ul style="margin:0">
+            <li>the program;</li>
+            <li>this device's identity key, so devices must <b>pair again</b> after a reinstall;</li>
+            <li>the list of trusted devices;</li>
+            <li>settings, the log and the Home page's list of vaults;</li>
+            <li>leftover Ghost Mode temp files (overwritten first) and lock files.</li></ul></td></tr>
+      </table>
+
+      <h2>Before you use it</h2>
+      <ul>
+        <li><b>Keep your own copies</b> of anything you put in a vault.</li>
+        <li><b>Pair devices only on a network you trust,</b> such as your home Wi-Fi, never public Wi-Fi.</li>
+        <li><b>Turn on BitLocker or device encryption.</b> Python cannot reliably erase passwords and keys
+          from memory, so they can end up in the page file or the hibernation file
+          (<a href="/security/#memory">details</a>).</li>
+      </ul>
+
+    </div>
+    <div class="sidebar">
+      <h4>Downloads</h4>
+      <ul>
+        <li><a href="/downloads/">All downloads</a></li>
+        <li><a href="/downloads/windows/">Windows</a></li>
+        <li><a href="/downloads/linux/">Linux</a></li>
+        <li><a href="/downloads/macos/">macOS</a></li>
+        <li><a href="/downloads/#verify">Verifying a download</a></li>
+        <li><a href="https://github.com/Monologvault/monolog">Source code</a></li>
+      </ul>
+      <div class="box"><b>Latest release</b><br>0.1.0 Preview<br>13 December 2026<br>
+        <a href="https://github.com/Monologvault/monolog/blob/main/docs/release-notes/0.1.0-preview.md">Release notes</a></div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="map">
+      <div><h4>About</h4><ul>
+        <li><a href="/about/">What it is</a></li>
+        <li><a href="/about/#features">Features</a></li>
+        <li><a href="/about/#status">Project status</a></li>
+        <li><a href="/about/#contact">Contact</a></li></ul></div>
+      <div><h4>Downloads</h4><ul>
+        <li><a href="/downloads/">All downloads</a></li>
+        <li><a href="/downloads/windows/">Windows</a></li>
+        <li><a href="/downloads/linux/">Linux</a></li>
+        <li><a href="/downloads/macos/">macOS</a></li></ul></div>
+      <div><h4>Documentation</h4><ul>
+        <li><a href="/docs/guide.html">User guide</a></li>
+        <li><a href="/docs/sync.html">Syncing devices</a></li>
+        <li><a href="/docs/architecture.html">Architecture</a></li>
+        <li><a href="/docs/source.html">Running from source</a></li>
+        <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
+      <div><h4>Security &amp; legal</h4><ul>
+        <li><a href="/security/">Security policy</a></li>
+        <li><a href="/security/#known-issues">Known issues</a></li>
+        <li><a href="/license/">License</a></li>
+        <li><a href="/license/#preview-terms">Preview terms</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
+        <li><a href="/news/">News</a></li></ul></div>
+    </div>
+    <div class="legal">Copyright &copy; 2026 MonoLog Vault. Source-available under the
+      <a href="/license/">PolyForm Noncommercial License 1.0.0</a>.
+      This site uses no cookies, analytics or trackers.</div>
+  </div>
+</div>
+</body>
+</html>
