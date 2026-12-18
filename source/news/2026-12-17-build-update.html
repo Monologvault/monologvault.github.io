@@ -1,0 +1,23 @@
+<!--
+title: Updated 0.1.0 build: install, uninstall and ledgers
+date: 2026-12-17
+time: 20:00
+id: build-update
+-->
+<p>The Windows build of 0.1.0 Preview has been updated. <a href="/downloads/windows/">Download it again</a>;
+  the new checksums are on the download page.</p>
+<ul>
+  <li><b>Install fix.</b> The first installer could fail with <i>"The drive or UNC share you selected does
+    not exist or is not accessible"</i> when MonoLog had been installed before on a drive that is no
+    longer connected. It now falls back to the default folder.</li>
+  <li><b>Already installed?</b> Setup no longer installs over an existing copy. It offers Close,
+    Uninstall or Report a problem.</li>
+  <li><b>Clean uninstall.</b> Uninstalling now removes everything MonoLog keeps on the computer except
+    your vaults and their sync ledgers. That includes the device key, so devices must be paired again
+    after reinstalling.</li>
+  <li><b>Ledgers moved.</b> Each vault's sync ledger now lives in
+    <code>%LOCALAPPDATA%\MonoLog\Ledgers</code> instead of next to the vault. An existing ledger is moved
+    there the first time the vault is opened.</li>
+  <li><b>Vaults travel on their own.</b> If a computer has no ledger for a vault, for example because it
+    arrived on a USB drive, MonoLog rebuilds one from the vault itself.</li>
+</ul>

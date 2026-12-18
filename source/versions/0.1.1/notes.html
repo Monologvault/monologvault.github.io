@@ -1,0 +1,60 @@
+<!--
+version: 0.1.1
+The release notes of 0.1.1 (Unstable). Use <h3> and below: the page puts this under "Release notes".
+-->
+      <p>Keyboard shortcuts, key tips, Copy and Paste inside the vault, and a move to the
+        GNU AGPL. Released 17 December 2026.</p>
+
+      <h3>Keyboard shortcuts</h3>
+      <table class="data">
+        <tr><th style="width:230px">Keys</th><th>What they do</th></tr>
+        <tr><td>Ctrl+C, Ctrl+X, Ctrl+V</td><td>Copy, cut and paste files and folders inside the vault. A copy is a new, independent file.</td></tr>
+        <tr><td>Ctrl+V</td><td>Paste files copied in File Explorer: they are ingested into the open folder.</td></tr>
+        <tr><td>Ctrl+Plus, Ctrl+Minus, Ctrl+0</td><td>Zoom the file list in, out, or back to 100%. Ctrl + mouse wheel works too.</td></tr>
+        <tr><td>Alt</td><td>Key tips, as in Microsoft Office: a letter appears on every tab and ribbon button. Press it to use that button; Esc steps back.</td></tr>
+        <tr><td>F1</td><td>List all shortcuts.</td></tr>
+      </table>
+      <ul>
+        <li><b>Nothing about your files reaches the system clipboard.</b> Copy and Cut keep the selection inside
+          MonoLog; other programs only see a random token.</li>
+        <li><b>Every change still goes through the vault's single writer,</b> so a paste cannot collide with a
+          sync.</li>
+        <li><b>Your zoom level is remembered.</b></li>
+      </ul>
+
+      <h3>Free software: GNU AGPL-3.0-or-later</h3>
+      <p>MonoLog Vault is now licensed under the GNU Affero General Public License, version 3 or later. Use it
+        for any purpose, including commercial use; study it, change it and share it under the same license. 0.1.0
+        was released under the PolyForm Noncommercial License, kept for the record. A new <b>About</b> dialog shows
+        the version, copyright, license and a link to the source. See <a href="/license/">License</a>.</p>
+
+      <h3>Security and reliability fixes</h3>
+      <ul>
+        <li><b>Ghost Mode noticed only some edits.</b> An edit that kept a file's size and modification time was
+          missed, because the content check compared hashes made with two different algorithms. Fixed.</li>
+        <li><b>Passwords and keys are erased where MonoLog can reach them.</b> The master password, the PIN and the
+          intermediate Argon2id output are zeroed right after key derivation, and the vault keys are kept in
+          page-locked memory and zeroed on lock. <a href="#memory">What is still out of reach</a>.</li>
+        <li><b>Ghost Mode copies are shredded properly:</b> overwritten with zeros, flushed, renamed and deleted.</li>
+        <li><b>A paired device's name can no longer steer where a received vault is written</b> (part of H3).</li>
+        <li><b>Re-keying a vault kept on another drive than <code>%TEMP%</code> works,</b> and clone transfers use a
+          randomly named temporary file.</li>
+      </ul>
+
+      <h3>Installer</h3>
+      <ul>
+        <li>The installer is now <code>MonoLog-Setup-0.1.1-unstable.exe</code>, and Windows lists the app as
+          "MonoLog Vault 0.1.1 (Unstable)", published by Varun Panicker.</li>
+        <li>If MonoLog is already installed, <b>Report a problem</b> in Setup opens the
+          <a href="/contact/#report">contact page</a>.</li>
+        <li>The builds are <b>not code-signed yet</b>, so SmartScreen will still warn. Signing through the SignPath
+          Foundation's open-source programme is being set up.</li>
+      </ul>
+
+      <h3>Upgrading from 0.1.0</h3>
+      <p>Run the new installer. Setup sees the installed copy and offers to uninstall it first. Your vaults and their
+        sync ledgers are kept and open in 0.1.1 unchanged. Device keys and the list of trusted devices go with the old
+        version, so pair your devices again afterwards. Upgrade every device you sync with.</p>
+      <p class="small">The same notes are in
+        <a href="{{gh}}/blob/main/docs/release-notes/0.1.1-unstable.md">docs/release-notes/0.1.1-unstable.md</a>, and
+        every change is in the <a href="{{gh}}/blob/main/CHANGELOG.md">changelog</a>.</p>

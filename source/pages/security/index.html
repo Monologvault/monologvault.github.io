@@ -1,0 +1,114 @@
+<!--
+title: Security
+nav: security
+crumbs: Security
+sidebar: none
+-->
+      <h1>Security</h1>
+      <div class="notice red"><b>Unstable release. Not independently security-audited. Don't use it as the
+        only copy of important data.</b> Known weaknesses are listed openly for every release, and some are serious.
+        Use MonoLog Vault to try the idea, not to protect anything you cannot afford to lose or to have exposed.</div>
+      <div class="toc"><b>Contents</b><ol>
+        <li><a href="#reporting">Reporting a vulnerability</a></li>
+        <li><a href="#supported">Supported versions</a></li>
+        <li><a href="#scope">Scope</a></li>
+        <li><a href="#known-issues">Known issues, by version</a></li>
+        <li><a href="#memory-background">Memory and disk: what no version can promise</a></li>
+        <li><a href="#advice">Protecting yourself today</a></li></ol></div>
+
+      <h2 id="reporting">1. Reporting a vulnerability</h2>
+      <p><b>Please do not open a public issue for a security problem.</b> Report it privately:</p>
+      <ul>
+        <li><b>GitHub:</b> on the <a href="https://github.com/Monologvault/monolog/security">repository's Security tab</a>, choose
+          <b>Report a vulnerability</b>. Only the maintainers can see it.</li>
+        <li><b>Email:</b> <a href="mailto:security@monologvault.org">security@monologvault.org</a></li>
+      </ul>
+      <p>Include the version, your operating system, what you did, what happened and what you expected,
+        and a proof of concept if you have one. Please don't send real vault passwords or real vault files.</p>
+      <table class="data">
+        <tr><th style="width:200px">What to expect</th><th></th></tr>
+        <tr><td>Acknowledgement</td><td>Within 7 days.</td></tr>
+        <tr><td>Disclosure</td><td>Agreed with you; 90 days after your report by default, or sooner once a fix is released.</td></tr>
+        <tr><td>Credit</td><td>In the release notes, unless you would rather stay anonymous.</td></tr>
+        <tr><td>Bug bounty</td><td>None.</td></tr>
+      </table>
+      <p><b>Good-faith research</b> is welcome: we will not pursue research done on your own devices, vaults and
+        network, that avoids harming other people's data or privacy, and that is reported to us privately first.</p>
+
+      <h2 id="supported">2. Supported versions</h2>
+      <p>Only the <b>latest release</b> receives fixes; it is <b>{{latest_label}}</b>. Every release so far is an
+        unstable release, which is why versions are written as "0.1.1 (Unstable)". The file format and the sync
+        protocol may change between releases.</p>
+
+      <h2 id="scope">3. Scope</h2>
+      <div class="cols">
+        <div><h4>In scope</h4><ul>
+          <li>the MonoLog Vault code: desktop app and command line;</li>
+          <li>the <code>.scaf</code> vault format;</li>
+          <li>the pairing, clone and sync protocols;</li>
+          <li>the Windows installer and the build scripts.</li></ul></div>
+        <div><h4>Out of scope</h4><ul>
+          <li>bugs in third-party components (Python, Qt, OpenSSL, liboqs): report those upstream, and tell us
+            too if MonoLog uses them unsafely;</li>
+          <li>attacks that need full control of an unlocked, running computer;</li>
+          <li>social engineering, and flooding the local network.</li></ul></div>
+      </div>
+
+      <h2 id="known-issues">4. Known issues, by version</h2>
+      <p><b>Which version of MonoLog Vault are you using?</b> Each release has its own list of security limitations,
+        because what is fixed and what is still open changes from one release to the next. Choose yours below.
+        You can see your version under <b>About</b> in the app, or in the installer's file name.</p>
+{{security_versions}}
+      <p class="small">A release's list describes that release as it was published. It is not updated when a later
+        release fixes something: the fix appears in the later release's list instead.</p>
+
+      <h2 id="memory-background">5. Memory and disk: what no version can promise</h2>
+      <p id="memory">MonoLog Vault is written in Python, and Python does not manage memory with secrets in mind.
+        Each release's page says exactly which secrets that version wipes. These limits apply to all of them.</p>
+      <p><b>Why some copies stay out of reach:</b></p>
+      <ol>
+        <li><b>Copies made before MonoLog gets the secret.</b> Qt keeps the typed password as a
+          <code>QString</code> and Python receives it as a <code>str</code>. Neither can be wiped safely.</li>
+        <li><b>Copies inside libraries.</b> OpenSSL and liboqs copy keys into their own memory. They clear
+          them on release, but MonoLog cannot check or control that.</li>
+        <li><b>Freed memory is not cleared.</b> Decrypted chunks come back from the library as new objects.
+          When they are freed, their contents stay readable until the memory is reused.</li>
+        <li><b>Only the vault keys are page-locked.</b> Anything else can be written to the page file, the
+          hibernation file or a crash dump.</li>
+      </ol>
+      <p>In practice, <b>while MonoLog is open</b>, and for an unpredictable time after a vault is locked,
+        anything able to read its memory (malware running as you, an administrator, a debugger, a memory dump)
+        may find the password, file contents and metadata. After a crash or hibernation, some of the same data
+        may also be on disk.</p>
+
+      <h3 id="erasing-files">Erasing files</h3>
+      <p>Zeroing a file is easy: open it with <code>r+b</code>, write zeros over every byte, flush, sync, then
+        delete it. Since 0.1.1, MonoLog does exactly that with Ghost Mode copies, and renames each file first so
+        its name is not left behind. What overwriting cannot promise is that the <i>old</i> bytes are gone from the drive:</p>
+      <ul>
+        <li><b>SSDs and flash drives</b> never overwrite in place. They write the zeros to fresh flash cells and
+          only mark the old ones as unused. The old cells keep their contents until the drive erases them
+          internally, and the operating system cannot reach them.</li>
+        <li><b>Copy-on-write filesystems</b> (APFS, Btrfs, ZFS) also write the zeros somewhere new.</li>
+        <li><b>Snapshots and backups</b> keep their own copies: Volume Shadow Copies, Time Machine, and
+          cloud-synced folders.</li>
+      </ul>
+      <p>On a hard disk with NTFS or ext4 the overwrite does destroy the contents. Everywhere else, only
+        <b>full-disk encryption</b> protects the leftovers. This is why MonoLog never writes vault contents to
+        disk unencrypted, except for a Ghost Mode file you open yourself. The temporary files written during
+        clone and re-key contain only ciphertext.</p>
+      <p><b>What would close the remaining gaps</b> is moving key handling into a small native component (Rust
+        or C) that keeps secrets in locked memory, wipes them reliably and gives Python only opaque handles.
+        This is planned but not in a release yet. The full analysis is in
+        <a href="https://github.com/Monologvault/monolog/blob/main/SECURITY.md#python-memory-limitations">SECURITY.md</a>.</p>
+
+      <h2 id="advice">6. Protecting yourself today</h2>
+      <ul>
+        <li><b>Turn on full-disk encryption</b> (BitLocker, FileVault, LUKS). It also covers the page file,
+          the hibernation file and Ghost Mode's temporary copies.</li>
+        <li><b>Pair devices only on a network you trust,</b> never on public Wi-Fi.</li>
+        <li><b>Lock vaults and close MonoLog when you are done.</b> Restarting clears memory.</li>
+        <li><b>Use a long master password.</b> The PIN adds little strength on its own.</li>
+        <li><b>Keep your own copies</b> of anything important, outside the vault.</li>
+        <li><b>Check the checksum</b> of every download, and download only from this site or the GitHub repository.</li>
+      </ul>

@@ -1,0 +1,53 @@
+<!--
+title: FAQ
+nav: docs
+crumbs: Documentation=/docs/ > FAQ
+sidebar: docs
+-->
+      <h1>Frequently asked questions</h1>
+      <h3>Is MonoLog Vault safe to use for my important files?</h3>
+      <p>Not yet. It is an unstable release that has not been independently audited, and it has
+        <a href="/security/#known-issues">known weaknesses</a>, some serious. Use it to try the idea and
+        keep your own copies of anything you put in it.</p>
+      <h3>I forgot my password or PIN. Can you recover my vault?</h3>
+      <p>No. Nobody can. The key is derived from your password and PIN and is not stored anywhere else.</p>
+      <h3>Does it sync over the internet?</h3>
+      <p>No. Devices sync only when they are on the same local network. There is no server.</p>
+      <h3>Does it send any data to you?</h3>
+      <p>No. The app has no telemetry and makes no internet connections. On your local network it
+        announces your computer's hostname, a device identifier and its port, so that your devices can
+        find each other.</p>
+      <h3>Why does Windows say "Windows protected your PC"?</h3>
+      <p>The installer is not code-signed yet, so Windows does not know the publisher. Check the file's
+        <a href="/downloads/#verify">checksum</a>, then click <b>More info &rarr; Run anyway</b>.</p>
+      <h3>The installer says "The drive or UNC share you selected does not exist".</h3>
+      <p>This happened with the first 0.1.0 installer when an earlier install had been on a drive that is
+        no longer connected. Download the installer again; the build of 17 December 2026 falls back to the
+        default folder.</p>
+      <h3>Why "post-quantum"?</h3>
+      <p>Classic key exchange and signatures (RSA, elliptic curves) could be broken by a large quantum
+        computer, and traffic recorded today could be decrypted later. ML-KEM and ML-DSA are NIST's
+        standards designed to resist that. File encryption itself uses AES-256-GCM, which is not
+        threatened in the same way.</p>
+      <h3>Is there a Linux or macOS version?</h3>
+      <p>It runs from source on both. Packaged builds are not available yet; see
+        <a href="/downloads/linux/">Linux</a> and <a href="/downloads/macos/">macOS</a>.</p>
+      <h3>Can I use it at work?</h3>
+      <p>Yes. Since 0.1.1, MonoLog Vault is free software under the GNU AGPL, which allows any use, commercial
+        included. If you share a changed version, the AGPL's conditions apply; see <a href="/license/">License</a>.
+        Remember it is an unstable release that has not been security-audited.</p>
+      <h3>How many devices can share a vault?</h3>
+      <p>Up to 5.</p>
+      <h3>Does uninstalling delete my vaults?</h3>
+      <p>No. Your vaults and their sync ledgers stay. Everything else MonoLog keeps on the computer is
+        removed, including the device key and the list of trusted devices, so pair your devices again after
+        reinstalling.</p>
+      <h3>Can I move a vault with a USB drive?</h3>
+      <p>Yes. Copy the <code>.scaf</code> file and open it on the other computer. MonoLog rebuilds that
+        computer's sync ledger for it automatically.</p>
+      <h3>The installer says MonoLog is already installed.</h3>
+      <p>Setup does not install over an existing copy. Choose <b>Uninstall</b> to remove it (your vaults are
+        kept) and then run the installer again, <b>Close</b> to leave it, or <b>Report a problem</b> to email us.</p>
+      <h3>Can I contribute?</h3>
+      <p>Pull requests are not accepted yet. Bug reports and testing are welcome on
+        <a href="https://github.com/Monologvault/monolog/issues">GitHub</a>; security problems should be <a href="/security/#reporting">reported privately</a>.</p>

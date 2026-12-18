@@ -1,0 +1,135 @@
+<!--
+title: User guide
+nav: docs
+crumbs: Documentation=/docs/ > User guide
+sidebar: docs
+-->
+      <h1>User guide</h1>
+      <div class="toc"><b>Contents</b><ol>
+        <li><a href="#install">Installing</a></li>
+        <li><a href="#create">Creating a vault</a></li>
+        <li><a href="#home">The Home page</a></li>
+        <li><a href="#files">Working with files</a></li>
+        <li><a href="#ghost">Editing files (Ghost Mode)</a></li>
+        <li><a href="#versions">Versions, deleting and restoring</a></li>
+        <li><a href="#menu">The File menu</a></li>
+        <li><a href="#lock">Locking</a></li>
+        <li><a href="#recovery">Crash recovery</a></li>
+        <li><a href="#storage">Where things are stored</a></li>
+        <li><a href="#cli">The command-line app</a></li></ol></div>
+
+      <h2 id="install">1. Installing</h2>
+      <p>On Windows, download the installer from the <a href="/downloads/windows/">Windows downloads</a>
+        page. On Linux and macOS, <a href="/docs/source.html">run it from source</a>.</p>
+
+      <h2 id="create">2. Creating a vault</h2>
+      <p>On the Home page, click <b>+</b> and choose where to save the new vault. You then set two secrets:</p>
+      <table class="data">
+        <tr><th style="width:160px">Secret</th><th>Rules</th></tr>
+        <tr><td>Master password</td><td>At least 5 characters. This is the real protection: make it long.</td></tr>
+        <tr><td>PIN</td><td>At least 4 digits. It adds a second factor but little strength on its own.</td></tr>
+      </table>
+      <div class="notice"><b>There is no password reset.</b> If you forget either secret, nobody can open
+        the vault, including us. Write them down somewhere safe.</div>
+
+      <h2 id="home">3. The Home page</h2>
+      <p>The Home page lists your vaults as tiles or as a list (the toggle at the top right is remembered).</p>
+      <table class="data">
+        <tr><th style="width:160px">Button</th><th>Action</th></tr>
+        <tr><td><b>+</b></td><td>Create a new vault anywhere you choose.</td></tr>
+        <tr><td>Folder button</td><td>Open an existing <code>.scaf</code> vault from disk.</td></tr>
+        <tr><td>Link button</td><td>Clone a vault from another device (see <a href="/docs/sync.html#clone">Syncing</a>).</td></tr>
+      </table>
+      <p>Right-click a vault for <b>Open</b>, <b>Show in folder</b>, <b>Remove from Home</b> (forgets it;
+        the file stays) and <b>Delete vault</b> (deletes the vault and its ledger; this is not a secure wipe).</p>
+
+      <h2 id="files">4. Working with files</h2>
+      <p>Inside a vault, the <b>Home tab</b> has these actions:</p>
+      <ul>
+        <li><b>Ingest</b> files or folders, or drag and drop them onto the window.</li>
+        <li><b>New folder</b>, <b>Rename</b> (F2), <b>Export</b> (decrypts a copy to a folder you choose).</li>
+        <li><b>Move to Recycle Bin</b> and <b>Restore Deleted</b>.</li>
+        <li>Click and drag in the list to select several items with a box.</li>
+        <li>Selecting an image shows a preview. Previews are decrypted in memory only, never to disk.</li>
+        <li><b>Exit Vault</b> locks the vault and returns to the Home page; MonoLog stays open.</li>
+      </ul>
+
+      <h2 id="ghost">5. Editing files (Ghost Mode)</h2>
+      <p>Opening a file decrypts it to a temporary folder and opens it in its usual app. When you save
+        and close it, MonoLog takes your edits back in as a new version, then overwrites and deletes the
+        temporary copy.</p>
+      <div class="notice"><b>While a file is open, its plaintext is on disk</b> in that temporary folder.
+        On SSDs, overwriting does not reliably erase it. Full-disk encryption (BitLocker, FileVault, LUKS)
+        protects it.</div>
+
+      <h2 id="versions">6. Versions, deleting and restoring</h2>
+      <p>Vaults are append-only. Every edit adds a new version and every delete only marks a file as
+        deleted. Use <b>Restore Deleted</b> (or <b>File &rarr; Restore Deleted Files</b>) to bring back
+        deleted files and earlier versions. They stay restorable until you defragment the vault.</p>
+
+      <h2 id="menu">7. The File menu</h2>
+      <table class="data">
+        <tr><th style="width:200px">Item</th><th>What it does</th></tr>
+        <tr><td>Lock and Close Vault</td><td>Locks the vault and wipes its keys from MonoLog's own variables.</td></tr>
+        <tr><td>Change Vault Password</td><td>Sets a new password and PIN. Only the small key block is
+          re-encrypted; your files are not touched.</td></tr>
+        <tr><td>Defragment Vault</td><td>Rewrites the vault without deleted files and old versions, to
+          reclaim space. After this they can no longer be restored.</td></tr>
+        <tr><td>Restore Deleted Files</td><td>Lists deleted files and old versions to restore.</td></tr>
+        <tr><td>Exit MonoLog</td><td>Locks everything and quits.</td></tr>
+      </table>
+
+      <h2 id="lock">8. Locking</h2>
+      <p>The vault locks automatically after <b>10 minutes</b> without input. Locking first saves any
+        open Ghost Mode edits and lets pending writes finish. Lock your vaults and close MonoLog when you
+        are done; restarting the computer clears its memory.</p>
+
+      <h2 id="recovery">9. Crash recovery</h2>
+      <p>Before MonoLog rewrites the start of a vault (for example when you change the password), it saves
+        the old bytes next to the vault in small backup files ending in <code>.ahs</code>, <code>.als</code>
+        and <code>.ams</code>, and deletes them once the write is safely on disk.</p>
+      <p>If a vault does not open but your password is right, the desktop app checks those backups. It
+        first tries them in memory, and only if the vault then opens does it apply them. Used backups are
+        kept with a <code>.restored</code> ending. A wrong password never triggers a write.</p>
+
+      <h2 id="storage">10. Where things are stored</h2>
+      <table class="data">
+        <tr><th style="width:220px">What</th><th>Where</th></tr>
+        <tr><td>Vault</td><td>A <code>.scaf</code> file wherever you created it (default
+          <code>~/MonoLog/Vaults</code>).</td></tr>
+        <tr><td>Sync ledger</td><td>This device's sync state for the vault (encrypted), in
+          <code>%LOCALAPPDATA%\MonoLog\Ledgers</code> on Windows, <code>~/Library/Application Support/MonoLog/Ledgers</code>
+          on macOS and <code>~/.local/share/MonoLog/Ledgers</code> on Linux.</td></tr>
+        <tr><td>Settings and log</td><td><code>~/MonoLog</code> (on Windows <code>%USERPROFILE%\MonoLog</code>).
+          Set <code>MONOLOG_HOME</code> to use another folder.</td></tr>
+        <tr><td>Device identity key</td><td>The operating system's credential store: Windows Credential
+          Manager, macOS Keychain or Secret Service on Linux.</td></tr>
+        <tr><td>Trusted devices list</td><td><code>known_devices.db</code> in the system temp folder
+          (unencrypted; see <a href="/security/#known-issues">M1</a>).</td></tr>
+      </table>
+      <p><b>Moving a vault by hand</b> (USB drive, external disk): copy just the <code>.scaf</code> file.
+        When a computer opens a vault it has no ledger for, it rebuilds one from the vault's own metadata,
+        with every file at its latest version. The same happens if a ledger is deleted or damaged. The
+        rebuilt ledger syncs normally; at worst a renamed file is downloaded again in full once.</p>
+
+      <h2 id="cli">11. The command-line app</h2>
+      <p>Start it with <code>python -m monolog.cli</code> (from source). Its main menu:</p>
+<pre><code>1. Create New Vault
+2. Unlock Existing Vault
+3. Clone / Import Vault from Peer (Network)
+4. Exit</code></pre>
+      <p>Once a vault is unlocked:</p>
+<pre><code>1. Add a File or Folder (Ingest)
+2. Open / Edit a File (Ghost Mode)
+3. Delete Files / Folders
+4. Rename a File / Folder
+5. Restore a Deleted / Archived Version
+6. View Network Sync Ledger
+7. Run Defragmentation (Vacuum)
+8. Rotate Master Encryption Key (Sever &amp; Isolate)
+9. Change Vault Password
+10. Lock &amp; Close Vault
+11. Network Sync, Pairing &amp; Device Manager
+12. Sync Policy (Local-Only Files &amp; Sync Health)</code></pre>
+      <div class="notice">The command line shows your password and PIN as you type them
+        (<a href="/security/#known-issues">L9</a>). Prefer the desktop app on a shared screen.</div>

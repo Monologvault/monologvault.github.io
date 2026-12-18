@@ -1,0 +1,46 @@
+<!--
+title: Downloads
+nav: downloads
+crumbs: Downloads
+sidebar: downloads
+-->
+      <h1>Download MonoLog Vault</h1>
+{{latest_summary}}
+      <div class="notice red"><b>Unstable release.</b> MonoLog Vault has not been independently
+        security-audited, and some known weaknesses are serious. Don't use it as the only copy of
+        important data. See <a href="/security/#known-issues">known issues</a>.</div>
+      <h2>Choose your operating system</h2>
+      <p id="os-hint" class="small">Pick the system you want to run MonoLog Vault on.</p>
+{{os_choice}}
+
+      <h2>All releases</h2>
+{{releases_table}}
+
+      <h2>Why only Windows so far?</h2>
+      <p>The packaged app is built with PyInstaller, which can only build for the system it runs on.
+        A Linux build has to be made on Linux, and a macOS build on a Mac, for each processor type.
+        Until those builds exist, Linux and macOS users can run MonoLog Vault from its source code,
+        which works on all three systems.</p>
+
+      <h2 id="verify">Verifying a download</h2>
+      <p>The downloads are not code-signed yet. Each release publishes a <code>SHA256SUMS.txt</code> file
+        with the SHA-256 checksum of every download. Compare the checksum before you run anything:</p>
+      <table class="data">
+        <tr><th style="width:110px">System</th><th>Command</th></tr>
+        <tr><td>Windows</td><td><code>Get-FileHash .\{{latest_installer:windows}} -Algorithm SHA256</code> (PowerShell)</td></tr>
+        <tr><td>Linux</td><td><code>sha256sum -c SHA256SUMS.txt</code></td></tr>
+        <tr><td>macOS</td><td><code>shasum -a 256 -c SHA256SUMS.txt</code></td></tr>
+      </table>
+      <p>If the result does not match the line for that file, don't run the file, and please
+        <a href="/security/#reporting">tell us</a>.</p>
+      <script>
+        (function () {
+          var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
+          var os = /win/i.test(ua) ? "windows" : /mac/i.test(ua) ? "macos" : /linux|x11/i.test(ua) ? "linux" : "";
+          var names = { windows: "Windows", macos: "macOS", linux: "Linux" };
+          if (!os) return;
+          var link = document.querySelector('.os-choice a[data-os="' + os + '"]');
+          if (link) link.classList.add("here");
+          document.getElementById("os-hint").innerHTML = "It looks like you are using <b>" + names[os] + "</b>. Its downloads are highlighted below.";
+        })();
+      </script>

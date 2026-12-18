@@ -1,0 +1,82 @@
+<!--
+title: Running from source
+nav: docs
+crumbs: Documentation=/docs/ > Running from source
+sidebar: docs
+-->
+      <h1>Running from source</h1>
+      <div class="toc"><b>Contents</b><ol>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#liboqs">Building liboqs</a></li>
+        <li><a href="#install">Installing MonoLog Vault</a></li>
+        <li><a href="#run">Running</a></li>
+        <li><a href="#build">Building the packaged app</a></li>
+        <li><a href="#layout">Repository layout</a></li></ol></div>
+
+      <h2 id="requirements">1. Requirements</h2>
+      <ul>
+        <li>Python 3.10 or newer (developed on 3.11)</li>
+        <li>Git, CMake and a C compiler (Visual Studio Build Tools on Windows, Xcode command-line tools on macOS,
+          <code>build-essential</code> on Debian/Ubuntu)</li>
+      </ul>
+
+      <h2 id="liboqs">2. Building liboqs</h2>
+      <p><code>liboqs-python</code> is only a binding: it needs the liboqs shared library. Build it once:</p>
+<pre><code>git clone --depth 1 --branch 0.15.0 https://github.com/open-quantum-safe/liboqs
+cmake -S liboqs -B liboqs/build -DBUILD_SHARED_LIBS=ON -DOQS_USE_OPENSSL=OFF -DOQS_BUILD_ONLY_LIB=ON
+cmake --build liboqs/build --config Release</code></pre>
+      <p>Then put the folder containing <code>oqs.dll</code>, <code>liboqs.so</code> or <code>liboqs.dylib</code>
+        on <code>PATH</code> (Windows), or set <code>OQS_INSTALL_PATH</code> to the install prefix. If
+        <code>liboqs-python</code> finds nothing, it tries to download and build liboqs by itself.
+        liboqs 0.14 and 0.15 interoperate.</p>
+
+      <h2 id="install">3. Installing MonoLog Vault</h2>
+<pre><code>git clone https://github.com/Monologvault/monolog.git
+cd monolog
+python -m venv .venv
+.venv\Scripts\activate                # Windows
+# source .venv/bin/activate           # macOS / Linux
+pip install -r requirements.txt       # pinned, tested versions
+pip install -e . --no-deps            # makes the monolog package importable</code></pre>
+      <div class="notice red"><b>Never run <code>pip install oqs</code>.</b> A PyPI package named
+        <code>oqs</code> exists, but it is unrelated, and it overwrites liboqs-python's files.</div>
+
+      <h2 id="run">4. Running</h2>
+<pre><code>python -m monolog          # desktop app   (or: monolog)
+python -m monolog.cli      # command line  (or: monolog-cli)</code></pre>
+      <p>From a source checkout, both keep their working files (<code>Vaults/</code>) in the
+        repository folder, which Git ignores. Sync ledgers always go to the per-user app data folder
+        (<code>MONOLOG_LEDGER_DIR</code> overrides it). The installed app uses <code>~/MonoLog</code> instead.
+        <code>MONOLOG_HOME</code> overrides either.</p>
+
+      <h2 id="build">5. Building the packaged app</h2>
+<pre><code>pip install -r requirements-dev.txt          # PyInstaller and Pillow
+winget install JRSoftware.InnoSetup          # Windows only, for the installer
+python packaging/build.py                    # --no-installer to skip the Setup.exe</code></pre>
+      <p>This builds a standalone app with PyInstaller into <code>dist/windows</code>, <code>dist/linux</code>
+        or <code>dist/macos</code> (plus a zip or tar.gz). On Windows it then wraps that folder with Inno
+        Setup into <code>MonoLog-Setup-&lt;version&gt;-unstable.exe</code> and writes <code>SHA256SUMS.txt</code>.</p>
+      <ul>
+        <li>The build bundles the liboqs library of the build machine and generates
+          <code>THIRD_PARTY_NOTICES.md</code>, which needs the liboqs source of the same version. Set
+          <code>MONOLOG_LIBOQS_SRC</code> to it if the build cannot find it.</li>
+        <li>PyInstaller cannot cross-compile: build once on each system and processor type.</li>
+        <li>The version number lives in one place, <code>src/monolog/__init__.py</code>.</li>
+      </ul>
+
+      <h2 id="layout">6. Repository layout</h2>
+<pre><code>LICENSE                  GNU AGPL-3.0 full text (the project is AGPL-3.0-or-later)
+NOTICE.md                Copyright notice, plain-language summary, licensing history
+TRADEMARKS.md            Use of the MonoLog Vault name and logo
+PREVIEW_TERMS.md         Unstable Release Terms and Conditions
+THIRD_PARTY_NOTICES.md   Licenses of everything bundled in the app
+SECURITY.md              Reporting vulnerabilities, known issues, memory limitations
+CONTRIBUTING.md          How to help
+src/monolog/             The Python package
+  cli.py                 Command-line app
+  gui/                   Desktop app (PySide6)
+  crypto_core/ daemons/ network/ orchestrator/ system/ vaultmap/   Backend
+packaging/               PyInstaller spec, build script, Inno Setup installer
+benchmarks/              Sync and raw-TCP benchmarks and their results
+docs/                    Guidebook, network specification, security review, release notes
+legacy/                  Earlier command-line apps, kept for reference</code></pre>

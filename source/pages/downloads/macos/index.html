@@ -1,0 +1,37 @@
+<!--
+title: macOS downloads
+nav: downloads
+crumbs: Downloads=/downloads/ > macOS
+sidebar: downloads
+-->
+      <h1>MonoLog Vault for macOS</h1>
+      <div class="notice blue"><b>No packaged build yet.</b> The packaged app is built with
+        PyInstaller, which has to run on the system it builds for. Until a macOS build is made,
+        run MonoLog Vault from its source code. It works the same.</div>
+{{downloads:macos}}
+      <h2>Run from source on macOS</h2>
+      <p>You need Python 3.10 or newer and CMake. With <a href="https://brew.sh">Homebrew</a>:</p>
+<pre><code>brew install python cmake git</code></pre>
+      <p>Build liboqs once (the post-quantum library):</p>
+<pre><code>git clone --depth 1 --branch 0.15.0 https://github.com/open-quantum-safe/liboqs
+cmake -S liboqs -B liboqs/build -DBUILD_SHARED_LIBS=ON -DOQS_USE_OPENSSL=OFF -DOQS_BUILD_ONLY_LIB=ON
+cmake --build liboqs/build --config Release
+sudo cmake --install liboqs/build</code></pre>
+      <p>Then get MonoLog Vault and start it:</p>
+<pre><code>git clone https://github.com/Monologvault/monolog.git
+cd monolog
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e . --no-deps
+python -m monolog          # desktop app
+python -m monolog.cli      # command line</code></pre>
+      <ul>
+        <li>Never run <code>pip install oqs</code>: that is an unrelated package and it breaks
+          <code>liboqs-python</code>.</li>
+        <li>macOS asks for <b>Local Network</b> permission the first time; sync needs it.</li>
+        <li>The device identity key is stored in the macOS Keychain.</li>
+        <li><b>Known issue H8:</b> on macOS, the vault lock file does not stop a second process from
+          opening the same vault. Run only one copy of MonoLog per vault.</li>
+      </ul>
+      <p>More detail: <a href="/docs/source.html">Running from source</a>.</p>

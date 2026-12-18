@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>User guide | MonoLog Vault</title>
   <meta name="description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta name="theme-color" content="#dff3ea">
   <meta property="og:title" content="User guide | MonoLog Vault">
   <meta property="og:description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
   <meta property="og:type" content="website">
@@ -16,35 +17,53 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body class="page-docs">
 <a class="skip" href="#content">Skip to content</a>
-<div class="page">
-  <div class="metabar">
-    <span>Encrypted vaults &middot; peer-to-peer sync &middot; post-quantum cryptography</span>
-    <span><a href="https://github.com/Monologvault/monolog">Source code</a><a href="/security/#reporting">Report a vulnerability</a><a href="/about/#contact">Contact</a></span>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt="MonoLog Vault logo"><span>MonoLog Vault</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/downloads/">Downloads</a>
+      <a href="/docs/" class="on" aria-current="page">Docs</a>
+      <a href="/security/">Security</a>
+      <a href="/license/">License</a>
+      <a href="/news/">News</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <a class="release-chip" href="/downloads/" title="Latest release">
+      <span class="dot"></span>0.1.1 (Unstable) <span class="sep">&middot;</span> 17 Dec 2026</a>
   </div>
-  <div class="masthead">
-    <a href="/"><img src="/assets/logo-64.png" width="64" height="64" alt="MonoLog Vault logo"></a>
-    <div>
-      <a class="title" href="/">MonoLog Vault</a>
-      <div class="motto">Your files, on your devices, encrypted. No server. No account.</div>
-    </div>
-    <div class="release">Latest: <b>0.1.0 Preview</b><br>Released 13 December 2026<br><a href="/downloads/">Downloads &raquo;</a></div>
-  </div>
-  <ul class="mainnav">
-    <li><a href="/">Home</a></li>
-    <li><a href="/about/">About</a></li>
-    <li><a href="/downloads/">Downloads</a></li>
-    <li><a href="/docs/" class="on">Documentation</a></li>
-    <li><a href="/security/">Security</a></li>
-    <li><a href="/license/">License</a></li>
-    <li><a href="/news/">News</a></li>
-  </ul>
-  <div class="crumbs"><a href="/">Home</a> &raquo; <a href="/docs/">Documentation</a> &raquo; User guide</div>
-  <div class="body">
-    <div class="content" id="content">
-
+</header>
+<main id="content">
+<section class="band">
+  <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <i>/</i> <a href="/docs/">Documentation</a> <i>/</i> <span>User guide</span></nav>
       <h1>User guide</h1>
+  </div>
+</section>
+<div class="wrap body has-side">
+    <aside class="side">
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="/docs/">Contents</a></li>
+        <li><a href="/docs/guide.html" class="on">User guide</a></li>
+        <li><a href="/docs/sync.html">Syncing devices</a></li>
+        <li><a href="/docs/architecture.html">Architecture</a></li>
+        <li><a href="/docs/source.html">Running from source</a></li>
+        <li><a href="/docs/benchmarks.html">Benchmarks</a></li>
+        <li><a href="/docs/faq.html">FAQ</a></li>
+      </ul>
+      <h4>Papers &amp; specifications</h4>
+      <ul>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/MonoLog_Guidebook_v7.0.pdf">MonoLog Guidebook v7.0 (PDF)</a></li>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/Network-Specification-v4.0.txt">Network Specification v4.0</a></li>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/A%20Decentralized%20File%20Synchronization%20Architecture%20with%20Post-Quantum%20Cryptography%20and%20Append-Only%20Storage.md">Architecture paper</a></li>
+        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/SECURITY_REVIEW.md">Security review</a></li>
+      </ul>
+    </aside>
+    <article class="content">
       <div class="toc"><b>Contents</b><ol>
         <li><a href="#install">Installing</a></li>
         <li><a href="#create">Creating a vault</a></li>
@@ -173,59 +192,49 @@
 12. Sync Policy (Local-Only Files &amp; Sync Health)</code></pre>
       <div class="notice">The command line shows your password and PIN as you type them
         (<a href="/security/#known-issues">L9</a>). Prefer the desktop app on a shared screen.</div>
-
-    </div>
-    <div class="sidebar">
-      <h4>Documentation</h4>
-      <ul>
-        <li><a href="/docs/">Contents</a></li>
-        <li><a href="/docs/guide.html">User guide</a></li>
-        <li><a href="/docs/sync.html">Syncing devices</a></li>
-        <li><a href="/docs/architecture.html">Architecture</a></li>
-        <li><a href="/docs/source.html">Running from source</a></li>
-        <li><a href="/docs/benchmarks.html">Benchmarks</a></li>
-        <li><a href="/docs/faq.html">FAQ</a></li>
-      </ul>
-      <h4>Papers &amp; specifications</h4>
-      <ul>
-        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/MonoLog_Guidebook_v7.0.pdf">MonoLog Guidebook v7.0</a> (PDF)</li>
-        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/Network-Specification-v4.0.txt">Network Specification v4.0</a></li>
-        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/A%20Decentralized%20File%20Synchronization%20Architecture%20with%20Post-Quantum%20Cryptography%20and%20Append-Only%20Storage.md">Architecture paper</a></li>
-        <li><a href="https://github.com/Monologvault/monolog/blob/main/docs/SECURITY_REVIEW.md">Security review</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer">
-    <div class="map">
-      <div><h4>About</h4><ul>
-        <li><a href="/about/">What it is</a></li>
-        <li><a href="/about/#features">Features</a></li>
-        <li><a href="/about/#status">Project status</a></li>
-        <li><a href="/about/#contact">Contact</a></li></ul></div>
-      <div><h4>Downloads</h4><ul>
-        <li><a href="/downloads/">All downloads</a></li>
-        <li><a href="/downloads/windows/">Windows</a></li>
-        <li><a href="/downloads/linux/">Linux</a></li>
-        <li><a href="/downloads/macos/">macOS</a></li></ul></div>
-      <div><h4>Documentation</h4><ul>
-        <li><a href="/docs/guide.html">User guide</a></li>
-        <li><a href="/docs/sync.html">Syncing devices</a></li>
-        <li><a href="/docs/architecture.html">Architecture</a></li>
-        <li><a href="/docs/source.html">Running from source</a></li>
-        <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
-      <div><h4>Security &amp; legal</h4><ul>
-        <li><a href="/security/">Security policy</a></li>
-        <li><a href="/security/#known-issues">Known issues</a></li>
-        <li><a href="/license/">License</a></li>
-        <li><a href="/license/#preview-terms">Preview terms</a></li></ul></div>
-      <div><h4>Elsewhere</h4><ul>
-        <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
-        <li><a href="/news/">News</a></li></ul></div>
-    </div>
-    <div class="legal">Copyright &copy; 2026 MonoLog Vault. Source-available under the
-      <a href="/license/">PolyForm Noncommercial License 1.0.0</a>.
-      This site uses no cookies, analytics or trackers.</div>
-  </div>
+    </article>
 </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt=""><span>MonoLog Vault</span></a>
+      <p>Your files, on your devices, encrypted. No server. No account.</p>
+      <p class="foot-release">Latest: <a href="/downloads/">0.1.1 (Unstable)</a> &middot; 17 December 2026</p>
+    </div>
+    <div><h4>About</h4><ul>
+      <li><a href="/about/">What it is</a></li>
+      <li><a href="/about/#features">Features</a></li>
+      <li><a href="/about/#status">Project status</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/contact/#report">Report a problem</a></li></ul></div>
+    <div><h4>Downloads</h4><ul>
+      <li><a href="/downloads/">All downloads</a></li>
+      <li><a href="/downloads/windows/">Windows</a></li>
+      <li><a href="/downloads/linux/">Linux</a></li>
+      <li><a href="/downloads/macos/">macOS</a></li>
+      <li><a href="/releases/">All releases</a></li></ul></div>
+    <div><h4>Documentation</h4><ul>
+      <li><a href="/docs/guide.html">User guide</a></li>
+      <li><a href="/docs/sync.html">Syncing devices</a></li>
+      <li><a href="/docs/architecture.html">Architecture</a></li>
+      <li><a href="/docs/source.html">Running from source</a></li>
+      <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
+    <div><h4>Security &amp; legal</h4><ul>
+      <li><a href="/security/">Security policy</a></li>
+      <li><a href="/security/#known-issues">Known issues by version</a></li>
+      <li><a href="/security/#reporting">Report a vulnerability</a></li>
+      <li><a href="/license/">License</a></li>
+      <li><a href="/license/#preview-terms">Release terms</a></li>
+      <li><a href="/code-signing/">Code signing policy</a></li></ul></div>
+    <div><h4>Elsewhere</h4><ul>
+      <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
+      <li><a href="https://github.com/Monologvault/monolog/issues">Bug reports</a></li>
+      <li><a href="/news/">News</a></li></ul></div>
+  </div>
+  <div class="wrap legal">Copyright &copy; 2026 Varun Panicker. MonoLog Vault is free software under the
+    <a href="/license/">GNU AGPL-3.0-or-later</a>.
+    This site uses no cookies, analytics or trackers.</div>
+</footer>
 </body>
 </html>

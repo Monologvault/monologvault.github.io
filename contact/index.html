@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact and problem reports | MonoLog Vault</title>
+  <meta name="description" content="How to report a problem with MonoLog Vault, report a security issue, or contact the project.">
+  <meta name="theme-color" content="#dff3ea">
+  <meta property="og:title" content="Contact and problem reports | MonoLog Vault">
+  <meta property="og:description" content="How to report a problem with MonoLog Vault, report a security issue, or contact the project.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://monologvault.org/contact/">
+  <meta property="og:image" content="https://monologvault.org/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="page-contact">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt="MonoLog Vault logo"><span>MonoLog Vault</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/downloads/">Downloads</a>
+      <a href="/docs/">Docs</a>
+      <a href="/security/">Security</a>
+      <a href="/license/">License</a>
+      <a href="/news/">News</a>
+      <a href="/contact/" class="on" aria-current="page">Contact</a>
+    </nav>
+    <a class="release-chip" href="/downloads/" title="Latest release">
+      <span class="dot"></span>0.1.1 (Unstable) <span class="sep">&middot;</span> 17 Dec 2026</a>
+  </div>
+</header>
+<main id="content">
+<section class="band">
+  <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <i>/</i> <span>Contact</span></nav>
+      <h1>Contact and problem reports</h1>
+  </div>
+</section>
+<div class="wrap body">
+    <article class="content">
+      <p>MonoLog Vault is a small project, maintained by Varun Panicker, and still an unstable release. Every report is read. Pick the row
+        that fits, and for a problem, include the details listed below so it can be reproduced.</p>
+
+      <h2 id="where">Where to write</h2>
+      <table class="data">
+        <tr><th style="width:220px">Topic</th><th>Where</th></tr>
+        <tr><td><b>A problem with the app or the installer</b></td><td><a href="https://github.com/Monologvault/monolog/issues">GitHub issues</a>
+          (public), or <a href="mailto:admin@monologvault.org?subject=MonoLog%20problem%20report">admin@monologvault.org</a>
+          if you would rather not post publicly.</td></tr>
+        <tr><td><b>A security vulnerability</b></td><td><a href="mailto:security@monologvault.org">security@monologvault.org</a>,
+          or privately on GitHub (<a href="/security/#reporting">how</a>). Never in a public issue.</td></tr>
+        <tr><td>Commercial licensing</td><td><a href="mailto:licensing@monologvault.org">licensing@monologvault.org</a></td></tr>
+        <tr><td>Everything else</td><td><a href="mailto:admin@monologvault.org">admin@monologvault.org</a></td></tr>
+      </table>
+
+      <h2 id="report">Reporting a problem</h2>
+      <p>A good report says what you did, what happened, and what you expected instead. Please include:</p>
+      <table class="data">
+        <tr><th style="width:220px">Detail</th><th>Where to find it</th></tr>
+        <tr><td>MonoLog version</td><td>The installer's file name, or <b>About</b> in the app (for example 0.1.1 (Unstable)).</td></tr>
+        <tr><td>Operating system</td><td>Windows: <b>Settings &rarr; System &rarr; About</b>, for example "Windows 11 24H2, 64-bit".</td></tr>
+        <tr><td>Installer log (install problems)</td><td>Setup writes a log to your temporary folder. Press <b>Win+R</b>, type
+          <code>%TEMP%</code>, and attach the newest <code>Setup Log &hellip;.txt</code>.</td></tr>
+        <tr><td>App log (app problems)</td><td>The <code>monolog.log</code> file in your MonoLog folder (<code>%USERPROFILE%\MonoLog</code> on Windows).</td></tr>
+        <tr><td>Screenshot</td><td>Of any error message, if there was one.</td></tr>
+      </table>
+      <div class="notice red"><b>Never send</b> your master password, your PIN, or a vault file with real data in it.
+        Nobody from the project will ever ask for them.</div>
+
+      <h2 id="install">Common install problems</h2>
+      <p>Before writing, check the <a href="/docs/faq.html">FAQ</a>. It covers the "Windows protected your PC"
+        warning, the "drive or UNC share does not exist" message, and Setup saying MonoLog is already installed.</p>
+
+      <h2 id="response">What to expect</h2>
+      <ul>
+        <li>Security reports are acknowledged within 7 days (see the <a href="/security/#reporting">security policy</a>).</li>
+        <li>Other reports are answered as time allows. There is no paid support for unstable releases.</li>
+        <li>Pull requests are not accepted yet, but bug reports and testing are welcome.</li>
+      </ul>
+    </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt=""><span>MonoLog Vault</span></a>
+      <p>Your files, on your devices, encrypted. No server. No account.</p>
+      <p class="foot-release">Latest: <a href="/downloads/">0.1.1 (Unstable)</a> &middot; 17 December 2026</p>
+    </div>
+    <div><h4>About</h4><ul>
+      <li><a href="/about/">What it is</a></li>
+      <li><a href="/about/#features">Features</a></li>
+      <li><a href="/about/#status">Project status</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/contact/#report">Report a problem</a></li></ul></div>
+    <div><h4>Downloads</h4><ul>
+      <li><a href="/downloads/">All downloads</a></li>
+      <li><a href="/downloads/windows/">Windows</a></li>
+      <li><a href="/downloads/linux/">Linux</a></li>
+      <li><a href="/downloads/macos/">macOS</a></li>
+      <li><a href="/releases/">All releases</a></li></ul></div>
+    <div><h4>Documentation</h4><ul>
+      <li><a href="/docs/guide.html">User guide</a></li>
+      <li><a href="/docs/sync.html">Syncing devices</a></li>
+      <li><a href="/docs/architecture.html">Architecture</a></li>
+      <li><a href="/docs/source.html">Running from source</a></li>
+      <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
+    <div><h4>Security &amp; legal</h4><ul>
+      <li><a href="/security/">Security policy</a></li>
+      <li><a href="/security/#known-issues">Known issues by version</a></li>
+      <li><a href="/security/#reporting">Report a vulnerability</a></li>
+      <li><a href="/license/">License</a></li>
+      <li><a href="/license/#preview-terms">Release terms</a></li>
+      <li><a href="/code-signing/">Code signing policy</a></li></ul></div>
+    <div><h4>Elsewhere</h4><ul>
+      <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
+      <li><a href="https://github.com/Monologvault/monolog/issues">Bug reports</a></li>
+      <li><a href="/news/">News</a></li></ul></div>
+  </div>
+  <div class="wrap legal">Copyright &copy; 2026 Varun Panicker. MonoLog Vault is free software under the
+    <a href="/license/">GNU AGPL-3.0-or-later</a>.
+    This site uses no cookies, analytics or trackers.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!--
+version: 0.1.0
+The security limitations of 0.1.0 (Unstable): what was true of that build. Keep it as it was at release;
+do not update it for later fixes (those go in the later version's file).
+{{issues}} is the known-issues tables, written by `build.py --sync` from that version's SECURITY.md.
+-->
+      <div class="notice red"><b>Not independently security-audited.</b> These are the known weaknesses of
+        0.1.0, some of them serious. 0.1.0 no longer receives fixes: update to the latest release.</div>
+
+      <h3 id="known-issues">Known issues in 0.1.0</h3>
+      <p>Every item is described in detail in the
+        <a href="{{gh}}/blob/main/docs/SECURITY_REVIEW.md">security review</a>. <i>Observed</i> means it
+        happened in our tests; <i>Possible</i> means it follows from the design or the code but has not been
+        demonstrated.</p>
+{{issues}}
+
+      <h3 id="memory">Secrets in memory in 0.1.0</h3>
+      <p>0.1.0 wiped only a few of the copies of secrets it held. Most were left in memory until Python
+        reused it.</p>
+      <table class="data">
+        <tr><th style="width:190px">Secret</th><th style="width:120px">Wiped?</th><th>Details</th></tr>
+        <tr><td>Master password and PIN</td><td>No</td><td>Kept as a Python <code>str</code> and as <code>bytes</code>; the "clearing" in key derivation only rebound a name.</td></tr>
+        <tr><td>Key-encryption key</td><td>Partly</td><td>Only the <code>bytearray</code> copy, when the vault locked.</td></tr>
+        <tr><td>Data key</td><td>Partly</td><td>Only the <code>bytearray</code> copy, on lock. Copies inside the crypto library were not wiped by MonoLog.</td></tr>
+        <tr><td>Device identity key</td><td>Partly</td><td>One <code>bytearray</code> copy; several string and bytes copies were not.</td></tr>
+        <tr><td>Clone and re-key keys</td><td>Yes</td><td>Held in <code>bytearray</code>s and zeroed when done.</td></tr>
+        <tr><td>Decrypted file contents</td><td>Partly</td><td>The final image-preview buffer only.</td></tr>
+        <tr><td>File names and folders</td><td>No</td><td>Kept in memory while the vault was open.</td></tr>
+      </table>
+      <p>None of the vault keys were locked out of the page file. Ghost Mode copies were overwritten with zeros
+        and deleted, but not renamed first. Why some copies can never be reached from Python, and what that means
+        on SSDs, is explained on the <a href="/security/#memory-background">security page</a>.</p>

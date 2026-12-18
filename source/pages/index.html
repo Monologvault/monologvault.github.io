@@ -1,0 +1,94 @@
+<!--
+title: Home
+nav: home
+crumbs:
+sidebar: none
+layout: home
+-->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="kicker">Encrypted vault &middot; peer-to-peer sync &middot; post-quantum</p>
+      <h1>An encrypted vault for your files, synced between your own devices.</h1>
+      <p class="lead">MonoLog Vault keeps your files inside a single encrypted vault file. Devices you
+        pair keep their copies in sync directly over your local network. There is no cloud server in
+        between and no account to create.</p>
+      <p>Files are encrypted with AES-256-GCM under a key derived from both a master password and a PIN.
+        Devices pair and sync using the NIST post-quantum standards ML-KEM and ML-DSA. Every edit is kept
+        as a new version, so earlier versions and deleted files can be restored.</p>
+      <div class="cta">
+        <a class="btn big" href="/downloads/">Download for your machine</a>
+        <a class="btn ghost" href="/docs/guide.html">Read the user guide</a>
+      </div>
+      <p class="small"><a href="/docs/source.html">Run from source</a> &middot;
+        <a href="{{gh}}">Browse the source code</a> &middot;
+        <a href="{{latest_notes}}">Release notes</a></p>
+    </div>
+    <aside class="spec">
+      <h3>At a glance</h3>
+      <dl>
+        <dt>Latest version</dt><dd>{{latest_label}}</dd>
+        <dt>Released</dt><dd>{{latest_date}}</dd>
+        <dt>Packaged for</dt><dd>{{packaged_for}}</dd>
+        <dt>From source</dt><dd>Windows, Linux, macOS</dd>
+        <dt>Encryption</dt><dd>AES-256-GCM, Argon2id</dd>
+        <dt>Post-quantum</dt><dd>ML-KEM-1024, ML-DSA-65</dd>
+        <dt>Network</dt><dd>Local network only</dd>
+        <dt>Written in</dt><dd>Python 3.11, Qt, liboqs</dd>
+        <dt>License</dt><dd><a href="/license/">GNU AGPL-3.0, open source</a></dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="notice red"><b>Unstable release.</b> MonoLog Vault has not been independently
+    security-audited, and some known weaknesses are serious. Don't use it as the only copy of important
+    data. See <a href="/security/#known-issues">known issues</a>.</div>
+
+  <div class="tiles">
+    <a class="tile green" href="/docs/guide.html"><span class="tile-k">01</span><b>Get started</b>
+      <span>Install the app, create a vault with a master password and a PIN, and drag your files in. The
+        user guide walks through every screen.</span></a>
+    <a class="tile blue" href="/downloads/"><span class="tile-k">02</span><b>Download</b>
+      <span>Version {{latest_label}} is packaged for {{packaged_for}}. Linux and macOS users can run it
+        from source.</span></a>
+    <a class="tile green" href="/docs/architecture.html"><span class="tile-k">03</span><b>How it works</b>
+      <span>One <code>.scaf</code> container per vault, an append-only file stream and a post-quantum sync
+        protocol.</span></a>
+    <a class="tile blue" href="/security/"><span class="tile-k">04</span><b>Security</b>
+      <span>Every known weakness is listed openly, with its severity. Found a new one? Report it
+        privately.</span></a>
+  </div>
+
+  <div class="two">
+    <section>
+      <h2>Latest news</h2>
+{{news_latest}}
+      <p><a href="/news/">All news &rarr;</a></p>
+    </section>
+    <section>
+      <h2>What you can do with it</h2>
+      <ul class="checks">
+        <li><b>Keep private files in one encrypted file</b> that you can back up or move like any other file.</li>
+        <li><b>Sync a laptop and a desktop</b> on the same home network, without uploading anything.</li>
+        <li><b>Edit files in place.</b> Open a file in its usual app; your changes come back as a new version.</li>
+        <li><b>Undo mistakes.</b> Restore deleted files and earlier versions until you defragment.</li>
+        <li><b>Move a vault by USB drive.</b> Copy the <code>.scaf</code>; the other computer rebuilds its sync ledger.</li>
+        <li><b>Cut off a lost device.</b> Rotate the master key, or mark the device compromised so its copy erases itself.</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2>How a vault stays in sync</h2>
+  <ol class="steps">
+    <li><b>Pair once.</b> Turn on Pairing Mode on the device that has the vault. The new device shows a
+      6-digit PIN; type it on the first device to confirm both sides see the same keys.</li>
+    <li><b>Clone.</b> The new device receives a full copy of the vault and sets its own password and PIN.</li>
+    <li><b>Sync.</b> From then on, trusted devices find each other on the network, prove their identity with
+      ML-DSA signatures, agree a fresh session key with ML-KEM, and exchange only the changes the other side
+      is missing. Auto-Sync does this every 15 seconds.</li>
+  </ol>
+  <p class="small">Details: <a href="/docs/sync.html">Syncing devices</a> &middot;
+    <a href="/docs/architecture.html#protocol">Sync protocol</a></p>
+</div>

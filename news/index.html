@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News | MonoLog Vault</title>
   <meta name="description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta name="theme-color" content="#dff3ea">
   <meta property="og:title" content="News | MonoLog Vault">
   <meta property="og:description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
   <meta property="og:type" content="website">
@@ -16,104 +17,134 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body class="page-news">
 <a class="skip" href="#content">Skip to content</a>
-<div class="page">
-  <div class="metabar">
-    <span>Encrypted vaults &middot; peer-to-peer sync &middot; post-quantum cryptography</span>
-    <span><a href="https://github.com/Monologvault/monolog">Source code</a><a href="/security/#reporting">Report a vulnerability</a><a href="/about/#contact">Contact</a></span>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt="MonoLog Vault logo"><span>MonoLog Vault</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/downloads/">Downloads</a>
+      <a href="/docs/">Docs</a>
+      <a href="/security/">Security</a>
+      <a href="/license/">License</a>
+      <a href="/news/" class="on" aria-current="page">News</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <a class="release-chip" href="/downloads/" title="Latest release">
+      <span class="dot"></span>0.1.1 (Unstable) <span class="sep">&middot;</span> 17 Dec 2026</a>
   </div>
-  <div class="masthead">
-    <a href="/"><img src="/assets/logo-64.png" width="64" height="64" alt="MonoLog Vault logo"></a>
-    <div>
-      <a class="title" href="/">MonoLog Vault</a>
-      <div class="motto">Your files, on your devices, encrypted. No server. No account.</div>
-    </div>
-    <div class="release">Latest: <b>0.1.0 Preview</b><br>Released 13 December 2026<br><a href="/downloads/">Downloads &raquo;</a></div>
-  </div>
-  <ul class="mainnav">
-    <li><a href="/">Home</a></li>
-    <li><a href="/about/">About</a></li>
-    <li><a href="/downloads/">Downloads</a></li>
-    <li><a href="/docs/">Documentation</a></li>
-    <li><a href="/security/">Security</a></li>
-    <li><a href="/license/">License</a></li>
-    <li><a href="/news/" class="on">News</a></li>
-  </ul>
-  <div class="crumbs"><a href="/">Home</a> &raquo; News</div>
-  <div class="body">
-    <div class="content" id="content">
-
+</header>
+<main id="content">
+<section class="band">
+  <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <i>/</i> <span>News</span></nav>
       <h1>News</h1>
-
-      <h2 id="build-update">Updated 0.1.0 build: install, uninstall and ledgers</h2>
-      <p class="small">17 December 2026</p>
-      <p>The Windows build of 0.1.0 Preview has been updated. <a href="/downloads/windows/">Download it again</a>;
-        the new checksums are on the download page.</p>
-      <ul>
-        <li><b>Install fix.</b> The first installer could fail with <i>"The drive or UNC share you selected does
-          not exist or is not accessible"</i> when MonoLog had been installed before on a drive that is no
-          longer connected. It now falls back to the default folder.</li>
-        <li><b>Already installed?</b> Setup no longer installs over an existing copy. It offers Close,
-          Uninstall or Report a problem.</li>
-        <li><b>Clean uninstall.</b> Uninstalling now removes everything MonoLog keeps on the computer except
-          your vaults and their sync ledgers. That includes the device key, so devices must be paired again
-          after reinstalling.</li>
-        <li><b>Ledgers moved.</b> Each vault's sync ledger now lives in
-          <code>%LOCALAPPDATA%\MonoLog\Ledgers</code> instead of next to the vault. An existing ledger is moved
-          there the first time the vault is opened.</li>
-        <li><b>Vaults travel on their own.</b> If a computer has no ledger for a vault, for example because it
-          arrived on a USB drive, MonoLog rebuilds one from the vault itself.</li>
-      </ul>
-
-      <h2 id="docs">New website with full documentation</h2>
-      <p class="small">17 December 2026</p>
-      <p>The user guide, sync guide, architecture notes, benchmarks and security information are now on this
-        site, under <a href="/docs/">Documentation</a> and <a href="/security/">Security</a>. The GitHub
-        repository keeps the source code and a short README.</p>
-
-      <h2 id="preview">MonoLog Vault 0.1.0 Preview released</h2>
-      <p class="small">13 December 2026</p>
-      <p>The first public preview of MonoLog Vault is available for 64-bit Windows, along with the full source
-        code. It includes the desktop app and the command-line app, post-quantum pairing and sync, cloning to
-        new devices, versioned storage and crash recovery.</p>
-      <p>This is an experimental build: it has not been audited and has known security issues, which are
-        listed on the <a href="/security/#known-issues">Security</a> page. Read the
-        <a href="https://github.com/Monologvault/monolog/blob/main/docs/release-notes/0.1.0-preview.md">release notes</a>.</p>
-
-    </div>
   </div>
-  <div class="footer">
-    <div class="map">
-      <div><h4>About</h4><ul>
-        <li><a href="/about/">What it is</a></li>
-        <li><a href="/about/#features">Features</a></li>
-        <li><a href="/about/#status">Project status</a></li>
-        <li><a href="/about/#contact">Contact</a></li></ul></div>
-      <div><h4>Downloads</h4><ul>
-        <li><a href="/downloads/">All downloads</a></li>
-        <li><a href="/downloads/windows/">Windows</a></li>
-        <li><a href="/downloads/linux/">Linux</a></li>
-        <li><a href="/downloads/macos/">macOS</a></li></ul></div>
-      <div><h4>Documentation</h4><ul>
-        <li><a href="/docs/guide.html">User guide</a></li>
-        <li><a href="/docs/sync.html">Syncing devices</a></li>
-        <li><a href="/docs/architecture.html">Architecture</a></li>
-        <li><a href="/docs/source.html">Running from source</a></li>
-        <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
-      <div><h4>Security &amp; legal</h4><ul>
-        <li><a href="/security/">Security policy</a></li>
-        <li><a href="/security/#known-issues">Known issues</a></li>
-        <li><a href="/license/">License</a></li>
-        <li><a href="/license/#preview-terms">Preview terms</a></li></ul></div>
-      <div><h4>Elsewhere</h4><ul>
-        <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
-        <li><a href="/news/">News</a></li></ul></div>
-    </div>
-    <div class="legal">Copyright &copy; 2026 MonoLog Vault. Source-available under the
-      <a href="/license/">PolyForm Noncommercial License 1.0.0</a>.
-      This site uses no cookies, analytics or trackers.</div>
-  </div>
+</section>
+<div class="wrap body">
+    <article class="content">
+      <p>Releases, fixes and project updates, newest first.</p>
+      <article class="post" id="release-0-1-1">
+        <header><time datetime="2026-12-17">17 December 2026</time><h2><a href="#release-0-1-1">MonoLog Vault 0.1.1 (Unstable): shortcuts, key tips, and the GNU AGPL</a></h2></header>
+        <p><a href="/releases/0.1.1/">MonoLog Vault 0.1.1 (Unstable)</a> is out for Windows. It brings keyboard
+          shortcuts to the vault: Ctrl+C, Ctrl+X and Ctrl+V to copy and move files inside the vault, Ctrl+Plus and
+          Ctrl+Minus to zoom, and Office-style key tips when you tap Alt.</p>
+        <p>MonoLog Vault is also now <b>free software under the GNU AGPL-3.0-or-later</b>: you may use it for anything,
+          commercial use included, and study, change and share it. See <a href="/license/">License</a>.</p>
+        <p>It fixes a Ghost Mode bug that could miss an edit, erases passwords and keys from memory where it can,
+          and closes part of a pairing issue. Every release now has its own page with its
+          <a href="/releases/0.1.1/#security">security limitations</a>; the <a href="/security/#known-issues">security
+          page</a> asks which version you use. 0.1.0 no longer receives fixes, so please update.</p>
+      </article>
+      <article class="post" id="publisher">
+        <header><time datetime="2026-12-17">17 December 2026</time><h2><a href="#publisher">MonoLog Vault is now published by Varun Panicker</a></h2></header>
+        <p>From today MonoLog Vault is published under my own name, Varun Panicker. The copyright notice,
+          the license's required notice and the installer's publisher now carry it. Upcoming Windows builds will
+          be code-signed, so Windows and your browser can confirm where the file came from.</p>
+        <p>The builds also get a clearer label: <b>MonoLog Vault (Unstable Release)</b> replaces "Experimental
+          Preview". Nothing about the software changes. It is still unaudited, so read the
+          <a href="/security/#known-issues">known issues</a> and keep your own copies of anything important.</p>
+      </article>
+      <article class="post" id="build-update">
+        <header><time datetime="2026-12-17">17 December 2026</time><h2><a href="#build-update">Updated 0.1.0 build: install, uninstall and ledgers</a></h2></header>
+        <p>The Windows build of 0.1.0 Preview has been updated. <a href="/downloads/windows/">Download it again</a>;
+          the new checksums are on the download page.</p>
+        <ul>
+          <li><b>Install fix.</b> The first installer could fail with <i>"The drive or UNC share you selected does
+            not exist or is not accessible"</i> when MonoLog had been installed before on a drive that is no
+            longer connected. It now falls back to the default folder.</li>
+          <li><b>Already installed?</b> Setup no longer installs over an existing copy. It offers Close,
+            Uninstall or Report a problem.</li>
+          <li><b>Clean uninstall.</b> Uninstalling now removes everything MonoLog keeps on the computer except
+            your vaults and their sync ledgers. That includes the device key, so devices must be paired again
+            after reinstalling.</li>
+          <li><b>Ledgers moved.</b> Each vault's sync ledger now lives in
+            <code>%LOCALAPPDATA%\MonoLog\Ledgers</code> instead of next to the vault. An existing ledger is moved
+            there the first time the vault is opened.</li>
+          <li><b>Vaults travel on their own.</b> If a computer has no ledger for a vault, for example because it
+            arrived on a USB drive, MonoLog rebuilds one from the vault itself.</li>
+        </ul>
+      </article>
+      <article class="post" id="docs">
+        <header><time datetime="2026-12-17">17 December 2026</time><h2><a href="#docs">New website with full documentation</a></h2></header>
+        <p>The user guide, sync guide, architecture notes, benchmarks and security information are now on this
+          site, under <a href="/docs/">Documentation</a> and <a href="/security/">Security</a>. The GitHub
+          repository keeps the source code and a short README.</p>
+      </article>
+      <article class="post" id="preview">
+        <header><time datetime="2026-12-13">13 December 2026</time><h2><a href="#preview">MonoLog Vault 0.1.0 Preview released</a></h2></header>
+        <p>The first public preview of MonoLog Vault is available for 64-bit Windows, along with the full source
+          code. It includes the desktop app and the command-line app, post-quantum pairing and sync, cloning to
+          new devices, versioned storage and crash recovery.</p>
+        <p>This is an experimental build: it has not been audited and has known security issues, which are
+          listed on the <a href="/security/#known-issues">Security</a> page. Read the
+          <a href="https://github.com/Monologvault/monolog/blob/main/docs/release-notes/0.1.0-preview.md">release notes</a>.</p>
+      </article>
+    </article>
 </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt=""><span>MonoLog Vault</span></a>
+      <p>Your files, on your devices, encrypted. No server. No account.</p>
+      <p class="foot-release">Latest: <a href="/downloads/">0.1.1 (Unstable)</a> &middot; 17 December 2026</p>
+    </div>
+    <div><h4>About</h4><ul>
+      <li><a href="/about/">What it is</a></li>
+      <li><a href="/about/#features">Features</a></li>
+      <li><a href="/about/#status">Project status</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/contact/#report">Report a problem</a></li></ul></div>
+    <div><h4>Downloads</h4><ul>
+      <li><a href="/downloads/">All downloads</a></li>
+      <li><a href="/downloads/windows/">Windows</a></li>
+      <li><a href="/downloads/linux/">Linux</a></li>
+      <li><a href="/downloads/macos/">macOS</a></li>
+      <li><a href="/releases/">All releases</a></li></ul></div>
+    <div><h4>Documentation</h4><ul>
+      <li><a href="/docs/guide.html">User guide</a></li>
+      <li><a href="/docs/sync.html">Syncing devices</a></li>
+      <li><a href="/docs/architecture.html">Architecture</a></li>
+      <li><a href="/docs/source.html">Running from source</a></li>
+      <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
+    <div><h4>Security &amp; legal</h4><ul>
+      <li><a href="/security/">Security policy</a></li>
+      <li><a href="/security/#known-issues">Known issues by version</a></li>
+      <li><a href="/security/#reporting">Report a vulnerability</a></li>
+      <li><a href="/license/">License</a></li>
+      <li><a href="/license/#preview-terms">Release terms</a></li>
+      <li><a href="/code-signing/">Code signing policy</a></li></ul></div>
+    <div><h4>Elsewhere</h4><ul>
+      <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
+      <li><a href="https://github.com/Monologvault/monolog/issues">Bug reports</a></li>
+      <li><a href="/news/">News</a></li></ul></div>
+  </div>
+  <div class="wrap legal">Copyright &copy; 2026 Varun Panicker. MonoLog Vault is free software under the
+    <a href="/license/">GNU AGPL-3.0-or-later</a>.
+    This site uses no cookies, analytics or trackers.</div>
+</footer>
 </body>
 </html>

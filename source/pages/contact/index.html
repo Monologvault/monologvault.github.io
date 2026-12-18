@@ -1,0 +1,47 @@
+<!--
+title: Contact and problem reports
+nav: contact
+crumbs: Contact
+sidebar: none
+description: How to report a problem with MonoLog Vault, report a security issue, or contact the project.
+-->
+      <h1>Contact and problem reports</h1>
+      <p>MonoLog Vault is a small project, maintained by Varun Panicker, and still an unstable release. Every report is read. Pick the row
+        that fits, and for a problem, include the details listed below so it can be reproduced.</p>
+
+      <h2 id="where">Where to write</h2>
+      <table class="data">
+        <tr><th style="width:220px">Topic</th><th>Where</th></tr>
+        <tr><td><b>A problem with the app or the installer</b></td><td><a href="https://github.com/Monologvault/monolog/issues">GitHub issues</a>
+          (public), or <a href="mailto:admin@monologvault.org?subject=MonoLog%20problem%20report">admin@monologvault.org</a>
+          if you would rather not post publicly.</td></tr>
+        <tr><td><b>A security vulnerability</b></td><td><a href="mailto:security@monologvault.org">security@monologvault.org</a>,
+          or privately on GitHub (<a href="/security/#reporting">how</a>). Never in a public issue.</td></tr>
+        <tr><td>Commercial licensing</td><td><a href="mailto:licensing@monologvault.org">licensing@monologvault.org</a></td></tr>
+        <tr><td>Everything else</td><td><a href="mailto:admin@monologvault.org">admin@monologvault.org</a></td></tr>
+      </table>
+
+      <h2 id="report">Reporting a problem</h2>
+      <p>A good report says what you did, what happened, and what you expected instead. Please include:</p>
+      <table class="data">
+        <tr><th style="width:220px">Detail</th><th>Where to find it</th></tr>
+        <tr><td>MonoLog version</td><td>The installer's file name, or <b>About</b> in the app (for example 0.1.1 (Unstable)).</td></tr>
+        <tr><td>Operating system</td><td>Windows: <b>Settings &rarr; System &rarr; About</b>, for example "Windows 11 24H2, 64-bit".</td></tr>
+        <tr><td>Installer log (install problems)</td><td>Setup writes a log to your temporary folder. Press <b>Win+R</b>, type
+          <code>%TEMP%</code>, and attach the newest <code>Setup Log &hellip;.txt</code>.</td></tr>
+        <tr><td>App log (app problems)</td><td>The <code>monolog.log</code> file in your MonoLog folder (<code>%USERPROFILE%\MonoLog</code> on Windows).</td></tr>
+        <tr><td>Screenshot</td><td>Of any error message, if there was one.</td></tr>
+      </table>
+      <div class="notice red"><b>Never send</b> your master password, your PIN, or a vault file with real data in it.
+        Nobody from the project will ever ask for them.</div>
+
+      <h2 id="install">Common install problems</h2>
+      <p>Before writing, check the <a href="/docs/faq.html">FAQ</a>. It covers the "Windows protected your PC"
+        warning, the "drive or UNC share does not exist" message, and Setup saying MonoLog is already installed.</p>
+
+      <h2 id="response">What to expect</h2>
+      <ul>
+        <li>Security reports are acknowledged within 7 days (see the <a href="/security/#reporting">security policy</a>).</li>
+        <li>Other reports are answered as time allows. There is no paid support for unstable releases.</li>
+        <li>Pull requests are not accepted yet, but bug reports and testing are welcome.</li>
+      </ul>

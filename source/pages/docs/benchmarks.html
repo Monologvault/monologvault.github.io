@@ -1,0 +1,31 @@
+<!--
+title: Benchmarks
+nav: docs
+crumbs: Documentation=/docs/ > Benchmarks
+sidebar: docs
+-->
+      <h1>Benchmarks</h1>
+      <p>How long it takes to sync one file between two computers, by file size. <b>MonoLog</b> is the
+        full encrypted sync (chunking, AES-256-GCM, the post-quantum session, writing into the receiving
+        vault through the single writer, checkpointed commits). <b>Raw TCP</b> is a plain, unencrypted
+        socket transfer of the same files between the same computers, as a baseline.</p>
+      <table class="data">
+        <tr><th rowspan="2">File size</th><th rowspan="2" class="num">Files</th>
+          <th colspan="4" style="text-align:center">MonoLog encrypted sync</th>
+          <th colspan="2" style="text-align:center">Raw TCP</th><th rowspan="2" class="num">MonoLog vs raw</th></tr>
+        <tr><th class="num">Mean ms</th><th class="num">Median ms</th><th class="num">p95 ms</th><th class="num">MiB/s</th>
+          <th class="num">Mean ms</th><th class="num">MiB/s</th></tr>
+{{benchmark_rows}}
+      </table>
+      <p class="small">Times are per file, averaged over the number of files shown. MiB/s is file size
+        divided by the mean time. Measured between two laptops on the same local network; the hardware and
+        network were not recorded in detail, so treat these numbers as indicative, not as a specification.
+        The raw TCP baseline used 200 files per size.</p>
+      <h2>Reproducing</h2>
+      <p>Both benchmarks sweep file sizes from 8 KB to 128 MB and delete each step's data before the next.
+        At the default plan the largest step alone is 64 GB on each computer; both scripts check free disk
+        space first.</p>
+<pre><code>python benchmarks/bench_raw.py server          # receiver
+python benchmarks/bench_raw.py client [--files 500] [--sizes 8K,32K,128K,512K,2M,8M,32M,128M]
+python benchmarks/bench_app.py                 # interactive: pair, then receiver / sender sweep</code></pre>
+      <p>Raw results are in <a href="https://github.com/Monologvault/monolog/tree/main/benchmarks/results">benchmarks/results</a>.</p>

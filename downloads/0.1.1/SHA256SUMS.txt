@@ -1,0 +1,2 @@
+4a6aa14e609fc9be9af10d13de8b83ea276ae20a1324e1a167ca0ceaeb590da0  MonoLog-Setup-0.1.1-unstable.exe
+82f4d1984bc99d1a9deb2f13875d9c987fe39dc3a5763988f69d3590cfcc8690  MonoLog-windows.zip

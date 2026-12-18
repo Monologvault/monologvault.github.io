@@ -1,0 +1,35 @@
+<!--
+version: 0.1.0
+The release notes of 0.1.0 (Unstable). Use <h3> and below: the page puts this under "Release notes".
+-->
+      <p>The first public build of MonoLog Vault, published on 13 December 2026 as "Experimental Preview"
+        and now called <b>0.1.0 (Unstable)</b>. MonoLog keeps your files in a single encrypted vault file,
+        a <code>.scaf</code>, and syncs it directly between your own devices over the local network, with no
+        server and no account.</p>
+
+      <h3>Build update, 17 December 2026</h3>
+      <p>The Windows build was replaced on 17 December 2026 (<a href="/news/#build-update">details</a>):</p>
+      <ul>
+        <li>sync ledgers moved to <code>%LOCALAPPDATA%\MonoLog\Ledgers</code>, and are rebuilt from the
+          vault if they are missing;</li>
+        <li>Setup shows an "already installed" dialog instead of installing over an existing copy;</li>
+        <li>uninstalling removes everything except your vaults and their ledgers;</li>
+        <li>Setup falls back to the default folder when the previous install drive is gone.</li>
+      </ul>
+
+      <h3>Before you use it</h3>
+      <ul>
+        <li><b>Keep your own copies</b> of anything you put in a vault. A bug in an unstable release can make a
+          vault unreadable.</li>
+        <li><b>The file format and the sync protocol may change</b> before 1.0.</li>
+        <li><b>Pair devices only on a network you trust,</b> never on public Wi-Fi.</li>
+        <li><b>Turn on BitLocker or device encryption.</b></li>
+        <li><b>Uninstalling keeps your vaults, and nothing else.</b> Pair your devices again after reinstalling.</li>
+      </ul>
+
+      <h3>License</h3>
+      <p>0.1.0 was released under the <b>PolyForm Noncommercial License 1.0.0</b>
+        (<a href="{{gh}}/blob/main/LICENSES/PolyForm-Noncommercial-1.0.0.md">text</a>). From 0.1.1 on,
+        MonoLog Vault is free software under the GNU AGPL-3.0-or-later; see <a href="/license/">License</a>.</p>
+      <p class="small">The original notes are in
+        <a href="{{gh}}/blob/main/docs/release-notes/0.1.0-preview.md">docs/release-notes/0.1.0-preview.md</a>.</p>

@@ -1,0 +1,124 @@
+<!--
+title: Architecture
+nav: docs
+crumbs: Documentation=/docs/ > Architecture
+sidebar: docs
+-->
+      <h1>Architecture</h1>
+      <p>How MonoLog Vault works inside. The authoritative references are the
+        <a href="https://github.com/Monologvault/monolog/blob/main/docs/guidebooks/Network-Specification-v4.0.txt">Network Specification</a> and the
+        source code.</p>
+      <div class="toc"><b>Contents</b><ol>
+        <li><a href="#container">The .scaf container</a></li>
+        <li><a href="#keys">Keys</a></li>
+        <li><a href="#metadata">Metadata</a></li>
+        <li><a href="#writer">The single writer</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#protocol">Sync protocol</a></li>
+        <li><a href="#identity">Device identity</a></li>
+        <li><a href="#crypto">Cryptographic summary</a></li></ol></div>
+
+      <h2 id="container">1. The .scaf container</h2>
+      <p>A vault is one file divided into four zones:</p>
+      <table class="data">
+        <tr><th>Bytes</th><th>Zone</th><th>Contents</th></tr>
+        <tr><td><code>0 &ndash; 22</code></td><td>0: Header</td><td><code>"SCAF"</code> magic, format version (major, minor, patch), 16-byte key-derivation salt</td></tr>
+        <tr><td><code>23 &ndash; 82</code></td><td>1: Lockbox</td><td>12-byte IV + 48-byte AES-GCM wrapped data key (DEK)</td></tr>
+        <tr><td><code>83 &ndash; 126</code></td><td>2: Pointer</td><td>Encrypted (offset, length) of the metadata map</td></tr>
+        <tr><td><code>127 &ndash; end</code></td><td>3: Stream</td><td>Encrypted file chunks, then the encrypted metadata map</td></tr>
+      </table>
+      <p>Files are split into 2 MiB chunks, each encrypted with AES-256-GCM under a fresh random 96-bit IV
+        and appended to Zone 3. Nothing in Zone 3 is overwritten in place; defragmenting rewrites the
+        whole file without the data that is no longer needed.</p>
+      <p>Before Zones 0, 1 or 2 are rewritten, the old bytes are saved to sidecar files
+        (<code>.ahs</code>, <code>.als</code>, <code>.ams</code>) next to the vault and removed after the
+        write is flushed to disk, so an interrupted write can be rolled back.</p>
+
+      <h2 id="keys">2. Keys</h2>
+      <ol>
+        <li>The PIN goes through Argon2id to produce the salt for the next step.</li>
+        <li>The master password goes through Argon2id with that salt to produce the
+          <b>key-encryption key</b> (KEK).</li>
+        <li>The KEK only unwraps the <b>data key</b> (DEK) stored in Zone 1.</li>
+        <li>The DEK encrypts everything else: file chunks, the metadata map, the pointer and the sync ledger.</li>
+      </ol>
+      <p>Changing the password re-wraps the DEK and touches nothing else. Rotating the master key creates
+        a new DEK and re-encrypts all live data.</p>
+
+      <h2 id="metadata">3. Metadata</h2>
+      <p>Each file version is identified by <code>(UUIDv7, version timestamp)</code>.</p>
+      <ul>
+        <li><b>VaultMap</b>: a msgpack dictionary from a file ID to its chunk list (IV, start, end). This is
+          what is encrypted at the end of Zone 3.</li>
+        <li><b>VaultDatabase</b>: an in-memory SQLite index over the same records, for lookups by path and
+          folder. It never touches disk, so the amount of metadata is bounded by RAM. File data is streamed
+          and is not.</li>
+        <li><b>SyncLedger</b>: this device's sync state for the vault, <code>{ uuid: [data_ts, meta_ts, is_deleted] }</code>,
+          encrypted with the DEK. It belongs to the device, not the vault, so it lives in the per-user app data
+          folder (<code>%LOCALAPPDATA%\MonoLog\Ledgers</code> on Windows), named after the vault plus a hash
+          of its path. When a vault is opened and no readable ledger exists, one is rebuilt from the map: every
+          file gets its latest <code>v_ts</code> as both data and meta timestamp, deleted files become tombstones.
+          That is what lets a bare <code>.scaf</code> be moved by USB drive.</li>
+      </ul>
+
+      <h2 id="writer">4. The single writer</h2>
+      <p>Every change to a vault, local or from the network, is pushed onto one background queue,
+        <b>TaSkewer</b>, which applies the writes one at a time under the vault's I/O lock. Nothing else
+        writes to a vault. Local operations use the <code>Q1xxx</code> and <code>Q3xxx</code> opcodes and
+        network writes use <code>Q2xxx</code> (see <a href="https://github.com/Monologvault/monolog/blob/main/src/monolog/system/opcodes.py"><code>opcodes.py</code></a>).
+        This keeps concurrent edits and syncs from corrupting the file.</p>
+
+      <h2 id="packages">5. Packages</h2>
+      <table class="data">
+        <tr><th style="width:190px">Package</th><th>Role</th></tr>
+        <tr><td><code>monolog.crypto_core</code></td><td>Argon2id, AES-256-GCM, SHA3-256, ML-DSA and ML-KEM wrappers, pairing PIN</td></tr>
+        <tr><td><code>monolog.system</code></td><td><code>.scaf</code> byte-level I/O, Ghost Mode files, keyring identity, opcodes, transfer progress</td></tr>
+        <tr><td><code>monolog.vaultmap</code></td><td>Encrypted metadata map and the in-memory SQLite index</td></tr>
+        <tr><td><code>monolog.orchestrator</code></td><td><code>VaultManager</code> (lifecycle, ingest, rename, delete, restore) and
+          <code>VaultDynamicManager</code> (defragment, key rotation, password change, clone transfer, self-destruct)</td></tr>
+        <tr><td><code>monolog.daemons</code></td><td><code>TaSkewer</code> (single-writer queue), <code>SyncLedger</code>,
+          <code>AutoSyncDaemon</code>, <code>Defragmentation</code></td></tr>
+        <tr><td><code>monolog.network</code></td><td><code>NetworkWorker</code> (pairing, clone, sync), mDNS discovery,
+          transport framing, trusted-devices database</td></tr>
+        <tr><td><code>monolog.gui</code></td><td>The desktop app (PySide6)</td></tr>
+      </table>
+
+      <h2 id="protocol">6. Sync protocol</h2>
+      <p>Every message is framed as <code>[4-byte length][5-byte opcode][payload]</code>. Once a session
+        key exists, the opcode and payload travel inside AES-256-GCM.</p>
+      <ol>
+        <li><b>Discovery.</b> Devices advertise <code>_monolog-sync._tcp</code>, plus
+          <code>_monolog-pair._tcp</code> in Pairing Mode, with their identity hash and port.</li>
+        <li><b>Liveness.</b> The client sends <code>PING</code> with random bytes; the server echoes them in <code>PONG</code>.</li>
+        <li><b>Trusted device &rarr; sync.</b> The two sides exchange signed nonces (ML-DSA) and agree a
+          session key with ML-KEM. Each proves it holds the same vault, then they swap encrypted ledgers.
+          An auditor compares <code>(data_ts, meta_ts, is_deleted)</code> per file and pulls only newer
+          records. Concurrent edits fork into a conflicted copy instead of losing a version.</li>
+        <li><b>Unknown device &rarr; pairing</b>, only while the other side is in Pairing Mode. The sides
+          exchange public keys and device information. Both derive a 6-digit PIN from the two public keys;
+          the joining device shows it and the user types it on the other. A cloning device then receives
+          the ledger, the vault and its DEK, wrapped under an ML-KEM shared secret.</li>
+        <li>A vault binds at most 5 devices; a sixth gets <code>PAIR_FULL</code>.</li>
+      </ol>
+      <p>A device is trusted per vault, identified by <code>VAULT_ID = SHA3-256("MONOLOG_VAULT_ID:" + DEK)</code>.
+        Devices holding different vaults never sync.</p>
+
+      <h2 id="identity">7. Device identity</h2>
+      <p>Each device has an ML-DSA-65 key pair stored in the operating system's credential store (Windows
+        Credential Manager, macOS Keychain, Secret Service on Linux), split into base64 chunks to fit the
+        keyring's size limits. The list of trusted devices, <code>known_devices.db</code>, lives in the
+        system temp folder.</p>
+
+      <h2 id="crypto">8. Cryptographic summary</h2>
+      <table class="data">
+        <tr><th style="width:190px">Purpose</th><th>Primitive</th></tr>
+        <tr><td>Key derivation</td><td>Argon2id, chained twice (PIN &rarr; salt, password &rarr; KEK); 64 MiB, 2 iterations, 4 lanes</td></tr>
+        <tr><td>Data encryption</td><td>AES-256-GCM, random 96-bit IV per 2 MiB chunk</td></tr>
+        <tr><td>Hashing</td><td>SHA3-256</td></tr>
+        <tr><td>Device identity</td><td>ML-DSA-65 (NIST FIPS 204)</td></tr>
+        <tr><td>Key exchange</td><td>ML-KEM-1024 (NIST FIPS 203)</td></tr>
+        <tr><td>Pairing PIN</td><td>HKDF-SHA3-256 over the sorted public keys, reduced to 6 digits</td></tr>
+        <tr><td>Vault identity</td><td><code>SHA3-256(b"MONOLOG_VAULT_ID:" + DEK)</code></td></tr>
+      </table>
+      <p>Keys held by MonoLog are kept in <code>bytearray</code>s and zeroed on lock. Python cannot
+        guarantee every copy is wiped; see <a href="/security/#memory">memory limitations</a>.</p>

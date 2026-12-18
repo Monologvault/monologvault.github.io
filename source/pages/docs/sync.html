@@ -1,0 +1,91 @@
+<!--
+title: Syncing devices
+nav: docs
+crumbs: Documentation=/docs/ > Syncing devices
+sidebar: docs
+-->
+      <h1>Syncing devices</h1>
+      <div class="toc"><b>Contents</b><ol>
+        <li><a href="#concepts">Pairing, cloning and syncing</a></li>
+        <li><a href="#network">Network requirements</a></li>
+        <li><a href="#clone">Setting up a second device</a></li>
+        <li><a href="#sync">Syncing</a></li>
+        <li><a href="#devices">Trusted devices</a></li>
+        <li><a href="#sever">Lost or stolen devices</a></li>
+        <li><a href="#two-nodes">Two nodes on one computer</a></li>
+        <li><a href="#trouble">Troubleshooting</a></li></ol></div>
+
+      <h2 id="concepts">1. Pairing, cloning and syncing</h2>
+      <table class="data">
+        <tr><th style="width:120px">Term</th><th>Meaning</th></tr>
+        <tr><td>Pairing</td><td>Two devices exchange public keys and confirm a 6-digit PIN derived from both,
+          so each knows it is talking to the right device. Afterwards each trusts the other for one vault.</td></tr>
+        <tr><td>Cloning</td><td>A device with no vault receives a full copy of one from a device in Pairing Mode,
+          then sets its own password and PIN for its copy.</td></tr>
+        <tr><td>Syncing</td><td>Trusted devices compare their ledgers and exchange only the changes the other
+          side is missing.</td></tr>
+      </table>
+
+      <h2 id="network">2. Network requirements</h2>
+      <ul>
+        <li>Both devices on the <b>same local network</b>. There is no sync over the internet.</li>
+        <li>The network must allow device discovery (mDNS). <b>Guest networks and phone hotspots often
+          isolate devices</b> and block it.</li>
+        <li>Allow MonoLog through the firewall on <b>private networks</b> when the system asks. It listens on
+          TCP port <b>65432</b>. If another program has that port, the desktop app picks another one and
+          announces it.</li>
+        <li><b>Pair only on a network you trust.</b> Pairing can be attacked from inside the same network
+          (<a href="/security/#known-issues">C3</a>).</li>
+      </ul>
+
+      <h2 id="clone">3. Setting up a second device</h2>
+      <ol>
+        <li>Install the same version of MonoLog Vault on both devices.</li>
+        <li>On the device that has the vault, open it and turn on <b>Mesh &rarr; Pairing Mode</b>. It stays
+          on for 10 minutes.</li>
+        <li>On the new device, choose <b>Clone from Peer</b> (the link button on the Home page; option 3 in
+          the command line) and pick the first device from the list.</li>
+        <li>The new device shows a 6-digit PIN. Type it on the device in Pairing Mode.</li>
+        <li>The vault is copied over. Set a password and PIN for the new copy.</li>
+      </ol>
+      <p>A vault can be shared by at most <b>5 devices</b>. A sixth is refused.</p>
+
+      <h2 id="sync">4. Syncing</h2>
+      <p>Use <b>Mesh &rarr; Connect to Peer &rarr; Sync</b> for a one-off sync, or leave <b>Auto-Sync</b> on:
+        it syncs with trusted devices every 15 seconds. When Auto-Sync is paused, its button is highlighted.</p>
+      <p>If the same file was changed on two devices between syncs, MonoLog keeps both: the other version
+        is saved as a conflicted copy instead of being lost. The <b>Sync Ledger</b> shows what was exchanged.</p>
+
+      <h2 id="devices">5. Trusted devices</h2>
+      <p><b>Mesh &rarr; Trusted Devices</b> lists the devices paired with the open vault. For each you can:
+        set a nickname, pause syncing with it, revoke it, or arm and disarm the compromised-device wipe.</p>
+
+      <h2 id="sever">6. Lost or stolen devices</h2>
+      <table class="data">
+        <tr><th style="width:190px">Option</th><th>Effect</th></tr>
+        <tr><td>Mark as compromised</td><td>The next time that device connects, its copy of the vault erases
+          itself. It only works if the device connects again.</td></tr>
+        <tr><td>Rotate the master key</td><td>Re-encrypts all live data under a new data key. This changes the
+          vault's identity, so every previously paired device is cut off at once. Pair the devices you still
+          trust again afterwards.</td></tr>
+      </table>
+      <div class="notice red">Remote wipe currently has serious weaknesses
+        (<a href="/security/#known-issues">C1, C2</a>). Don't rely on it.</div>
+
+      <h2 id="two-nodes">7. Two nodes on one computer (testing)</h2>
+      <p>Set <code>SV_NODE</code> before starting. It offsets the port, gives the node its own identity in
+        the keyring and its own trusted-devices list:</p>
+<pre><code>$env:SV_NODE = "2"; python -m monolog.cli    # listens on 65433, separate identity</code></pre>
+      <p>Leave <code>SV_NODE</code> unset on real devices.</p>
+
+      <h2 id="trouble">8. Troubleshooting</h2>
+      <table class="data">
+        <tr><th style="width:240px">Problem</th><th>Try</th></tr>
+        <tr><td>The other device is not in the list</td><td>Check both are on the same network, not a guest
+          network or hotspot; allow MonoLog in the firewall; make sure Pairing Mode is on (for cloning).</td></tr>
+        <tr><td>Pairing fails after the PIN</td><td>Type the PIN shown on the <i>new</i> device into the device
+          in Pairing Mode, within the 10 minutes.</td></tr>
+        <tr><td>Devices stopped syncing after a key rotation</td><td>Expected: rotation cuts off every paired
+          device. Pair them again.</td></tr>
+        <tr><td>Pairing is refused as full</td><td>The vault already has 5 devices. Revoke one first.</td></tr>
+      </table>

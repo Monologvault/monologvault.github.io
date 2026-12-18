@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Security | MonoLog Vault</title>
   <meta name="description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
+  <meta name="theme-color" content="#dff3ea">
   <meta property="og:title" content="Security | MonoLog Vault">
   <meta property="og:description" content="MonoLog Vault is an encrypted file vault that syncs directly between your own devices over the local network, using post-quantum cryptography.">
   <meta property="og:type" content="website">
@@ -16,44 +17,43 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body class="page-security">
 <a class="skip" href="#content">Skip to content</a>
-<div class="page">
-  <div class="metabar">
-    <span>Encrypted vaults &middot; peer-to-peer sync &middot; post-quantum cryptography</span>
-    <span><a href="https://github.com/Monologvault/monolog">Source code</a><a href="/security/#reporting">Report a vulnerability</a><a href="/about/#contact">Contact</a></span>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt="MonoLog Vault logo"><span>MonoLog Vault</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/downloads/">Downloads</a>
+      <a href="/docs/">Docs</a>
+      <a href="/security/" class="on" aria-current="page">Security</a>
+      <a href="/license/">License</a>
+      <a href="/news/">News</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <a class="release-chip" href="/downloads/" title="Latest release">
+      <span class="dot"></span>0.1.1 (Unstable) <span class="sep">&middot;</span> 17 Dec 2026</a>
   </div>
-  <div class="masthead">
-    <a href="/"><img src="/assets/logo-64.png" width="64" height="64" alt="MonoLog Vault logo"></a>
-    <div>
-      <a class="title" href="/">MonoLog Vault</a>
-      <div class="motto">Your files, on your devices, encrypted. No server. No account.</div>
-    </div>
-    <div class="release">Latest: <b>0.1.0 Preview</b><br>Released 13 December 2026<br><a href="/downloads/">Downloads &raquo;</a></div>
-  </div>
-  <ul class="mainnav">
-    <li><a href="/">Home</a></li>
-    <li><a href="/about/">About</a></li>
-    <li><a href="/downloads/">Downloads</a></li>
-    <li><a href="/docs/">Documentation</a></li>
-    <li><a href="/security/" class="on">Security</a></li>
-    <li><a href="/license/">License</a></li>
-    <li><a href="/news/">News</a></li>
-  </ul>
-  <div class="crumbs"><a href="/">Home</a> &raquo; Security</div>
-  <div class="body">
-    <div class="content" id="content">
-
+</header>
+<main id="content">
+<section class="band">
+  <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <i>/</i> <span>Security</span></nav>
       <h1>Security</h1>
-      <div class="notice red"><b>Preview build. Not independently security-audited. Don't use it as the
-        only copy of important data.</b> Known weaknesses are listed openly below, and some are serious.
+  </div>
+</section>
+<div class="wrap body">
+    <article class="content">
+      <div class="notice red"><b>Unstable release. Not independently security-audited. Don't use it as the
+        only copy of important data.</b> Known weaknesses are listed openly for every release, and some are serious.
         Use MonoLog Vault to try the idea, not to protect anything you cannot afford to lose or to have exposed.</div>
       <div class="toc"><b>Contents</b><ol>
         <li><a href="#reporting">Reporting a vulnerability</a></li>
         <li><a href="#supported">Supported versions</a></li>
         <li><a href="#scope">Scope</a></li>
-        <li><a href="#known-issues">Known issues</a></li>
-        <li><a href="#memory">Python memory limitations</a></li>
+        <li><a href="#known-issues">Known issues, by version</a></li>
+        <li><a href="#memory-background">Memory and disk: what no version can promise</a></li>
         <li><a href="#advice">Protecting yourself today</a></li></ol></div>
 
       <h2 id="reporting">1. Reporting a vulnerability</h2>
@@ -76,13 +76,9 @@
         network, that avoids harming other people's data or privacy, and that is reported to us privately first.</p>
 
       <h2 id="supported">2. Supported versions</h2>
-      <p>Only the latest preview release receives fixes. The file format and the sync protocol may change
-        between previews.</p>
-      <table class="data" style="width:auto">
-        <tr><th>Version</th><th>Supported</th></tr>
-        <tr><td>0.1.x Preview (latest)</td><td>Yes</td></tr>
-        <tr><td>Anything older</td><td>No</td></tr>
-      </table>
+      <p>Only the <b>latest release</b> receives fixes; it is <b>0.1.1 (Unstable)</b>. Every release so far is an
+        unstable release, which is why versions are written as "0.1.1 (Unstable)". The file format and the sync
+        protocol may change between releases.</p>
 
       <h2 id="scope">3. Scope</h2>
       <div class="cols">
@@ -98,98 +94,56 @@
           <li>social engineering, and flooding the local network.</li></ul></div>
       </div>
 
-      <h2 id="known-issues">4. Known issues</h2>
-      <p>These are open. Every item is described in detail, with file and function names, in the
-        <a href="https://github.com/Monologvault/monolog/blob/main/docs/SECURITY_REVIEW.md">security review</a>. <i>Observed</i> means it happened in our
-        tests; <i>Possible</i> means it follows from the design or the code but has not been demonstrated.</p>
-      <h3 id="sev-crit-0"><span class="tag crit">CRITICAL</span> Critical (3)</h3>
+      <h2 id="known-issues">4. Known issues, by version</h2>
+      <p><b>Which version of MonoLog Vault are you using?</b> Each release has its own list of security limitations,
+        because what is fixed and what is still open changes from one release to the next. Choose yours below.
+        You can see your version under <b>About</b> in the app, or in the installer's file name.</p>
       <table class="data">
-        <tr><th style="width:42px">ID</th><th>Issue</th></tr>
-        <tr><td><b>C1</b></td><td><b>One identity key signs everything, with no domain separation.</b> An unknown device can obtain signatures that are also valid in other protocol messages, including the remote-wipe command.</td></tr>
-        <tr><td><b>C2</b></td><td><b>The remote-wipe command is accepted before the connection is authenticated.</b> It is checked against every paired device of every vault, including devices already marked compromised. Together with C1, this can let an attacker destroy a vault remotely.</td></tr>
-        <tr><td><b>C3</b></td><td><b>The pairing PIN does not cover the key exchange that follows it.</b> A device in the middle of the local network can pass the PIN check and still receive the cloned vault and its data key.</td></tr>
+        <tr><th>Version</th><th>Released</th><th>Supported</th><th>Known issues</th><th></th></tr>
+        <tr><td><b><a href="/releases/0.1.1/#security">0.1.1 (Unstable)</a></b></td><td>17 December 2026</td><td>Yes (latest)</td><td><span class="tag crit">3 CRITICAL</span> <span class="tag high">8 HIGH</span> <span class="tag med">12 MEDIUM</span> <span class="tag low">10 LOW</span> <span class="tag low">4 DISTRIBUTION</span></td><td><a href="/releases/0.1.1/#security">See its limitations</a></td></tr>
+        <tr><td><b><a href="/releases/0.1.0/#security">0.1.0 (Unstable)</a></b></td><td>13 December 2026</td><td>No</td><td><span class="tag crit">3 CRITICAL</span> <span class="tag high">8 HIGH</span> <span class="tag med">12 MEDIUM</span> <span class="tag low">10 LOW</span> <span class="tag low">4 DISTRIBUTION</span></td><td><a href="/releases/0.1.0/#security">See its limitations</a></td></tr>
       </table>
-      <h3 id="sev-high-7"><span class="tag high">HIGH</span> High (8)</h3>
-      <table class="data">
-        <tr><th style="width:42px">ID</th><th>Issue</th></tr>
-        <tr><td><b>H1</b></td><td><b>The sync after re-pairing an existing vault is not encrypted in transit.</b> File names, folder names, timestamps and sizes travel in cleartext. File contents stay encrypted.</td></tr>
-        <tr><td><b>H2</b></td><td><b>The pairing PIN is fixed for each pair of devices,</b> with no fresh randomness and no commitment. Keys can be searched offline against it.</td></tr>
-        <tr><td><b>H3</b></td><td><b>Only one side of a pairing checks the PIN.</b> The other device's name is also used in a temporary file path without cleaning, so a crafted name can write outside the temp folder.</td></tr>
-        <tr><td><b>H4</b></td><td><b>The vault-ownership proof can be replayed.</b> It is not tied to the session.</td></tr>
-        <tr><td><b>H5</b></td><td><b>Errors during pairing and sync are swallowed,</b> so the CLI can report success after a failure.</td></tr>
-        <tr><td><b>H6</b></td><td><b>The device identity key is silently regenerated after any error loading it,</b> which drops trust with every paired device.</td></tr>
-        <tr><td><b>H7</b></td><td><b>The encrypted tunnel has no sequence numbers or per-direction keys.</b> Messages within a session can be replayed, reordered or reflected.</td></tr>
-        <tr><td><b>H8</b></td><td><b>The vault lock file does not stop a second process on Linux and macOS.</b> Two processes can then write to the same vault and corrupt it.</td></tr>
-      </table>
-      <h3 id="sev-med-19"><span class="tag med">MEDIUM</span> Medium (12)</h3>
-      <table class="data">
-        <tr><th style="width:42px">ID</th><th>Issue</th></tr>
-        <tr><td><b>M1</b></td><td><b>The trusted-devices database is unencrypted and unauthenticated, in the temp folder.</b> On Linux that folder is shared, and on any system temp cleaners can delete it.</td></tr>
-        <tr><td><b>M2</b></td><td><b>Plaintext temporary copies.</b> Files opened in Ghost Mode, plus the transit files written during clone and re-key, are plaintext on disk. Overwriting them does not reliably erase them on SSDs.</td></tr>
-        <tr><td><b>M3</b></td><td><b>The device keeps advertising "pairable" on the network after Pairing Mode is turned off.</b></td></tr>
-        <tr><td><b>M4</b></td><td><b>Network discovery broadcasts the computer's hostname, a stable device identifier and the port</b> to everyone on the network, including public Wi-Fi.</td></tr>
-        <tr><td><b>M5</b></td><td><b>The listening port can be taken over or blocked by other software.</b></td></tr>
-        <tr><td><b>M6</b></td><td><b>Before authentication, a peer can make the app allocate up to 16 MB per message.</b> One idle connection can also block legitimate syncs.</td></tr>
-        <tr><td><b>M7</b></td><td><b>Network errors print full tracebacks</b> to the console and logs.</td></tr>
-        <tr><td><b>M8</b></td><td><b>Encrypted chunks are not bound to their file or position.</b> A trusted but malicious peer could mix them up.</td></tr>
-        <tr><td><b>M9</b></td><td><b>No rollback protection.</b> An older copy of a vault can be swapped back in unnoticed.</td></tr>
-        <tr><td><b>M10</b></td><td><b>The device's private key in the OS keyring is readable by any program running as the same user.</b></td></tr>
-        <tr><td><b>M11</b></td><td><b>A clone can abort because of a console encoding error.</b></td></tr>
-        <tr><td><b>M12</b></td><td><b>Trust is not saved after cloning onto a fresh device.</b></td></tr>
-      </table>
-      <h3 id="sev-low-35"><span class="tag low">LOW</span> Low (10)</h3>
-      <table class="data">
-        <tr><th style="width:42px">ID</th><th>Issue</th></tr>
-        <tr><td><b>L1</b></td><td><b>The PIN prompt can fall back to the terminal.</b> If the app's PIN prompt fails, the backend asks for the PIN in the terminal instead. A windowed app has no terminal, so this can hang a background thread. The desktop app prevents it.</td></tr>
-        <tr><td><b>L2</b></td><td><b>The device-limit check counts devices per vault,</b> but other checks look at the devices of all vaults.</td></tr>
-        <tr><td><b>L3</b></td><td><b>Compromised devices are not flagged in device lists.</b> The CLI's device lists cannot show which devices are marked compromised.</td></tr>
-        <tr><td><b>L4</b></td><td><b>The 4-digit PIN adds almost no strength.</b> Real protection comes from the master password.</td></tr>
-        <tr><td><b>L5</b></td><td><b>Secrets in memory cannot be reliably wiped.</b> See <a href="#memory">Python memory limitations</a>.</td></tr>
-        <tr><td><b>L6</b></td><td><b>Shutdown ordering.</b> The background writer does not drain its queue when it stops, and the auto-sync daemon can start twice.</td></tr>
-        <tr><td><b>L7</b></td><td><b>The lock file is emptied before the lock is taken.</b></td></tr>
-        <tr><td><b>L8</b></td><td><b>Library versions are not checked.</b> The versions of liboqs on the two paired devices are not compared.</td></tr>
-        <tr><td><b>L9</b></td><td><b>The CLI shows passwords as you type them.</b> It reads the master password and PIN with <code>input()</code>, so they appear on screen and stay in the terminal's scrollback. The desktop app hides them.</td></tr>
-        <tr><td><b>L10</b></td><td><b>Keys are compared in ways that can leak timing.</b> When changing the password or re-keying, the old key is compared with <code>!=</code> (<code>orchestrator/surgeon.py</code>), not in constant time. This is local only. The desktop app checks the password first with <code>hmac.compare_digest</code>.</td></tr>
-      </table>
-      <h3 id="sev-low-49"><span class="tag low">DISTRIBUTION AND SUPPLY CHAIN</span> Distribution and supply chain (4)</h3>
-      <table class="data">
-        <tr><th style="width:42px">ID</th><th>Issue</th></tr>
-        <tr><td><b>D1</b></td><td><b>The installer and the app are not code-signed.</b> Windows SmartScreen will warn about them. Download only from monologvault.org or this repository's Releases page, and compare the SHA-256 checksum published with each release.</td></tr>
-        <tr><td><b>D2</b></td><td><b>No automatic updates.</b> Each release bundles fixed versions of Python, Qt, OpenSSL (inside <code>cryptography</code>) and liboqs. Their security fixes reach you only when a new MonoLog release is installed.</td></tr>
-        <tr><td><b>D3</b></td><td><b>The bundled liboqs is built locally and cannot yet be traced to its exact source.</b> The 0.1.0 build ships a liboqs that reports version 0.15.0, but the source checkout on the build machine was at 0.14.0. Release builds should compile liboqs from a pinned, verified tag.</td></tr>
-        <tr><td><b>D4</b></td><td><b>A PyPI package confusingly also named <code>oqs</code> exists.</b> It is an unrelated package, and installing it overwrites files of liboqs-python, the real dependency. When running from source, install <code>requirements.txt</code> exactly, and never run <code>pip install oqs</code>.</td></tr>
-      </table>
+      <p class="small">A release's list describes that release as it was published. It is not updated when a later
+        release fixes something: the fix appears in the later release's list instead.</p>
 
-      <h2 id="memory">5. Python memory limitations</h2>
-      <p>MonoLog Vault is written in Python, and Python gives a program <b>no reliable way to erase a secret
-        from memory</b> once it has been used. This is known and not fixed.</p>
+      <h2 id="memory-background">5. Memory and disk: what no version can promise</h2>
+      <p id="memory">MonoLog Vault is written in Python, and Python does not manage memory with secrets in mind.
+        Each release's page says exactly which secrets that version wipes. These limits apply to all of them.</p>
+      <p><b>Why some copies stay out of reach:</b></p>
       <ol>
-        <li><b><code>str</code> and <code>bytes</code> cannot be changed after they are created,</b> so they
-          cannot be overwritten. Only <code>bytearray</code> can be zeroed in place.</li>
-        <li><b>Freed memory is not cleared.</b> Its contents stay readable until something reuses it. An
-          exception keeps every frame of its traceback alive, including local variables holding secrets.</li>
-        <li><b>Converting a secret copies it.</b> Every encode, slice or base64 step makes a new object.</li>
-        <li><b>Libraries keep their own copies.</b> OpenSSL and liboqs hold keys in memory Python cannot reach.</li>
-        <li><b>Memory is not locked,</b> so any of it can be written to the page file, the hibernation file
-          or a crash dump.</li>
+        <li><b>Copies made before MonoLog gets the secret.</b> Qt keeps the typed password as a
+          <code>QString</code> and Python receives it as a <code>str</code>. Neither can be wiped safely.</li>
+        <li><b>Copies inside libraries.</b> OpenSSL and liboqs copy keys into their own memory. They clear
+          them on release, but MonoLog cannot check or control that.</li>
+        <li><b>Freed memory is not cleared.</b> Decrypted chunks come back from the library as new objects.
+          When they are freed, their contents stay readable until the memory is reused.</li>
+        <li><b>Only the vault keys are page-locked.</b> Anything else can be written to the page file, the
+          hibernation file or a crash dump.</li>
       </ol>
-      <table class="data">
-        <tr><th style="width:190px">Secret</th><th style="width:130px">Wiped?</th><th>Notes</th></tr>
-        <tr><td>Master password and PIN</td><td>No</td><td>Held as Python strings and bytes, and by the Qt text field until the dialog closes.</td></tr>
-        <tr><td>Key-encryption key</td><td>Partly</td><td>The <code>bytearray</code> copy is wiped on lock; temporary <code>bytes</code> copies are not.</td></tr>
-        <tr><td>Data key</td><td>Partly</td><td>MonoLog's copy is wiped on lock; the copies inside OpenSSL are not.</td></tr>
-        <tr><td>Device identity key</td><td>Partly</td><td>One <code>bytearray</code> copy is wiped; several string and bytes copies are not.</td></tr>
-        <tr><td>Pairing and clone secrets</td><td>No</td><td></td></tr>
-        <tr><td>Decrypted file contents</td><td>Partly</td><td>The final image-preview buffer is wiped; chunks during export, Ghost Mode and sync are not.</td></tr>
-        <tr><td>File names and folders</td><td>No</td><td>Kept in memory while the vault is open.</td></tr>
-      </table>
       <p>In practice, <b>while MonoLog is open</b>, and for an unpredictable time after a vault is locked,
         anything able to read its memory (malware running as you, an administrator, a debugger, a memory dump)
-        may find passwords, keys and file contents. After a crash, sleep or hibernation, the same data may
-        also be on disk.</p>
-      <p><b>The real fix</b> is to move key handling into a small native component (Rust or C) that keeps secrets
-        in locked memory, wipes them reliably and gives Python only opaque handles. This is planned but not in
-        the preview. The full analysis is in
+        may find the password, file contents and metadata. After a crash or hibernation, some of the same data
+        may also be on disk.</p>
+
+      <h3 id="erasing-files">Erasing files</h3>
+      <p>Zeroing a file is easy: open it with <code>r+b</code>, write zeros over every byte, flush, sync, then
+        delete it. Since 0.1.1, MonoLog does exactly that with Ghost Mode copies, and renames each file first so
+        its name is not left behind. What overwriting cannot promise is that the <i>old</i> bytes are gone from the drive:</p>
+      <ul>
+        <li><b>SSDs and flash drives</b> never overwrite in place. They write the zeros to fresh flash cells and
+          only mark the old ones as unused. The old cells keep their contents until the drive erases them
+          internally, and the operating system cannot reach them.</li>
+        <li><b>Copy-on-write filesystems</b> (APFS, Btrfs, ZFS) also write the zeros somewhere new.</li>
+        <li><b>Snapshots and backups</b> keep their own copies: Volume Shadow Copies, Time Machine, and
+          cloud-synced folders.</li>
+      </ul>
+      <p>On a hard disk with NTFS or ext4 the overwrite does destroy the contents. Everywhere else, only
+        <b>full-disk encryption</b> protects the leftovers. This is why MonoLog never writes vault contents to
+        disk unencrypted, except for a Ghost Mode file you open yourself. The temporary files written during
+        clone and re-key contain only ciphertext.</p>
+      <p><b>What would close the remaining gaps</b> is moving key handling into a small native component (Rust
+        or C) that keeps secrets in locked memory, wipes them reliably and gives Python only opaque handles.
+        This is planned but not in a release yet. The full analysis is in
         <a href="https://github.com/Monologvault/monolog/blob/main/SECURITY.md#python-memory-limitations">SECURITY.md</a>.</p>
 
       <h2 id="advice">6. Protecting yourself today</h2>
@@ -202,40 +156,49 @@
         <li><b>Keep your own copies</b> of anything important, outside the vault.</li>
         <li><b>Check the checksum</b> of every download, and download only from this site or the GitHub repository.</li>
       </ul>
-
-    </div>
-  </div>
-  <div class="footer">
-    <div class="map">
-      <div><h4>About</h4><ul>
-        <li><a href="/about/">What it is</a></li>
-        <li><a href="/about/#features">Features</a></li>
-        <li><a href="/about/#status">Project status</a></li>
-        <li><a href="/about/#contact">Contact</a></li></ul></div>
-      <div><h4>Downloads</h4><ul>
-        <li><a href="/downloads/">All downloads</a></li>
-        <li><a href="/downloads/windows/">Windows</a></li>
-        <li><a href="/downloads/linux/">Linux</a></li>
-        <li><a href="/downloads/macos/">macOS</a></li></ul></div>
-      <div><h4>Documentation</h4><ul>
-        <li><a href="/docs/guide.html">User guide</a></li>
-        <li><a href="/docs/sync.html">Syncing devices</a></li>
-        <li><a href="/docs/architecture.html">Architecture</a></li>
-        <li><a href="/docs/source.html">Running from source</a></li>
-        <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
-      <div><h4>Security &amp; legal</h4><ul>
-        <li><a href="/security/">Security policy</a></li>
-        <li><a href="/security/#known-issues">Known issues</a></li>
-        <li><a href="/license/">License</a></li>
-        <li><a href="/license/#preview-terms">Preview terms</a></li></ul></div>
-      <div><h4>Elsewhere</h4><ul>
-        <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
-        <li><a href="/news/">News</a></li></ul></div>
-    </div>
-    <div class="legal">Copyright &copy; 2026 MonoLog Vault. Source-available under the
-      <a href="/license/">PolyForm Noncommercial License 1.0.0</a>.
-      This site uses no cookies, analytics or trackers.</div>
-  </div>
+    </article>
 </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt=""><span>MonoLog Vault</span></a>
+      <p>Your files, on your devices, encrypted. No server. No account.</p>
+      <p class="foot-release">Latest: <a href="/downloads/">0.1.1 (Unstable)</a> &middot; 17 December 2026</p>
+    </div>
+    <div><h4>About</h4><ul>
+      <li><a href="/about/">What it is</a></li>
+      <li><a href="/about/#features">Features</a></li>
+      <li><a href="/about/#status">Project status</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/contact/#report">Report a problem</a></li></ul></div>
+    <div><h4>Downloads</h4><ul>
+      <li><a href="/downloads/">All downloads</a></li>
+      <li><a href="/downloads/windows/">Windows</a></li>
+      <li><a href="/downloads/linux/">Linux</a></li>
+      <li><a href="/downloads/macos/">macOS</a></li>
+      <li><a href="/releases/">All releases</a></li></ul></div>
+    <div><h4>Documentation</h4><ul>
+      <li><a href="/docs/guide.html">User guide</a></li>
+      <li><a href="/docs/sync.html">Syncing devices</a></li>
+      <li><a href="/docs/architecture.html">Architecture</a></li>
+      <li><a href="/docs/source.html">Running from source</a></li>
+      <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
+    <div><h4>Security &amp; legal</h4><ul>
+      <li><a href="/security/">Security policy</a></li>
+      <li><a href="/security/#known-issues">Known issues by version</a></li>
+      <li><a href="/security/#reporting">Report a vulnerability</a></li>
+      <li><a href="/license/">License</a></li>
+      <li><a href="/license/#preview-terms">Release terms</a></li>
+      <li><a href="/code-signing/">Code signing policy</a></li></ul></div>
+    <div><h4>Elsewhere</h4><ul>
+      <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
+      <li><a href="https://github.com/Monologvault/monolog/issues">Bug reports</a></li>
+      <li><a href="/news/">News</a></li></ul></div>
+  </div>
+  <div class="wrap legal">Copyright &copy; 2026 Varun Panicker. MonoLog Vault is free software under the
+    <a href="/license/">GNU AGPL-3.0-or-later</a>.
+    This site uses no cookies, analytics or trackers.</div>
+</footer>
 </body>
 </html>

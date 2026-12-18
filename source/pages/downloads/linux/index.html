@@ -1,0 +1,38 @@
+<!--
+title: Linux downloads
+nav: downloads
+crumbs: Downloads=/downloads/ > Linux
+sidebar: downloads
+-->
+      <h1>MonoLog Vault for Linux</h1>
+      <div class="notice blue"><b>No packaged build yet.</b> The packaged app is built with
+        PyInstaller, which has to run on the system it builds for. Until a Linux build is made,
+        run MonoLog Vault from its source code. It works the same.</div>
+{{downloads:linux}}
+      <h2>Run from source on Linux</h2>
+      <p>You need Python 3.10 or newer, Git, CMake and a C compiler. On Debian or Ubuntu:</p>
+<pre><code>sudo apt install python3 python3-venv git cmake build-essential</code></pre>
+      <p>Build liboqs once (the post-quantum library):</p>
+<pre><code>git clone --depth 1 --branch 0.15.0 https://github.com/open-quantum-safe/liboqs
+cmake -S liboqs -B liboqs/build -DBUILD_SHARED_LIBS=ON -DOQS_USE_OPENSSL=OFF -DOQS_BUILD_ONLY_LIB=ON
+cmake --build liboqs/build --config Release
+sudo cmake --install liboqs/build</code></pre>
+      <p>Then get MonoLog Vault and start it:</p>
+<pre><code>git clone https://github.com/Monologvault/monolog.git
+cd monolog
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e . --no-deps
+python -m monolog          # desktop app
+python -m monolog.cli      # command line</code></pre>
+      <ul>
+        <li>Never run <code>pip install oqs</code>: that is an unrelated package and it breaks
+          <code>liboqs-python</code>.</li>
+        <li>The device identity key is stored through Secret Service (GNOME Keyring or KWallet), so a
+          keyring daemon must be running.</li>
+        <li>Allow incoming connections on TCP port 65432 and mDNS (UDP 5353) in your firewall if you want to sync.</li>
+        <li><b>Known issue H8:</b> on Linux, the vault lock file does not stop a second process from
+          opening the same vault. Run only one copy of MonoLog per vault.</li>
+      </ul>
+      <p>More detail: <a href="/docs/source.html">Running from source</a>.</p>

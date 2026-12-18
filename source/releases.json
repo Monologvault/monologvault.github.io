@@ -1,0 +1,107 @@
+{
+  "platforms": {
+    "windows": {
+      "name": "Windows",
+      "requirement": "Windows 10 and 11",
+      "arches": [
+        [
+          "x64",
+          "64-bit (x64)"
+        ],
+        [
+          "x86",
+          "32-bit (x86)"
+        ],
+        [
+          "arm64",
+          "ARM64"
+        ]
+      ]
+    },
+    "linux": {
+      "name": "Linux",
+      "requirement": "Linux",
+      "arches": [
+        [
+          "x86_64",
+          "x86-64"
+        ],
+        [
+          "arm64",
+          "ARM64 (aarch64)"
+        ]
+      ]
+    },
+    "macos": {
+      "name": "macOS",
+      "requirement": "macOS",
+      "arches": [
+        [
+          "arm64",
+          "Apple Silicon (arm64)"
+        ],
+        [
+          "x86_64",
+          "Intel (x86-64)"
+        ]
+      ]
+    }
+  },
+  "releases": [
+    {
+      "version": "0.1.1",
+      "label": "0.1.1 (Unstable)",
+      "date": "2026-12-17",
+      "checksums": "SHA256SUMS.txt",
+      "files": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "name": "Windows installer (64-bit)",
+          "file": "MonoLog-Setup-0.1.1-unstable.exe",
+          "kind": "installer",
+          "description": "Recommended. Installs for your account only, no administrator rights needed."
+        },
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "name": "Windows portable zip (64-bit)",
+          "file": "MonoLog-windows.zip",
+          "kind": "portable",
+          "description": "The same app, nothing to install: unzip and run <code>MonoLog.exe</code>."
+        }
+      ],
+      "unavailable": {
+        "windows/arm64": "Windows 11 on ARM can run x64 apps under emulation, so the 64-bit installer may work, but it has not been tested."
+      }
+    },
+    {
+      "version": "0.1.0",
+      "label": "0.1.0 (Unstable)",
+      "date": "2026-12-13",
+      "note": "Build updated on 17 December 2026: safer install and uninstall, and sync ledgers moved out of the vault folder (<a href=\"/news/#build-update\">details</a>).",
+      "checksums": "SHA256SUMS.txt",
+      "files": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "name": "Windows installer (64-bit)",
+          "file": "MonoLog-Setup-0.1.0-preview.exe",
+          "kind": "installer",
+          "description": "Recommended. Installs for your account only, no administrator rights needed."
+        },
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "name": "Windows portable zip (64-bit)",
+          "file": "MonoLog-windows.zip",
+          "kind": "portable",
+          "description": "The same app, nothing to install: unzip and run <code>MonoLog.exe</code>."
+        }
+      ],
+      "unavailable": {
+        "windows/arm64": "Windows 11 on ARM can run x64 apps under emulation, so the 64-bit installer may work, but it has not been tested."
+      }
+    }
+  ]
+}
