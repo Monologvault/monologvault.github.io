@@ -115,7 +115,7 @@ from somewhere (the sidebar lists live in `SIDEBARS` in `build.py`; the top menu
 
 | Placeholder | Becomes |
 |---|---|
-| `{{latest_label}}` | `0.1.1 (Unstable)` |
+| `{{latest_label}}` | `0.1.1 (Alpha)` |
 | `{{latest_version}}` | `0.1.1` |
 | `{{latest_date}}` | `17 December 2026` |
 | `{{latest_notes}}` | `/releases/0.1.1/`, the latest release's page |
@@ -143,10 +143,10 @@ and `FOOTER`).
 
 ## 5. Publish a new app release
 
-Example: releasing 0.2.0 (Unstable) with a Windows installer and a Linux build.
+Example: releasing 0.2.0 (Alpha) with a Windows installer and a Linux build.
 
-**How versions are written.** While releases are unstable, always write the channel after the
-number: **0.2.0 (Unstable)**. A bare "0.2.0" would mean a stable release. The `label` in
+**How versions are written.** While releases are alpha or beta, always write the stage after the
+number: **0.2.0 (Alpha)**. A bare "0.2.0" would mean a stable release. The `label` in
 `releases.json` is what people see, so put it there.
 
 **Every release has its own page,** `/releases/<version>/`, built from two files you write:
@@ -178,7 +178,7 @@ to be made on Linux, and a macOS build on a Mac. PyInstaller cannot cross-compil
 **b. Copy the files into the site,** into a folder named after the version:
 
 ```
-monologvault-site\downloads\0.2.0\MonoLog-Setup-0.2.0-unstable.exe
+monologvault-site\downloads\0.2.0\MonoLog-Setup-0.2.0-alpha.exe
 monologvault-site\downloads\0.2.0\MonoLog-windows.zip
 monologvault-site\downloads\0.2.0\MonoLog-linux-x86_64.tar.gz
 ```
@@ -192,11 +192,11 @@ checksums would stop matching. If you do, say so in a news item (as the 17 Decem
 "releases": [
   {
     "version": "0.2.0",
-    "label": "0.2.0 (Unstable)",
+    "label": "0.2.0 (Alpha)",
     "date": "2027-01-20",
     "files": [
       { "platform": "windows", "arch": "x64", "kind": "installer",
-        "name": "Windows installer (64-bit)", "file": "MonoLog-Setup-0.2.0-unstable.exe",
+        "name": "Windows installer (64-bit)", "file": "MonoLog-Setup-0.2.0-alpha.exe",
         "description": "Recommended. Installs for your account only." },
       { "platform": "windows", "arch": "x64", "kind": "portable",
         "name": "Windows portable zip (64-bit)", "file": "MonoLog-windows.zip",

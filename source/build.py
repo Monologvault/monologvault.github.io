@@ -393,7 +393,7 @@ FOOTER = f"""<footer class="site-foot">
       <li><a href="/security/#known-issues">Known issues by version</a></li>
       <li><a href="/security/#reporting">Report a vulnerability</a></li>
       <li><a href="/license/">License</a></li>
-      <li><a href="/license/#preview-terms">Release terms</a></li>
+      <li><a href="/license/#release-terms">Release terms</a></li>
       <li><a href="/code-signing/">Code signing policy</a></li></ul></div>
     <div><h4>Elsewhere</h4><ul>
       <li><a href="{GH}">Source code on GitHub</a></li>
@@ -631,8 +631,8 @@ def releases_index(releases):
         <tr><th>Version</th><th>Released</th><th>Status</th><th>Notes and security limitations</th></tr>
 {rows}
       </table>
-      <p class="small">Versions are written with their channel: <b>0.1.1 (Unstable)</b> is an unstable release.
-        A version written without "(Unstable)" will be a stable release.</p>
+      <p class="small">Versions are written with their stage: <b>0.1.1 (Alpha)</b> is an alpha release.
+        A version written without "(Alpha)" will be a stable release.</p>
 """
     return "releases/index.html", {"title": "Releases", "nav": "downloads", "crumbs": "Releases",
                                    "description": "Every MonoLog Vault release, with its notes and security limitations."}, body

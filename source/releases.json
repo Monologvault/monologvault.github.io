@@ -50,7 +50,7 @@
   "releases": [
     {
       "version": "0.1.1",
-      "label": "0.1.1 (Unstable)",
+      "label": "0.1.1 (Alpha)",
       "date": "2026-12-17",
       "checksums": "SHA256SUMS.txt",
       "files": [
@@ -58,7 +58,7 @@
           "platform": "windows",
           "arch": "x64",
           "name": "Windows installer (64-bit)",
-          "file": "MonoLog-Setup-0.1.1-unstable.exe",
+          "file": "MonoLog-Setup-0.1.1-alpha.exe",
           "kind": "installer",
           "description": "Recommended. Installs for your account only, no administrator rights needed."
         },
@@ -77,7 +77,7 @@
     },
     {
       "version": "0.1.0",
-      "label": "0.1.0 (Unstable)",
+      "label": "0.1.0 (Alpha)",
       "date": "2026-12-13",
       "note": "Build updated on 17 December 2026: safer install and uninstall, and sync ledgers moved out of the vault folder (<a href=\"/news/#build-update\">details</a>).",
       "checksums": "SHA256SUMS.txt",
