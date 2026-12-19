@@ -1,0 +1,61 @@
+<!--
+version: 0.1.2
+The release notes of 0.1.2 (Alpha). Use <h3> and below: the page puts this under "Release notes".
+-->
+      <p>Zoom that enlarges the whole window and always fits it, and keyboard shortcuts on the vault list.
+        Released 19 December 2026. 0.1.2 changes only the desktop app's interface: it pairs and syncs with
+        0.1.1, and opens 0.1.1 vaults unchanged.</p>
+
+      <h3>Zoom enlarges the whole window, and always fits</h3>
+      <p>Zoom works like zooming a page: text, buttons, the ribbon, vault tiles, dialogs, icons, spacing and
+        column widths grow together, from 80% to 200%. In 0.1.1 only the file list's text and rows changed.</p>
+      <table class="data">
+        <tr><th style="width:230px">Keys</th><th>What they do</th></tr>
+        <tr><td>Ctrl+Plus, Ctrl+Minus, Ctrl+0</td><td>Zoom in, out, or back to 100%, on every page, including the vault list.</td></tr>
+        <tr><td>Ctrl + mouse wheel</td><td>Zoom in or out. With a touchpad, zoom changes once per full wheel step.</td></tr>
+      </table>
+      <p><b>Every zoom level fits the window.</b> When room runs out, the window rearranges itself instead of
+        growing past the edge of your screen:</p>
+      <ul>
+        <li><b>The ribbon</b> shows icons only, and each label becomes the button's tooltip. On a short window it
+          also hides its group captions, then gets lower.</li>
+        <li><b>The preview pane</b> narrows, then folds to its thin strip (its button opens it again). Its details
+          scroll inside the pane.</li>
+        <li><b>The vault list</b> shows as many columns of tiles as fit, instead of always three.</li>
+        <li><b>Tables</b> keep room for the Name column. The other columns narrow, but never below their own label.</li>
+        <li><b>The Mesh tab</b> narrows its peers panel, scrolls its peer list, and hides the radar picture on a
+          short window. View and Settings (not available yet) hide on a narrow window.</li>
+        <li><b>Dialogs</b> are never taller or wider than your screen: a long one scrolls.</li>
+      </ul>
+      <p>On the smallest window MonoLog allows (1024 x 640) at 200%, the file list has room for two rows;
+        everything else still fits.</p>
+      <p><b>Your zoom level is saved in your app data folder</b>, no longer in the vault list next to your vaults:
+        <code>%LOCALAPPDATA%\MonoLog\settings.json</code> on Windows (macOS:
+        <code>~/Library/Application Support/MonoLog</code>, Linux: <code>~/.config/MonoLog</code>). A zoom level
+        saved by 0.1.1 is carried over. Uninstalling MonoLog removes it.</p>
+      <p>On macOS, a trackpad pinch zooms too, and Cmd takes the place of Ctrl in every shortcut.</p>
+
+      <h3>Keyboard on the vault list</h3>
+      <table class="data">
+        <tr><th style="width:230px">Keys</th><th>What they do</th></tr>
+        <tr><td>Ctrl+N</td><td>Create a vault.</td></tr>
+        <tr><td>Ctrl+O</td><td>Open a vault file.</td></tr>
+        <tr><td>Alt, then 1 to 9</td><td>Open one of the first nine vaults, in the order they are shown.</td></tr>
+        <tr><td>Alt, then G or L</td><td>Show the vaults as tiles or as a list.</td></tr>
+        <tr><td>Alt, then A</td><td>About MonoLog Vault.</td></tr>
+      </table>
+      <p>Alt, then N, O or C (new vault, open a vault file, clone from a peer) work as before. Press F1 for the
+        full list of shortcuts.</p>
+
+      <h3>Upgrading from 0.1.1</h3>
+      <p>Run the new installer. Setup sees the installed copy and offers to uninstall it first. Choose
+        <b>Uninstall</b>, then run the new installer again. Your vaults and their sync ledgers are kept and open in
+        0.1.2 unchanged. <b>Device keys and the list of trusted devices go with the old version, so pair your
+        devices again afterwards.</b> 0.1.1 and 0.1.2 sync with each other, so you can upgrade one device at a time.</p>
+
+      <h3>Security</h3>
+      <p>0.1.2 does not change the known security issues: they are the same as in 0.1.1. See
+        <a href="#security">this version's security limitations</a>.</p>
+      <p class="small">The same notes are in
+        <a href="{{gh}}/blob/main/docs/release-notes/0.1.2-alpha.md">docs/release-notes/0.1.2-alpha.md</a>, and
+        every change is in the <a href="{{gh}}/blob/main/CHANGELOG.md">changelog</a>.</p>
