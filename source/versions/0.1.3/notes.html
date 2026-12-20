@@ -1,0 +1,107 @@
+<!--
+version: 0.1.3
+The release notes of 0.1.3 (Alpha). Use <h3> and below: the page puts this under "Release notes".
+-->
+      <p>Themes, a File page, a working View tab, Settings, Customize Ribbon and search. Released 20 December
+        2026. 0.1.3 changes only the desktop app's interface: it pairs and syncs with 0.1.1 and 0.1.2, and opens
+        their vaults unchanged.</p>
+
+      <h3>Themes</h3>
+      <p><b>Settings &gt; General &gt; Appearance</b> has two choices:</p>
+      <ul>
+        <li><b>Mode:</b> White, Dark, or System (follows your computer's light or dark setting, and changes with it).</li>
+        <li><b>Colour:</b> the default colours, or one of five pastels: Rose, Butter, Mint, Sky and Lavender.</li>
+      </ul>
+      <p>Text is always black or white, whichever is easier to read on the colour behind it, and every mode and
+        colour meets the WCAG AA contrast level. The theme applies to the vault list and to every vault, and is
+        remembered.</p>
+
+      <h3>The File page</h3>
+      <p><b>File</b> now opens a page instead of a menu. Press Esc to go back to the tab you were on.</p>
+      <ul>
+        <li><b>Vault Properties:</b> the vault file, its folder and its sync ledger, each with <b>Show in
+          Explorer</b>; the vault's size and how many files and folders it holds; its state, the next automatic
+          defragment (with <b>Defrag now</b>) and the trusted devices (with <b>Manage…</b>).</li>
+        <li><b>Switch Vault</b> locks this vault and opens another from your list.</li>
+        <li><b>Lock Vault</b> and <b>Exit</b> ask first, with <b>No</b> as the default, so Enter or Esc keeps the
+          vault open. The ribbon's <b>Exit Vault</b> button still locks at once.</li>
+        <li><b>Help.</b></li>
+      </ul>
+      <p><b>Export entire vault</b> is shown greyed out. It comes in a later version.</p>
+
+      <h3>The View tab</h3>
+      <table class="data">
+        <tr><th style="width:170px">Group</th><th>What it does</th></tr>
+        <tr><td>Panes and layout</td><td><b>Preview Pane</b>, <b>Navigation Pane</b> (a folder tree: drag files onto a folder to move them there) and <b>Item Checkboxes</b>.</td></tr>
+        <tr><td>Visual styles</td><td><b>Details</b>, <b>Large Icons</b> or <b>List</b>. Large Icons shows each file type's icon; a picture's thumbnail is shown in the preview pane.</td></tr>
+        <tr><td>Sort and group</td><td><b>Sort by</b> name, date, size, type or sync state, ascending or descending. <b>Group by</b> sync state, type or date (in Details). Folders always come first.</td></tr>
+        <tr><td>Vault filters</td><td><b>Show Soft-Deleted:</b> files in the Recycle Bin appear struck through, in the folder they were deleted from. Right-click one and choose <b>Restore</b>.</td></tr>
+      </table>
+      <p>Every choice is remembered. Key tips: Alt, V, then P, N or C (panes), T, I or L (styles), O or G (sort and
+        group), D (Show Soft-Deleted).</p>
+
+      <h3>The Settings tab</h3>
+      <p><b>General</b></p>
+      <ul>
+        <li><b>Automatic defragment</b> reclaims the space of deleted files and old versions. It is <b>on by
+          default, every 30 days</b>, and set for each vault. Type a number and pick <b>hours</b> or <b>days</b>, or
+          drag the slider, which snaps to its ticks: anything from 1 hour to 180 days. It runs once it is due, when
+          the vault opens or while it is open. If the Recycle Bin has files, MonoLog asks first, because a defragment
+          removes them for good; <b>Later</b> keeps them until the vault is next opened.</li>
+        <li><b>Rotate DEK (Sever &amp; Isolate)</b> gives the vault a new data encryption key. It needs the master
+          password and the PIN, every trusted device must pair again, and files in the Recycle Bin are removed for
+          good. The vault locks when it is done.</li>
+        <li><b>Change vault name</b> renames the vault's <code>.scaf</code> file and moves its sync ledger. The vault
+          locks, then asks for its password again under the new name.</li>
+        <li><b>Change password</b> has moved here. <b>Permanently delete vault</b> is shown greyed out; it comes in a
+          later version.</li>
+      </ul>
+      <p><b>Customize Ribbon</b> shows or hides the Home, View and Mesh tabs, their groups and their buttons, and
+        moves them up and down, with a preview before you apply it and <b>Reset</b> to go back to the default. A
+        hidden command still works from its keyboard shortcut, and key-tip letters never change.</p>
+
+      <h3>Search</h3>
+      <p>The search box at the top right finds files in the folder you are in <b>and all its subfolders</b>, by any
+        part of their name, ignoring case. Click the magnifier or press Enter to search at once; typing searches
+        after a short pause. <b>Deleted files are never included.</b> The search runs on the vault's file map, which
+        is only held in memory while the vault is unlocked: nothing about your files is written to disk to search
+        them.</p>
+
+      <h3>Preview pane and renaming</h3>
+      <ul>
+        <li><b>Click the name</b> at the top of the preview to rename the file or folder right there, with the
+          cursor where you clicked. <b>Double-click</b> selects the name without its extension. Enter renames, Esc
+          cancels.</li>
+        <li><b>A file keeps its extension.</b> Renaming changes only the name in front of it, in the preview, in the
+          Rename box (F2) and in the CLI, and the vault itself refuses a changed extension. Folders can take any
+          name.</li>
+        <li>Click into any detail to place the cursor and copy it. Long details wrap instead of being cut off.</li>
+      </ul>
+
+      <h3>Other changes</h3>
+      <ul>
+        <li>The status bar's right side shows the next automatic defragment, Pairing Mode, Auto-Sync and the number
+          of trusted devices, and drops the least important first on a narrow window.</li>
+        <li>The "MonoLog" bar at the top of the window is gone; the space goes to your files.</li>
+        <li>Drop-down lists show an arrow, and the neutral ribbon icons take a shade of your colour theme.</li>
+        <li>On a narrow window the navigation pane narrows and then hides, after the preview pane has folded.</li>
+        <li>Fixed a crash that could happen when a ribbon or a page was rebuilt after a zoom change.</li>
+      </ul>
+
+      <h3>Upgrading from 0.1.2 or 0.1.1</h3>
+      <p>Run the new installer. Setup sees the installed copy and offers to uninstall it first. Choose
+        <b>Uninstall</b>, then run the new installer again. Your vaults and their sync ledgers are kept and open in
+        0.1.3 unchanged. <b>Device keys and the list of trusted devices go with the old version, so pair your devices
+        again afterwards.</b> The app settings go too, so zoom returns to 100%. 0.1.1, 0.1.2 and 0.1.3 sync with each
+        other, so you can upgrade one device at a time.</p>
+
+      <h3>Security</h3>
+      <p>0.1.3 does not fix any known security issue. One new issue was found while preparing it,
+        <b>M13 (medium)</b>: deleting a file again within the same second as restoring it fails with a database
+        error and leaves the vault's file map and chunk map out of step. The contents are not lost. It is present in
+        every version since 0.1.0, and the fix is planned for 0.2.x
+        (<a href="/news/#vulnerability-m13">details</a>). See <a href="#security">this version's security
+        limitations</a>.</p>
+      <p class="small">The same notes are in
+        <a href="{{gh}}/blob/main/docs/release-notes/0.1.3-alpha.md">docs/release-notes/0.1.3-alpha.md</a>, and
+        every change is in the <a href="{{gh}}/blob/main/CHANGELOG.md">changelog</a>.</p>

@@ -33,7 +33,7 @@
       <a href="/contact/">Contact</a>
     </nav>
     <a class="release-chip" href="/downloads/" title="Latest release">
-      <span class="dot"></span>0.1.2 (Alpha) <span class="sep">&middot;</span> 19 Dec 2026</a>
+      <span class="dot"></span>0.1.3 (Alpha) <span class="sep">&middot;</span> 20 Dec 2026</a>
   </div>
 </header>
 <main id="content">
@@ -45,7 +45,7 @@
 </section>
 <div class="wrap body">
     <article class="content">
-      <div class="notice red"><b>This is an older release and no longer receives fixes.</b> The latest is <a href="/releases/0.1.2/">0.1.2 (Alpha)</a>.</div>
+      <div class="notice red"><b>This is an older release and no longer receives fixes.</b> The latest is <a href="/releases/0.1.3/">0.1.3 (Alpha)</a>.</div>
       <div class="toc"><b>Contents</b><ol>
         <li><a href="#notes">Release notes</a></li>
         <li><a href="#downloads">Downloads</a></li>
@@ -53,8 +53,8 @@
       <table class="data summary">
         <tr><th>Version</th><td><b>0.1.0 (Alpha)</b></td></tr>
         <tr><th>Released</th><td>13 December 2026</td></tr>
-        <tr><th>Status</th><td><b>Not supported.</b> Please update to <a href="/releases/0.1.2/">0.1.2 (Alpha)</a>.</td></tr>
-        <tr><th>Known issues</th><td><a href="#known-issues">3 critical, 8 high, 12 medium, 10 low, 4 distribution</a></td></tr>
+        <tr><th>Status</th><td><b>Not supported.</b> Please update to <a href="/releases/0.1.3/">0.1.3 (Alpha)</a>.</td></tr>
+        <tr><th>Known issues</th><td><a href="#known-issues">3 critical, 8 high, 13 medium, 10 low, 4 distribution</a></td></tr>
         <tr><th>Source code</th><td><a href="https://github.com/Monologvault/monolog/tree/v0.1.0">v0.1.0 on GitHub</a></td></tr>
       </table>
 
@@ -127,7 +127,7 @@
         <tr><td><b>H7</b></td><td><b>The encrypted tunnel has no sequence numbers or per-direction keys.</b> Messages within a session can be replayed, reordered or reflected.</td></tr>
         <tr><td><b>H8</b></td><td><b>The vault lock file does not stop a second process on Linux and macOS.</b> Two processes can then write to the same vault and corrupt it.</td></tr>
       </table>
-      <h3 id="sev-med-19"><span class="tag med">MEDIUM</span> Medium (12)</h3>
+      <h3 id="sev-med-19"><span class="tag med">MEDIUM</span> Medium (13)</h3>
       <table class="data">
         <tr><th style="width:42px">ID</th><th>Issue</th></tr>
         <tr><td><b>M1</b></td><td><b>The trusted-devices database is unencrypted and unauthenticated, in the temp folder.</b> On Linux that folder is shared, and on any system temp cleaners can delete it.</td></tr>
@@ -142,8 +142,9 @@
         <tr><td><b>M10</b></td><td><b>The device's private key in the OS keyring is readable by any program running as the same user.</b></td></tr>
         <tr><td><b>M11</b></td><td><b>A clone can abort because of a console encoding error.</b></td></tr>
         <tr><td><b>M12</b></td><td><b>Trust is not saved after cloning onto a fresh device.</b></td></tr>
+        <tr><td><b>M13</b></td><td><b>Deleting a file again within a second of restoring it fails, and leaves the vault's two maps out of step.</b> Version timestamps are whole seconds. If one file is deleted, restored and deleted again within the same second, the second delete stops with a database error and the file stays in place. Before the error, the chunk map has already been changed to point the earlier deleted version at the restored copy. Restore copies the same encrypted chunks, so the contents match, but the two maps no longer agree.</td></tr>
       </table>
-      <h3 id="sev-low-35"><span class="tag low">LOW</span> Low (10)</h3>
+      <h3 id="sev-low-36"><span class="tag low">LOW</span> Low (10)</h3>
       <table class="data">
         <tr><th style="width:42px">ID</th><th>Issue</th></tr>
         <tr><td><b>L1</b></td><td><b>The PIN prompt can fall back to the terminal.</b> If the app's PIN prompt fails, the backend asks for the PIN in the terminal instead. A windowed app has no terminal, so this can hang a background thread. The desktop app prevents it.</td></tr>
@@ -157,7 +158,7 @@
         <tr><td><b>L9</b></td><td><b>The CLI shows passwords as you type them.</b> It reads the master password and PIN with <code>input()</code>, so they appear on screen and stay in the terminal's scrollback. The desktop app hides them.</td></tr>
         <tr><td><b>L10</b></td><td><b>Keys are compared in ways that can leak timing.</b> When changing the password or re-keying, the old key is compared with <code>!=</code> (<code>orchestrator/surgeon.py</code>), not in constant time. This is local only. The desktop app checks the password first with <code>hmac.compare_digest</code>.</td></tr>
       </table>
-      <h3 id="sev-low-49"><span class="tag low">DISTRIBUTION AND SUPPLY CHAIN</span> Distribution and supply chain (4)</h3>
+      <h3 id="sev-low-50"><span class="tag low">DISTRIBUTION AND SUPPLY CHAIN</span> Distribution and supply chain (4)</h3>
       <table class="data">
         <tr><th style="width:42px">ID</th><th>Issue</th></tr>
         <tr><td><b>D1</b></td><td><b>The installer and the app are not code-signed.</b> Windows SmartScreen will warn about them. Download only from monologvault.org or this repository's Releases page, and compare the SHA-256 checksum published with each release.</td></tr>
@@ -190,7 +191,7 @@
     <div class="foot-brand">
       <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt=""><span>MonoLog Vault</span></a>
       <p>Your files, on your devices, encrypted. No server. No account.</p>
-      <p class="foot-release">Latest: <a href="/downloads/">0.1.2 (Alpha)</a> &middot; 19 December 2026</p>
+      <p class="foot-release">Latest: <a href="/downloads/">0.1.3 (Alpha)</a> &middot; 20 December 2026</p>
     </div>
     <div><h4>About</h4><ul>
       <li><a href="/about/">What it is</a></li>

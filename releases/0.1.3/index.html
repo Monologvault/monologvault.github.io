@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MonoLog Vault 0.1.3 (Alpha) | MonoLog Vault</title>
+  <meta name="description" content="Release notes and security limitations of MonoLog Vault 0.1.3 (Alpha).">
+  <meta name="theme-color" content="#dff3ea">
+  <meta property="og:title" content="MonoLog Vault 0.1.3 (Alpha) | MonoLog Vault">
+  <meta property="og:description" content="Release notes and security limitations of MonoLog Vault 0.1.3 (Alpha).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://monologvault.org/releases/0.1.3/">
+  <meta property="og:image" content="https://monologvault.org/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="page-downloads">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt="MonoLog Vault logo"><span>MonoLog Vault</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/downloads/" class="on" aria-current="page">Downloads</a>
+      <a href="/docs/">Docs</a>
+      <a href="/security/">Security</a>
+      <a href="/license/">License</a>
+      <a href="/news/">News</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <a class="release-chip" href="/downloads/" title="Latest release">
+      <span class="dot"></span>0.1.3 (Alpha) <span class="sep">&middot;</span> 20 Dec 2026</a>
+  </div>
+</header>
+<main id="content">
+<section class="band">
+  <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <i>/</i> <a href="/releases/">Releases</a> <i>/</i> <span>0.1.3 (Alpha)</span></nav>
+      <h1>MonoLog Vault 0.1.3 (Alpha)</h1>
+  </div>
+</section>
+<div class="wrap body">
+    <article class="content">
+      <div class="toc"><b>Contents</b><ol>
+        <li><a href="#notes">Release notes</a></li>
+        <li><a href="#downloads">Downloads</a></li>
+        <li><a href="#security">Security limitations of 0.1.3 (Alpha)</a></li></ol></div>
+      <table class="data summary">
+        <tr><th>Version</th><td><b>0.1.3 (Alpha)</b></td></tr>
+        <tr><th>Released</th><td>20 December 2026</td></tr>
+        <tr><th>Status</th><td><b>Supported.</b> This is the latest release.</td></tr>
+        <tr><th>Known issues</th><td><a href="#known-issues">3 critical, 8 high, 13 medium, 10 low, 4 distribution</a></td></tr>
+        <tr><th>Source code</th><td><a href="https://github.com/Monologvault/monolog/tree/v0.1.3">v0.1.3 on GitHub</a></td></tr>
+      </table>
+
+      <h2 id="notes">Release notes</h2>
+      <p>Themes, a File page, a working View tab, Settings, Customize Ribbon and search. Released 20 December
+        2026. 0.1.3 changes only the desktop app's interface: it pairs and syncs with 0.1.1 and 0.1.2, and opens
+        their vaults unchanged.</p>
+
+      <h3>Themes</h3>
+      <p><b>Settings &gt; General &gt; Appearance</b> has two choices:</p>
+      <ul>
+        <li><b>Mode:</b> White, Dark, or System (follows your computer's light or dark setting, and changes with it).</li>
+        <li><b>Colour:</b> the default colours, or one of five pastels: Rose, Butter, Mint, Sky and Lavender.</li>
+      </ul>
+      <p>Text is always black or white, whichever is easier to read on the colour behind it, and every mode and
+        colour meets the WCAG AA contrast level. The theme applies to the vault list and to every vault, and is
+        remembered.</p>
+
+      <h3>The File page</h3>
+      <p><b>File</b> now opens a page instead of a menu. Press Esc to go back to the tab you were on.</p>
+      <ul>
+        <li><b>Vault Properties:</b> the vault file, its folder and its sync ledger, each with <b>Show in
+          Explorer</b>; the vault's size and how many files and folders it holds; its state, the next automatic
+          defragment (with <b>Defrag now</b>) and the trusted devices (with <b>Manage…</b>).</li>
+        <li><b>Switch Vault</b> locks this vault and opens another from your list.</li>
+        <li><b>Lock Vault</b> and <b>Exit</b> ask first, with <b>No</b> as the default, so Enter or Esc keeps the
+          vault open. The ribbon's <b>Exit Vault</b> button still locks at once.</li>
+        <li><b>Help.</b></li>
+      </ul>
+      <p><b>Export entire vault</b> is shown greyed out. It comes in a later version.</p>
+
+      <h3>The View tab</h3>
+      <table class="data">
+        <tr><th style="width:170px">Group</th><th>What it does</th></tr>
+        <tr><td>Panes and layout</td><td><b>Preview Pane</b>, <b>Navigation Pane</b> (a folder tree: drag files onto a folder to move them there) and <b>Item Checkboxes</b>.</td></tr>
+        <tr><td>Visual styles</td><td><b>Details</b>, <b>Large Icons</b> or <b>List</b>. Large Icons shows each file type's icon; a picture's thumbnail is shown in the preview pane.</td></tr>
+        <tr><td>Sort and group</td><td><b>Sort by</b> name, date, size, type or sync state, ascending or descending. <b>Group by</b> sync state, type or date (in Details). Folders always come first.</td></tr>
+        <tr><td>Vault filters</td><td><b>Show Soft-Deleted:</b> files in the Recycle Bin appear struck through, in the folder they were deleted from. Right-click one and choose <b>Restore</b>.</td></tr>
+      </table>
+      <p>Every choice is remembered. Key tips: Alt, V, then P, N or C (panes), T, I or L (styles), O or G (sort and
+        group), D (Show Soft-Deleted).</p>
+
+      <h3>The Settings tab</h3>
+      <p><b>General</b></p>
+      <ul>
+        <li><b>Automatic defragment</b> reclaims the space of deleted files and old versions. It is <b>on by
+          default, every 30 days</b>, and set for each vault. Type a number and pick <b>hours</b> or <b>days</b>, or
+          drag the slider, which snaps to its ticks: anything from 1 hour to 180 days. It runs once it is due, when
+          the vault opens or while it is open. If the Recycle Bin has files, MonoLog asks first, because a defragment
+          removes them for good; <b>Later</b> keeps them until the vault is next opened.</li>
+        <li><b>Rotate DEK (Sever &amp; Isolate)</b> gives the vault a new data encryption key. It needs the master
+          password and the PIN, every trusted device must pair again, and files in the Recycle Bin are removed for
+          good. The vault locks when it is done.</li>
+        <li><b>Change vault name</b> renames the vault's <code>.scaf</code> file and moves its sync ledger. The vault
+          locks, then asks for its password again under the new name.</li>
+        <li><b>Change password</b> has moved here. <b>Permanently delete vault</b> is shown greyed out; it comes in a
+          later version.</li>
+      </ul>
+      <p><b>Customize Ribbon</b> shows or hides the Home, View and Mesh tabs, their groups and their buttons, and
+        moves them up and down, with a preview before you apply it and <b>Reset</b> to go back to the default. A
+        hidden command still works from its keyboard shortcut, and key-tip letters never change.</p>
+
+      <h3>Search</h3>
+      <p>The search box at the top right finds files in the folder you are in <b>and all its subfolders</b>, by any
+        part of their name, ignoring case. Click the magnifier or press Enter to search at once; typing searches
+        after a short pause. <b>Deleted files are never included.</b> The search runs on the vault's file map, which
+        is only held in memory while the vault is unlocked: nothing about your files is written to disk to search
+        them.</p>
+
+      <h3>Preview pane and renaming</h3>
+      <ul>
+        <li><b>Click the name</b> at the top of the preview to rename the file or folder right there, with the
+          cursor where you clicked. <b>Double-click</b> selects the name without its extension. Enter renames, Esc
+          cancels.</li>
+        <li><b>A file keeps its extension.</b> Renaming changes only the name in front of it, in the preview, in the
+          Rename box (F2) and in the CLI, and the vault itself refuses a changed extension. Folders can take any
+          name.</li>
+        <li>Click into any detail to place the cursor and copy it. Long details wrap instead of being cut off.</li>
+      </ul>
+
+      <h3>Other changes</h3>
+      <ul>
+        <li>The status bar's right side shows the next automatic defragment, Pairing Mode, Auto-Sync and the number
+          of trusted devices, and drops the least important first on a narrow window.</li>
+        <li>The "MonoLog" bar at the top of the window is gone; the space goes to your files.</li>
+        <li>Drop-down lists show an arrow, and the neutral ribbon icons take a shade of your colour theme.</li>
+        <li>On a narrow window the navigation pane narrows and then hides, after the preview pane has folded.</li>
+        <li>Fixed a crash that could happen when a ribbon or a page was rebuilt after a zoom change.</li>
+      </ul>
+
+      <h3>Upgrading from 0.1.2 or 0.1.1</h3>
+      <p>Run the new installer. Setup sees the installed copy and offers to uninstall it first. Choose
+        <b>Uninstall</b>, then run the new installer again. Your vaults and their sync ledgers are kept and open in
+        0.1.3 unchanged. <b>Device keys and the list of trusted devices go with the old version, so pair your devices
+        again afterwards.</b> The app settings go too, so zoom returns to 100%. 0.1.1, 0.1.2 and 0.1.3 sync with each
+        other, so you can upgrade one device at a time.</p>
+
+      <h3>Security</h3>
+      <p>0.1.3 does not fix any known security issue. One new issue was found while preparing it,
+        <b>M13 (medium)</b>: deleting a file again within the same second as restoring it fails with a database
+        error and leaves the vault's file map and chunk map out of step. The contents are not lost. It is present in
+        every version since 0.1.0, and the fix is planned for 0.2.x
+        (<a href="/news/#vulnerability-m13">details</a>). See <a href="#security">this version's security
+        limitations</a>.</p>
+      <p class="small">The same notes are in
+        <a href="https://github.com/Monologvault/monolog/blob/main/docs/release-notes/0.1.3-alpha.md">docs/release-notes/0.1.3-alpha.md</a>, and
+        every change is in the <a href="https://github.com/Monologvault/monolog/blob/main/CHANGELOG.md">changelog</a>.</p>
+
+      <h2 id="downloads">Downloads</h2>
+      <table class="data">
+        <tr><th>File</th><th>Architecture</th><th class="num">Size</th><th>SHA-256</th></tr>
+        <tr><td><a href="/downloads/0.1.3/MonoLog-Setup-0.1.3-alpha.exe">Windows installer (64-bit)</a></td><td>64-bit (x64)</td><td class="num">29.4 MB</td><td class="hash">bc77f581ec56133d5c7caaa7ace3b6d5e10dfb5ae48b5b423b9e9185189e8685</td></tr>
+        <tr><td><a href="/downloads/0.1.3/MonoLog-windows.zip">Windows portable zip (64-bit)</a></td><td>64-bit (x64)</td><td class="num">37.8 MB</td><td class="hash">323cfcd3f27322cb1993821f11b07ec87b19e380abc0c5fea166b1bac632faae</td></tr>
+      </table>
+      <p class="small"><a href="/downloads/0.1.3/SHA256SUMS.txt">SHA256SUMS.txt</a> lists the checksums. <a href="/downloads/#verify">How to check a download</a>.</p>
+
+      <h2 id="security">Security limitations of 0.1.3 (Alpha)</h2>
+      <div class="notice red"><b>Not independently security-audited. Don't use it as the only copy of important
+        data.</b> These are the known weaknesses of 0.1.3, and some are serious. Use MonoLog Vault to try the idea,
+        not to protect anything you cannot afford to lose or to have exposed.</div>
+
+      <h3 id="known-issues">Known issues in 0.1.3</h3>
+      <p>These are open. Every item is described in detail in the
+        <a href="https://github.com/Monologvault/monolog/blob/main/docs/SECURITY_REVIEW.md">security review</a>, and in
+        <a href="https://github.com/Monologvault/monolog/blob/v0.1.3/SECURITY.md">SECURITY.md</a> for this version. <i>Observed</i> means it happened
+        in our tests; <i>Possible</i> means it follows from the design or the code but has not been demonstrated.</p>
+      <h3 id="sev-crit-0"><span class="tag crit">CRITICAL</span> Critical (3)</h3>
+      <table class="data">
+        <tr><th style="width:42px">ID</th><th>Issue</th></tr>
+        <tr><td><b>C1</b></td><td><b>One identity key signs everything, with no domain separation.</b> An unknown device can obtain signatures that are also valid in other protocol messages, including the remote-wipe command.</td></tr>
+        <tr><td><b>C2</b></td><td><b>The remote-wipe command is accepted before the connection is authenticated.</b> It is checked against every paired device of every vault, including devices already marked compromised. Together with C1, this can let an attacker destroy a vault remotely.</td></tr>
+        <tr><td><b>C3</b></td><td><b>The pairing PIN does not cover the key exchange that follows it.</b> A device in the middle of the local network can pass the PIN check and still receive the cloned vault and its data key.</td></tr>
+      </table>
+      <h3 id="sev-high-7"><span class="tag high">HIGH</span> High (8)</h3>
+      <table class="data">
+        <tr><th style="width:42px">ID</th><th>Issue</th></tr>
+        <tr><td><b>H1</b></td><td><b>The sync after re-pairing an existing vault is not encrypted in transit.</b> File names, folder names, timestamps and sizes travel in cleartext. File contents stay encrypted.</td></tr>
+        <tr><td><b>H2</b></td><td><b>The pairing PIN is fixed for each pair of devices,</b> with no fresh randomness and no commitment. Keys can be searched offline against it.</td></tr>
+        <tr><td><b>H3</b></td><td><b>Only one side of a pairing checks the PIN.</b> In 0.1.0 the other device's name was also used in a temporary file path without cleaning; that part is fixed in 0.1.1.</td></tr>
+        <tr><td><b>H4</b></td><td><b>The vault-ownership proof can be replayed.</b> It is not tied to the session.</td></tr>
+        <tr><td><b>H5</b></td><td><b>Errors during pairing and sync are swallowed,</b> so the CLI can report success after a failure.</td></tr>
+        <tr><td><b>H6</b></td><td><b>The device identity key is silently regenerated after any error loading it,</b> which drops trust with every paired device.</td></tr>
+        <tr><td><b>H7</b></td><td><b>The encrypted tunnel has no sequence numbers or per-direction keys.</b> Messages within a session can be replayed, reordered or reflected.</td></tr>
+        <tr><td><b>H8</b></td><td><b>The vault lock file does not stop a second process on Linux and macOS.</b> Two processes can then write to the same vault and corrupt it.</td></tr>
+      </table>
+      <h3 id="sev-med-19"><span class="tag med">MEDIUM</span> Medium (13)</h3>
+      <table class="data">
+        <tr><th style="width:42px">ID</th><th>Issue</th></tr>
+        <tr><td><b>M1</b></td><td><b>The trusted-devices database is unencrypted and unauthenticated, in the temp folder.</b> On Linux that folder is shared, and on any system temp cleaners can delete it.</td></tr>
+        <tr><td><b>M2</b></td><td><b>Plaintext Ghost Mode copies.</b> A file opened in Ghost Mode is decrypted to a real file so that other apps can open it. MonoLog overwrites it with zeros, flushes it to the drive and deletes it afterwards. That erases it on a hard disk, but not reliably on SSDs, copy-on-write filesystems, snapshots or cloud-synced folders (see <a href="/security/#erasing-files">Erasing files</a>). The temporary files written during clone and re-key hold only ciphertext.</td></tr>
+        <tr><td><b>M3</b></td><td><b>The device keeps advertising "pairable" on the network after Pairing Mode is turned off.</b></td></tr>
+        <tr><td><b>M4</b></td><td><b>Network discovery broadcasts the computer's hostname, a stable device identifier and the port</b> to everyone on the network, including public Wi-Fi.</td></tr>
+        <tr><td><b>M5</b></td><td><b>The listening port can be taken over or blocked by other software.</b></td></tr>
+        <tr><td><b>M6</b></td><td><b>Before authentication, a peer can make the app allocate up to 16 MB per message.</b> One idle connection can also block legitimate syncs.</td></tr>
+        <tr><td><b>M7</b></td><td><b>Network errors print full tracebacks</b> to the console and logs.</td></tr>
+        <tr><td><b>M8</b></td><td><b>Encrypted chunks are not bound to their file or position.</b> A trusted but malicious peer could mix them up.</td></tr>
+        <tr><td><b>M9</b></td><td><b>No rollback protection.</b> An older copy of a vault can be swapped back in unnoticed.</td></tr>
+        <tr><td><b>M10</b></td><td><b>The device's private key in the OS keyring is readable by any program running as the same user.</b></td></tr>
+        <tr><td><b>M11</b></td><td><b>A clone can abort because of a console encoding error.</b></td></tr>
+        <tr><td><b>M12</b></td><td><b>Trust is not saved after cloning onto a fresh device.</b></td></tr>
+        <tr><td><b>M13</b></td><td><b>Deleting a file again within a second of restoring it fails, and leaves the vault's two maps out of step.</b> Version timestamps are whole seconds. If one file is deleted, restored and deleted again within the same second, the second delete stops with a database error and the file stays in place. Before the error, the chunk map has already been changed to point the earlier deleted version at the restored copy. Restore copies the same encrypted chunks, so the contents match, but the two maps no longer agree.</td></tr>
+      </table>
+      <h3 id="sev-low-36"><span class="tag low">LOW</span> Low (10)</h3>
+      <table class="data">
+        <tr><th style="width:42px">ID</th><th>Issue</th></tr>
+        <tr><td><b>L1</b></td><td><b>The PIN prompt can fall back to the terminal.</b> If the app's PIN prompt fails, the backend asks for the PIN in the terminal instead. A windowed app has no terminal, so this can hang a background thread. The desktop app prevents it.</td></tr>
+        <tr><td><b>L2</b></td><td><b>The device-limit check counts devices per vault,</b> but other checks look at the devices of all vaults.</td></tr>
+        <tr><td><b>L3</b></td><td><b>Compromised devices are not flagged in device lists.</b> The CLI's device lists cannot show which devices are marked compromised.</td></tr>
+        <tr><td><b>L4</b></td><td><b>The 4-digit PIN adds almost no strength.</b> Real protection comes from the master password.</td></tr>
+        <tr><td><b>L5</b></td><td><b>Secrets in memory are wiped only on a best-effort basis.</b> MonoLog zeroes the copies it owns, but not every copy is reachable. See <a href="#memory">Python memory limitations</a>.</td></tr>
+        <tr><td><b>L6</b></td><td><b>Shutdown ordering.</b> The background writer does not drain its queue when it stops, and the auto-sync daemon can start twice.</td></tr>
+        <tr><td><b>L7</b></td><td><b>The lock file is emptied before the lock is taken.</b></td></tr>
+        <tr><td><b>L8</b></td><td><b>Library versions are not checked.</b> The versions of liboqs on the two paired devices are not compared.</td></tr>
+        <tr><td><b>L9</b></td><td><b>The CLI shows passwords as you type them.</b> It reads the master password and PIN with <code>input()</code>, so they appear on screen and stay in the terminal's scrollback. The desktop app hides them.</td></tr>
+        <tr><td><b>L10</b></td><td><b>Keys are compared in ways that can leak timing.</b> When changing the password or re-keying, the old key is compared with <code>!=</code> (<code>orchestrator/surgeon.py</code>), not in constant time. This is local only. The desktop app checks the password first with <code>hmac.compare_digest</code>.</td></tr>
+      </table>
+      <h3 id="sev-low-50"><span class="tag low">DISTRIBUTION AND SUPPLY CHAIN</span> Distribution and supply chain (4)</h3>
+      <table class="data">
+        <tr><th style="width:42px">ID</th><th>Issue</th></tr>
+        <tr><td><b>D1</b></td><td><b>The installer and the app are not code-signed yet</b> (0.1.0 to 0.1.3). Windows SmartScreen and browsers warn about them. Signing is built into the packaging (<a href="https://github.com/Monologvault/monolog/blob/main/docs/CODE_SIGNING.md">docs/CODE_SIGNING.md</a>) and will be used once the SignPath Foundation certificate is in place. Until then, download only from monologvault.org or this repository's Releases page, and compare the SHA-256 checksum published with each release.</td></tr>
+        <tr><td><b>D2</b></td><td><b>No automatic updates.</b> Each release bundles fixed versions of Python, Qt, OpenSSL (inside <code>cryptography</code>) and liboqs. Their security fixes reach you only when a new MonoLog release is installed.</td></tr>
+        <tr><td><b>D3</b></td><td><b>The bundled liboqs is built locally and cannot yet be traced to its exact source.</b> The 0.1.0 build ships a liboqs that reports version 0.15.0, but the source checkout on the build machine was at 0.14.0. Release builds should compile liboqs from a pinned, verified tag.</td></tr>
+        <tr><td><b>D4</b></td><td><b>A PyPI package confusingly also named <code>oqs</code> exists.</b> It is an unrelated package, and installing it overwrites files of liboqs-python, the real dependency. When running from source, install <code>requirements.txt</code> exactly, and never run <code>pip install oqs</code>.</td></tr>
+      </table>
+
+      <h3 id="memory">Secrets in memory in 0.1.3</h3>
+      <p>MonoLog is written in Python, and Python does not manage memory with secrets in mind. That does not mean
+        nothing can be erased: 0.1.3 wipes what it can reach. This is exactly what that is.</p>
+      <table class="data">
+        <tr><th style="width:190px">Secret</th><th style="width:120px">Wiped?</th><th>Details</th></tr>
+        <tr><td>Master password and PIN</td><td>Partly</td><td>The encoded bytes are zeroed right after key derivation. The Qt text field and the Python string still hold a copy until they are freed.</td></tr>
+        <tr><td>Key-encryption key</td><td>Yes, mostly</td><td>Kept only in a page-locked <code>bytearray</code>, zeroed on lock. The raw bytes it came from are zeroed at once.</td></tr>
+        <tr><td>Data key</td><td>Yes, mostly</td><td>The same as the key-encryption key. Copies inside OpenSSL are cleared by OpenSSL, not by MonoLog.</td></tr>
+        <tr><td>Device identity key</td><td>Partly</td><td>One <code>bytearray</code> copy is wiped; several string and bytes copies are not.</td></tr>
+        <tr><td>Clone and re-key keys</td><td>Yes</td><td>Held in <code>bytearray</code>s and zeroed when done.</td></tr>
+        <tr><td>Decrypted file contents</td><td>Partly</td><td>The final image-preview buffer is wiped; chunks during export, Ghost Mode and sync are not.</td></tr>
+        <tr><td>File names and folders</td><td>No</td><td>Kept in memory while the vault is open.</td></tr>
+      </table>
+      <p>In practice, <b>while MonoLog is open</b>, and for an unpredictable time after a vault is locked, anything
+        able to read its memory (malware running as you, an administrator, a debugger, a memory dump) may find the
+        password, file contents and metadata. Ghost Mode copies are overwritten with zeros, flushed, renamed and
+        deleted, which erases them on a hard disk but not reliably on an SSD. Why, and why some copies stay out of
+        reach, is explained on the <a href="/security/#memory-background">security page</a>.</p>
+    </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt=""><span>MonoLog Vault</span></a>
+      <p>Your files, on your devices, encrypted. No server. No account.</p>
+      <p class="foot-release">Latest: <a href="/downloads/">0.1.3 (Alpha)</a> &middot; 20 December 2026</p>
+    </div>
+    <div><h4>About</h4><ul>
+      <li><a href="/about/">What it is</a></li>
+      <li><a href="/about/#features">Features</a></li>
+      <li><a href="/about/#status">Project status</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/contact/#report">Report a problem</a></li></ul></div>
+    <div><h4>Downloads</h4><ul>
+      <li><a href="/downloads/">All downloads</a></li>
+      <li><a href="/downloads/windows/">Windows</a></li>
+      <li><a href="/downloads/linux/">Linux</a></li>
+      <li><a href="/downloads/macos/">macOS</a></li>
+      <li><a href="/releases/">All releases</a></li></ul></div>
+    <div><h4>Documentation</h4><ul>
+      <li><a href="/docs/guide.html">User guide</a></li>
+      <li><a href="/docs/sync.html">Syncing devices</a></li>
+      <li><a href="/docs/architecture.html">Architecture</a></li>
+      <li><a href="/docs/source.html">Running from source</a></li>
+      <li><a href="/docs/faq.html">FAQ</a></li></ul></div>
+    <div><h4>Security &amp; legal</h4><ul>
+      <li><a href="/security/">Security policy</a></li>
+      <li><a href="/security/#known-issues">Known issues by version</a></li>
+      <li><a href="/security/#reporting">Report a vulnerability</a></li>
+      <li><a href="/license/">License</a></li>
+      <li><a href="/license/#release-terms">Release terms</a></li>
+      <li><a href="/code-signing/">Code signing policy</a></li></ul></div>
+    <div><h4>Elsewhere</h4><ul>
+      <li><a href="https://github.com/Monologvault/monolog">Source code on GitHub</a></li>
+      <li><a href="https://github.com/Monologvault/monolog/issues">Bug reports</a></li>
+      <li><a href="/news/">News</a></li></ul></div>
+  </div>
+  <div class="wrap legal">Copyright &copy; 2026 Varun Panicker. MonoLog Vault is free software under the
+    <a href="/license/">GNU AGPL-3.0-or-later</a>.
+    This site uses no cookies, analytics or trackers.</div>
+</footer>
+</body>
+</html>
