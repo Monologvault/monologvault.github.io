@@ -1,0 +1,49 @@
+<!--
+version: 0.1.4
+The release notes of 0.1.4 (Alpha). Use <h3> and below: the page puts this under "Release notes".
+-->
+      <p>Near-instant sync. Released 21 December 2026. 0.1.4 pairs and syncs with 0.1.1, 0.1.2 and 0.1.3, and
+        opens their vaults unchanged.</p>
+
+      <h3>Near-instant sync</h3>
+      <p>Until now, Auto-Sync worked in cycles: it waited 10 seconds, looked for devices for 5 seconds, and skipped
+        any device it had synced with in the last 20 seconds, so a change took 15 seconds or more to reach your
+        other device. Auto-Sync now reacts as things happen:</p>
+      <ul>
+        <li><b>When you change something</b> (add, edit, rename, move, delete or restore a file), it syncs about a
+          second after your last change. Adding a whole folder gives one sync, not one per file.</li>
+        <li><b>When one of your devices comes onto the network,</b> it syncs with that device straight away.</li>
+        <li><b>When nothing has changed,</b> it doesn't connect at all. Each device keeps a fingerprint (a hash) of
+          its own sync ledger from its last sync with each of your other devices, and connects only when the fresh
+          fingerprint differs. The fingerprint never leaves the device.</li>
+        <li><b>When a device can't be reached,</b> it tries again after about 5 seconds, then 10, 20 and so on, up to
+          5 minutes.</li>
+        <li><b>The order</b> is unchanged: a device marked compromised first, then the device that has waited longest
+          since its last sync.</li>
+      </ul>
+      <p>As before, only one sync runs at a time on each device. Devices still on 0.1.1 to 0.1.3 sync with 0.1.4
+        exactly as they did before, so you can upgrade one device at a time.</p>
+
+      <h3>Fixes</h3>
+      <ul>
+        <li><b>Locking a vault finishes your queued changes first.</b> Exit Vault, Lock, Switch Vault, closing the
+          window and the CLI now finish every vault task already waiting, then lock. Before, tasks still waiting when
+          the vault locked could be dropped.</li>
+        <li><b>Auto-Sync ran its background loop twice,</b> and turning it off and on again quickly could leave extra
+          loops running. It now runs one loop, and turning it off stops it at once.</li>
+      </ul>
+
+      <h3>Upgrading from 0.1.3, 0.1.2 or 0.1.1</h3>
+      <p>Run the new installer. Setup sees the installed copy and offers to uninstall it first. Choose
+        <b>Uninstall</b>, then run the new installer again. Your vaults and their sync ledgers are kept and open in
+        0.1.4 unchanged. <b>Device keys and the list of trusted devices go with the old version, so pair your devices
+        again afterwards.</b> The app settings go too, so zoom, theme and ribbon layout return to their defaults.</p>
+
+      <h3>Security</h3>
+      <p>0.1.4 fixes two low-severity issues. <b>L11:</b> turning Pairing Mode off did not stop the device announcing
+        on the local network that it was ready to pair; pairing requests were still refused. It was present in every
+        version since 0.1.0. <b>L6:</b> the shutdown-ordering issue, fixed by the two changes above. Everything else
+        is unchanged from 0.1.3. See <a href="#security">this version's security limitations</a>.</p>
+      <p class="small">The same notes are in
+        <a href="{{gh}}/blob/main/docs/release-notes/0.1.4-alpha.md">docs/release-notes/0.1.4-alpha.md</a>, and
+        every change is in the <a href="{{gh}}/blob/main/CHANGELOG.md">changelog</a>.</p>

@@ -1,0 +1,57 @@
+      <h3 id="sev-crit-0"><span class="tag crit">CRITICAL</span> Critical (3)</h3>
+      <table class="data">
+        <tr><th style="width:42px">ID</th><th>Issue</th><th style="width:130px">Seen</th></tr>
+        <tr><td><b>C1</b></td><td><b>One identity key signs everything, with no domain separation.</b> An unknown device can obtain signatures that are also valid in other protocol messages, including the remote-wipe command.</td><td>Possible</td></tr>
+        <tr><td><b>C2</b></td><td><b>The remote-wipe command is accepted before the connection is authenticated.</b> It is checked against every paired device of every vault, including devices already marked compromised. Together with C1, this can let an attacker destroy a vault remotely.</td><td>Possible</td></tr>
+        <tr><td><b>C3</b></td><td><b>The pairing PIN does not cover the key exchange that follows it.</b> A device in the middle of the local network can pass the PIN check and still receive the cloned vault and its data key.</td><td>Possible</td></tr>
+      </table>
+      <h3 id="sev-high-7"><span class="tag high">HIGH</span> High (8)</h3>
+      <table class="data">
+        <tr><th style="width:42px">ID</th><th>Issue</th><th style="width:130px">Seen</th></tr>
+        <tr><td><b>H1</b></td><td><b>The sync after re-pairing an existing vault is not encrypted in transit.</b> File names, folder names, timestamps and sizes travel in cleartext. File contents stay encrypted.</td><td>Possible</td></tr>
+        <tr><td><b>H2</b></td><td><b>The pairing PIN is fixed for each pair of devices,</b> with no fresh randomness and no commitment. Keys can be searched offline against it.</td><td>Possible</td></tr>
+        <tr><td><b>H3</b></td><td><b>Only one side of a pairing checks the PIN.</b> In 0.1.0 the other device's name was also used in a temporary file path without cleaning; that part is fixed in 0.1.1.</td><td>Possible</td></tr>
+        <tr><td><b>H4</b></td><td><b>The vault-ownership proof can be replayed.</b> It is not tied to the session.</td><td>Possible</td></tr>
+        <tr><td><b>H5</b></td><td><b>Errors during pairing and sync are swallowed,</b> so the CLI can report success after a failure.</td><td>Observed (mitigated in GUI)</td></tr>
+        <tr><td><b>H6</b></td><td><b>The device identity key is silently regenerated after any error loading it,</b> which drops trust with every paired device.</td><td>Possible</td></tr>
+        <tr><td><b>H7</b></td><td><b>The encrypted tunnel has no sequence numbers or per-direction keys.</b> Messages within a session can be replayed, reordered or reflected.</td><td>Possible</td></tr>
+        <tr><td><b>H8</b></td><td><b>The vault lock file does not stop a second process on Linux and macOS.</b> Two processes can then write to the same vault and corrupt it.</td><td>Possible (non-Windows)</td></tr>
+      </table>
+      <h3 id="sev-med-19"><span class="tag med">MEDIUM</span> Medium (13)</h3>
+      <table class="data">
+        <tr><th style="width:42px">ID</th><th>Issue</th><th style="width:130px">Seen</th></tr>
+        <tr><td><b>M1</b></td><td><b>The trusted-devices database is unencrypted and unauthenticated, in the temp folder.</b> On Linux that folder is shared, and on any system temp cleaners can delete it.</td><td>Possible</td></tr>
+        <tr><td><b>M2</b></td><td><b>Plaintext Ghost Mode copies.</b> A file opened in Ghost Mode is decrypted to a real file so that other apps can open it. MonoLog overwrites it with zeros, flushes it to the drive and deletes it afterwards. That erases it on a hard disk, but not reliably on SSDs, copy-on-write filesystems, snapshots or cloud-synced folders (see <a href="/security/#erasing-files">Erasing files</a>). The temporary files written during clone and re-key hold only ciphertext.</td><td>Observed (by design)</td></tr>
+        <tr><td><b>M3</b></td><td><b>The device keeps advertising "pairable" on the network after Pairing Mode is turned off.</b></td><td>Observed</td></tr>
+        <tr><td><b>M4</b></td><td><b>Network discovery broadcasts the computer's hostname, a stable device identifier and the port</b> to everyone on the network, including public Wi-Fi.</td><td>Observed</td></tr>
+        <tr><td><b>M5</b></td><td><b>The listening port can be taken over or blocked by other software.</b></td><td>Observed (mitigated in GUI)</td></tr>
+        <tr><td><b>M6</b></td><td><b>Before authentication, a peer can make the app allocate up to 16 MB per message.</b> One idle connection can also block legitimate syncs.</td><td>Possible</td></tr>
+        <tr><td><b>M7</b></td><td><b>Network errors print full tracebacks</b> to the console and logs.</td><td>Observed</td></tr>
+        <tr><td><b>M8</b></td><td><b>Encrypted chunks are not bound to their file or position.</b> A trusted but malicious peer could mix them up.</td><td>Possible</td></tr>
+        <tr><td><b>M9</b></td><td><b>No rollback protection.</b> An older copy of a vault can be swapped back in unnoticed.</td><td>Possible</td></tr>
+        <tr><td><b>M10</b></td><td><b>The device's private key in the OS keyring is readable by any program running as the same user.</b></td><td>Possible</td></tr>
+        <tr><td><b>M11</b></td><td><b>A clone can abort because of a console encoding error.</b></td><td>Observed earlier (mitigated in GUI)</td></tr>
+        <tr><td><b>M12</b></td><td><b>Trust is not saved after cloning onto a fresh device.</b></td><td>Observed earlier (mitigated in GUI)</td></tr>
+        <tr><td><b>M13</b></td><td><b>Deleting a file again within a second of restoring it fails, and leaves the vault's two maps out of step.</b> Version timestamps are whole seconds. If one file is deleted, restored and deleted again within the same second, the second delete stops with a database error and the file stays in place. Before the error, the chunk map has already been changed to point the earlier deleted version at the restored copy. Restore copies the same encrypted chunks, so the contents match, but the two maps no longer agree.</td><td>Observed</td></tr>
+      </table>
+      <h3 id="sev-low-36"><span class="tag low">LOW</span> Low (9)</h3>
+      <table class="data">
+        <tr><th style="width:42px">ID</th><th>Issue</th></tr>
+        <tr><td><b>L1</b></td><td><b>The PIN prompt can fall back to the terminal.</b> If the app's PIN prompt fails, the backend asks for the PIN in the terminal instead. A windowed app has no terminal, so this can hang a background thread. The desktop app prevents it.</td></tr>
+        <tr><td><b>L2</b></td><td><b>The device-limit check counts devices per vault,</b> but other checks look at the devices of all vaults.</td></tr>
+        <tr><td><b>L3</b></td><td><b>Compromised devices are not flagged in device lists.</b> The CLI's device lists cannot show which devices are marked compromised.</td></tr>
+        <tr><td><b>L4</b></td><td><b>The 4-digit PIN adds almost no strength.</b> Real protection comes from the master password.</td></tr>
+        <tr><td><b>L5</b></td><td><b>Secrets in memory are wiped only on a best-effort basis.</b> MonoLog zeroes the copies it owns, but not every copy is reachable. See <a href="#memory">Python memory limitations</a>.</td></tr>
+        <tr><td><b>L7</b></td><td><b>The lock file is emptied before the lock is taken.</b></td></tr>
+        <tr><td><b>L8</b></td><td><b>Library versions are not checked.</b> The versions of liboqs on the two paired devices are not compared.</td></tr>
+        <tr><td><b>L9</b></td><td><b>The CLI shows passwords as you type them.</b> It reads the master password and PIN with <code>input()</code>, so they appear on screen and stay in the terminal's scrollback. The desktop app hides them.</td></tr>
+        <tr><td><b>L10</b></td><td><b>Keys are compared in ways that can leak timing.</b> When changing the password or re-keying, the old key is compared with <code>!=</code> (<code>orchestrator/surgeon.py</code>), not in constant time. This is local only. The desktop app checks the password first with <code>hmac.compare_digest</code>.</td></tr>
+      </table>
+      <h3 id="sev-low-49"><span class="tag low">DISTRIBUTION AND SUPPLY CHAIN</span> Distribution and supply chain (4)</h3>
+      <table class="data">
+        <tr><th style="width:42px">ID</th><th>Issue</th></tr>
+        <tr><td><b>D1</b></td><td><b>The installer and the app are not code-signed yet</b> (0.1.0 to 0.1.4). Windows SmartScreen and browsers warn about them. Signing is built into the packaging (<a href="https://github.com/Monologvault/monolog/blob/main/docs/CODE_SIGNING.md">docs/CODE_SIGNING.md</a>) and will be used once the SignPath Foundation certificate is in place. Until then, download only from monologvault.org or this repository's Releases page, and compare the SHA-256 checksum published with each release.</td></tr>
+        <tr><td><b>D2</b></td><td><b>No automatic updates.</b> Each release bundles fixed versions of Python, Qt, OpenSSL (inside <code>cryptography</code>) and liboqs. Their security fixes reach you only when a new MonoLog release is installed.</td></tr>
+        <tr><td><b>D3</b></td><td><b>The bundled liboqs is built locally and cannot yet be traced to its exact source.</b> The 0.1.0 build ships a liboqs that reports version 0.15.0, but the source checkout on the build machine was at 0.14.0. Release builds should compile liboqs from a pinned, verified tag.</td></tr>
+        <tr><td><b>D4</b></td><td><b>A PyPI package confusingly also named <code>oqs</code> exists.</b> It is an unrelated package, and installing it overwrites files of liboqs-python, the real dependency. When running from source, install <code>requirements.txt</code> exactly, and never run <code>pip install oqs</code>.</td></tr>
+      </table>

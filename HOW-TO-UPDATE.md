@@ -164,13 +164,19 @@ published. **Never edit an older version's `security.html` to describe a later f
 in the newer version's file. Copy the previous version's folder as a starting point.
 
 **a. Build the files** in the source repo, `C:\Users\varun\MonoLog_Vault`.
-On Windows (it needs the liboqs source folder):
+On Windows:
 
 ```powershell
 cd C:\Users\varun\MonoLog_Vault
-$env:MONOLOG_LIBOQS_SRC = "C:\path\to\liboqs-0.15.0"
 python packaging\build.py
 ```
+
+The build copies liboqs's license texts into `THIRD_PARTY_NOTICES.md`, so it needs liboqs's source
+folder. It finds it by itself: it starts at the `oqs.dll` that liboqs-python loads and looks in the
+folders above it. That works when `oqs.dll` was built inside the liboqs source tree, as it is here.
+Set `MONOLOG_LIBOQS_SRC` to the source folder only if the DLL lives somewhere else. Either way, the
+source must be the same liboqs version as the DLL: the build stops with "the shipped liboqs is X,
+but the source tree is Y" if they differ.
 
 The results land in `dist\windows\` (the installer `.exe` and the portable `.zip`). A Linux build has
 to be made on Linux, and a macOS build on a Mac. PyInstaller cannot cross-compile.

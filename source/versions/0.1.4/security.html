@@ -1,0 +1,36 @@
+<!--
+version: 0.1.4
+The security limitations of 0.1.4 (Alpha). Keep it describing this version, even after later releases.
+{{issues}} is the known-issues tables, written by `build.py --sync` from this version's SECURITY.md.
+-->
+      <div class="notice red"><b>Not independently security-audited. Don't use it as the only copy of important
+        data.</b> These are the known weaknesses of 0.1.4, and some are serious. Use MonoLog Vault to try the idea,
+        not to protect anything you cannot afford to lose or to have exposed.</div>
+
+      <h3 id="known-issues">Known issues in 0.1.4</h3>
+      <p>These are open. Two issues of 0.1.3 are fixed in 0.1.4 and are not listed here: <b>L6</b> (locking
+        could drop queued vault tasks, and Auto-Sync could start twice) and <b>L11</b> (turning Pairing Mode off did
+        not stop the device announcing it). Every item is described in detail in the
+        <a href="{{gh}}/blob/main/docs/SECURITY_REVIEW.md">security review</a>, and in
+        <a href="{{gh}}/blob/v0.1.4/SECURITY.md">SECURITY.md</a> for this version. <i>Observed</i> means it happened
+        in our tests; <i>Possible</i> means it follows from the design or the code but has not been demonstrated.</p>
+{{issues}}
+
+      <h3 id="memory">Secrets in memory in 0.1.4</h3>
+      <p>MonoLog is written in Python, and Python does not manage memory with secrets in mind. That does not mean
+        nothing can be erased: 0.1.4 wipes what it can reach. This is exactly what that is.</p>
+      <table class="data">
+        <tr><th style="width:190px">Secret</th><th style="width:120px">Wiped?</th><th>Details</th></tr>
+        <tr><td>Master password and PIN</td><td>Partly</td><td>The encoded bytes are zeroed right after key derivation. The Qt text field and the Python string still hold a copy until they are freed.</td></tr>
+        <tr><td>Key-encryption key</td><td>Yes, mostly</td><td>Kept only in a page-locked <code>bytearray</code>, zeroed on lock. The raw bytes it came from are zeroed at once.</td></tr>
+        <tr><td>Data key</td><td>Yes, mostly</td><td>The same as the key-encryption key. Copies inside OpenSSL are cleared by OpenSSL, not by MonoLog.</td></tr>
+        <tr><td>Device identity key</td><td>Partly</td><td>One <code>bytearray</code> copy is wiped; several string and bytes copies are not.</td></tr>
+        <tr><td>Clone and re-key keys</td><td>Yes</td><td>Held in <code>bytearray</code>s and zeroed when done.</td></tr>
+        <tr><td>Decrypted file contents</td><td>Partly</td><td>The final image-preview buffer is wiped; chunks during export, Ghost Mode and sync are not.</td></tr>
+        <tr><td>File names and folders</td><td>No</td><td>Kept in memory while the vault is open.</td></tr>
+      </table>
+      <p>In practice, <b>while MonoLog is open</b>, and for an unpredictable time after a vault is locked, anything
+        able to read its memory (malware running as you, an administrator, a debugger, a memory dump) may find the
+        password, file contents and metadata. Ghost Mode copies are overwritten with zeros, flushed, renamed and
+        deleted, which erases them on a hard disk but not reliably on an SSD. Why, and why some copies stay out of
+        reach, is explained on the <a href="/security/#memory-background">security page</a>.</p>

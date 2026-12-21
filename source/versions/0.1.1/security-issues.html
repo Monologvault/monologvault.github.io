@@ -34,7 +34,7 @@
         <tr><td><b>M12</b></td><td><b>Trust is not saved after cloning onto a fresh device.</b></td></tr>
         <tr><td><b>M13</b></td><td><b>Deleting a file again within a second of restoring it fails, and leaves the vault's two maps out of step.</b> Version timestamps are whole seconds. If one file is deleted, restored and deleted again within the same second, the second delete stops with a database error and the file stays in place. Before the error, the chunk map has already been changed to point the earlier deleted version at the restored copy. Restore copies the same encrypted chunks, so the contents match, but the two maps no longer agree.</td></tr>
       </table>
-      <h3 id="sev-low-36"><span class="tag low">LOW</span> Low (10)</h3>
+      <h3 id="sev-low-36"><span class="tag low">LOW</span> Low (11)</h3>
       <table class="data">
         <tr><th style="width:42px">ID</th><th>Issue</th></tr>
         <tr><td><b>L1</b></td><td><b>The PIN prompt can fall back to the terminal.</b> If the app's PIN prompt fails, the backend asks for the PIN in the terminal instead. A windowed app has no terminal, so this can hang a background thread. The desktop app prevents it.</td></tr>
@@ -47,8 +47,9 @@
         <tr><td><b>L8</b></td><td><b>Library versions are not checked.</b> The versions of liboqs on the two paired devices are not compared.</td></tr>
         <tr><td><b>L9</b></td><td><b>The CLI shows passwords as you type them.</b> It reads the master password and PIN with <code>input()</code>, so they appear on screen and stay in the terminal's scrollback. The desktop app hides them.</td></tr>
         <tr><td><b>L10</b></td><td><b>Keys are compared in ways that can leak timing.</b> When changing the password or re-keying, the old key is compared with <code>!=</code> (<code>orchestrator/surgeon.py</code>), not in constant time. This is local only. The desktop app checks the password first with <code>hmac.compare_digest</code>.</td></tr>
+        <tr><td><b>L11</b></td><td><b>Turning Pairing Mode off doesn’t stop the device announcing it.</b> After Pairing Mode is switched off, the device keeps announcing itself on the local network as ready to pair until the vault locks. Pairing requests are still refused, so no new device can pair, but other devices still list it as pairable. If Pairing Mode was never turned on, locking the vault briefly announces it. <b>Fixed in 0.1.4.</b></td></tr>
       </table>
-      <h3 id="sev-low-50"><span class="tag low">DISTRIBUTION AND SUPPLY CHAIN</span> Distribution and supply chain (4)</h3>
+      <h3 id="sev-low-51"><span class="tag low">DISTRIBUTION AND SUPPLY CHAIN</span> Distribution and supply chain (4)</h3>
       <table class="data">
         <tr><th style="width:42px">ID</th><th>Issue</th></tr>
         <tr><td><b>D1</b></td><td><b>The installer and the app are not code-signed yet</b> (0.1.0 and 0.1.1). Windows SmartScreen and browsers warn about them. Signing is built into the packaging (<a href="https://github.com/Monologvault/monolog/blob/main/docs/CODE_SIGNING.md">docs/CODE_SIGNING.md</a>) and will be used once the SignPath Foundation certificate is in place. Until then, download only from monologvault.org or this repository's Releases page, and compare the SHA-256 checksum published with each release.</td></tr>

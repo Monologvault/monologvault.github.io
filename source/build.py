@@ -37,6 +37,20 @@ SOURCE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(SOURCE)
 VERSIONS = os.path.join(SOURCE, "versions")
 GH = "https://github.com/Monologvault/monolog"
+# GoatCounter site code: "monolog" for https://monolog.goatcounter.com. Empty = no counter.
+# The privacy wording follows it, so the site never claims more or less than it does.
+GOATCOUNTER = ""
+PRIVACY = {   # {{site_privacy}} (footer), {{site_privacy_about}}, {{site_privacy_signing}}
+    True: ("This site counts page visits with <a href=\"/about/#privacy\">GoatCounter</a>, which sets no cookies.",
+           "<b>This website counts page visits</b> with <a href=\"https://www.goatcounter.com/\">GoatCounter</a>.\n"
+           "          It sets no cookies and does not store your IP address. For each visit it records the page, the\n"
+           "          site you came from, your browser and operating system, your screen size and your country. The\n"
+           "          app itself is not affected: it sends nothing to this website.",
+           "This website counts page\n        visits with GoatCounter, without cookies (<a href=\"/about/#privacy\">details</a>)."),
+    False: ("This site uses no cookies, analytics or trackers.",
+            "This website uses no cookies, analytics or trackers.",
+            "This website uses no cookies,\n        analytics or trackers."),
+}
 BLOB = GH + "/blob/main/"
 GITHUB_FILE_LIMIT = 100 * 1024 * 1024      # GitHub rejects any single file above this
 
@@ -402,7 +416,7 @@ FOOTER = f"""<footer class="site-foot">
   </div>
   <div class="wrap legal">Copyright &copy; 2026 Varun Panicker. MonoLog Vault is free software under the
     <a href="/license/">GNU AGPL-3.0-or-later</a>.
-    This site uses no cookies, analytics or trackers.</div>
+    {{{{site_privacy}}}}</div>
 </footer>"""
 
 
@@ -441,6 +455,8 @@ def render_page(rel, meta, body, ctx):
                 f'<div class="wrap body{" has-side" if sidebar else ""}">\n{side}'
                 f'    <article class="content">\n{body.strip(chr(10))}\n    </article>\n</div>')
 
+    counter = (f'\n  <script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" '
+               f'async src="https://gc.zgo.at/count.js"></script>' if GOATCOUNTER else "")
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -458,7 +474,7 @@ def render_page(rel, meta, body, ctx):
   <meta property="og:image:height" content="512">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css">{counter}
 </head>
 <body class="page-{key or 'other'}">
 <a class="skip" href="#content">Skip to content</a>
@@ -547,7 +563,7 @@ def write_security_issues(text, version):
             continue
         block = text.split(f"### {title}", 1)[1].split("\n### ", 1)[0].split("\n## ", 1)[0]
         lines = [l for l in block.splitlines() if re.match(r"\| [CHMLD]\d+ \|", l)]
-        has_seen = any(l.count("|") >= 5 for l in lines)
+        has_seen = any(l.count("|") >= 4 for l in lines)   # "| M1 | issue | Observed |" has 4
         out.append(f'      <h3 id="sev-{cls}-{len(out)}"><span class="tag {cls}">{title.upper()}</span> {title} ({len(lines)})</h3>')
         out.append('      <table class="data">')
         out.append('        <tr><th style="width:42px">ID</th><th>Issue</th>'
@@ -680,6 +696,9 @@ def build():
         "news_latest": news_latest(news),
         "security_versions": security_versions(releases),
         "news_all": news_all(news),
+        "site_privacy": PRIVACY[bool(GOATCOUNTER)][0],
+        "site_privacy_about": PRIVACY[bool(GOATCOUNTER)][1],
+        "site_privacy_signing": PRIVACY[bool(GOATCOUNTER)][2],
     }
     for key in platforms:
         ctx[f"downloads:{key}"] = downloads_block(platforms, releases, key)
