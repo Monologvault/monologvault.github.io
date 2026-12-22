@@ -33,7 +33,7 @@
       <a href="/contact/">Contact</a>
     </nav>
     <a class="release-chip" href="/downloads/" title="Latest release">
-      <span class="dot"></span>0.1.3 (Alpha) <span class="sep">&middot;</span> 20 Dec 2026</a>
+      <span class="dot"></span>0.1.4 (Alpha) <span class="sep">&middot;</span> 22 Dec 2026</a>
   </div>
 </header>
 <main id="content">
@@ -46,6 +46,17 @@
 <div class="wrap body">
     <article class="content">
       <p>Releases, fixes and project updates, newest first.</p>
+      <article class="post" id="release-0-1-4">
+        <header><time datetime="2026-12-22">22 December 2026</time><h2><a href="#release-0-1-4">MonoLog Vault 0.1.4 (Alpha): near-instant sync</a></h2></header>
+        <p><a href="/releases/0.1.4/">MonoLog Vault 0.1.4 (Alpha)</a> is out for Windows. Auto-Sync no longer works in
+          cycles of 15 seconds or more: a change reaches your other devices about a second after you make it, a device
+          that comes onto the network is synced straight away, and when nothing has changed no connection is made at all.</p>
+        <p>Locking a vault now finishes any changes still waiting to be written, and Auto-Sync no longer starts twice.
+          Two low-severity security issues are fixed, including <b>L11</b>: turning Pairing Mode off did not stop the
+          device announcing that it was ready to pair.</p>
+        <p>0.1.4 pairs and syncs with 0.1.1, 0.1.2 and 0.1.3. When you upgrade, pair your devices again afterwards
+          (<a href="/releases/0.1.4/">details</a>).</p>
+      </article>
       <article class="post" id="vulnerability-m13">
         <header><time datetime="2026-12-20">20 December 2026</time><h2><a href="#vulnerability-m13">New vulnerability found: M13 (medium), in every release so far</a></h2></header>
         <p>While testing 0.1.3 we found a new issue, <b>M13</b>, rated <span class="tag med">MEDIUM</span>. It is present in
@@ -149,7 +160,7 @@
     <div class="foot-brand">
       <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt=""><span>MonoLog Vault</span></a>
       <p>Your files, on your devices, encrypted. No server. No account.</p>
-      <p class="foot-release">Latest: <a href="/downloads/">0.1.3 (Alpha)</a> &middot; 20 December 2026</p>
+      <p class="foot-release">Latest: <a href="/downloads/">0.1.4 (Alpha)</a> &middot; 22 December 2026</p>
     </div>
     <div><h4>About</h4><ul>
       <li><a href="/about/">What it is</a></li>

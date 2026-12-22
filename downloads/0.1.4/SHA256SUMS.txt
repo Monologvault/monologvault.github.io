@@ -1,0 +1,2 @@
+918587bc7968a8d6ec5870fe4c6533aeef88be56059c891e6c45a74396a42102  MonoLog-windows.zip
+29589bdcecb778fdcdb10f8e988ca8f061d45f7af320f086330fb0bbed2faf95  MonoLog-Setup-0.1.4-alpha.exe
