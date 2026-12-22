@@ -39,7 +39,7 @@ VERSIONS = os.path.join(SOURCE, "versions")
 GH = "https://github.com/Monologvault/monolog"
 # GoatCounter site code: "monolog" for https://monolog.goatcounter.com. Empty = no counter.
 # The privacy wording follows it, so the site never claims more or less than it does.
-GOATCOUNTER = ""
+GOATCOUNTER = "monologvault"
 PRIVACY = {   # {{site_privacy}} (footer), {{site_privacy_about}}, {{site_privacy_signing}}
     True: ("This site counts page visits with <a href=\"/about/#privacy\">GoatCounter</a>, which sets no cookies.",
            "<b>This website counts page visits</b> with <a href=\"https://www.goatcounter.com/\">GoatCounter</a>.\n"
