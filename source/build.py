@@ -382,7 +382,7 @@ FOOTER = f"""<footer class="site-foot">
     <div class="foot-brand">
       <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt=""><span>MonoLog Vault</span></a>
       <p>Your files, on your devices, encrypted. No server. No account.</p>
-      <p class="foot-release">Latest: <a href="/downloads/">{{{{latest_label}}}}</a> &middot; {{{{latest_date}}}}</p>
+      <p class="foot-release">Latest: <a href="/downloads/">{{{{latest_label}}}}</a></p>
     </div>
     <div><h4>About</h4><ul>
       <li><a href="/about/">What it is</a></li>
