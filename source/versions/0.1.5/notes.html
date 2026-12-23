@@ -1,0 +1,33 @@
+<!--
+version: 0.1.5
+The release notes of 0.1.5 (Alpha). Use <h3> and below: the page puts this under "Release notes".
+-->
+      <p>A cleaner start. Released 23 December 2026. 0.1.5 pairs and syncs with 0.1.1 to 0.1.4, and opens their
+        vaults unchanged.</p>
+
+      <h3>Fixes</h3>
+      <ul>
+        <li><b>Small windows no longer flash by when MonoLog starts.</b> Parts of the main window were shown for a
+          moment as windows of their own before they were placed inside it. Some dialogs did the same when they
+          opened. Present in 0.1.3 and 0.1.4.</li>
+        <li><b>MonoLog no longer starts other programs to look up your Windows version and device model.</b> It ran a
+          hidden command prompt at launch and PowerShell when a vault was unlocked. It now asks Windows directly.
+          Your device name and model look the same to your other devices.</li>
+      </ul>
+
+      <h3>License</h3>
+      <p>MonoLog Vault is available only under the GNU AGPL-3.0-or-later. The offer of a separate commercial license
+        has been removed. What the AGPL lets you do has not changed.</p>
+
+      <h3>Upgrading from an earlier release</h3>
+      <p>Run the new installer. Setup sees the installed copy and offers to uninstall it first. Choose
+        <b>Uninstall</b>, then run the new installer again. Your vaults and their sync ledgers are kept and open in
+        0.1.5 unchanged. <b>Device keys and the list of trusted devices go with the old version, so pair your devices
+        again afterwards.</b> The app settings go too, so zoom, theme and ribbon layout return to their defaults.</p>
+
+      <h3>Security</h3>
+      <p>The known security issues are unchanged from 0.1.4. See <a href="#security">this version's security
+        limitations</a>.</p>
+      <p class="small">The same notes are in
+        <a href="{{gh}}/blob/main/docs/release-notes/0.1.5-alpha.md">docs/release-notes/0.1.5-alpha.md</a>, and
+        every change is in the <a href="{{gh}}/blob/main/CHANGELOG.md">changelog</a>.</p>

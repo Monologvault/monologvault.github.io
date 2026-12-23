@@ -181,7 +181,10 @@ but the source tree is Y" if they differ.
 The results land in `dist\windows\` (the installer `.exe` and the portable `.zip`). A Linux build has
 to be made on Linux, and a macOS build on a Mac. PyInstaller cannot cross-compile.
 
-**b. Copy the files into the site,** into a folder named after the version:
+**b. Check that the files are in the site.** A full build copies them here by itself, with
+`SHA256SUMS.txt`, into a folder named after the version. (It does so when this repository sits next to
+`MonoLog_Vault`, or where `MONOLOG_SITE` points; `--no-site` turns it off.) It never replaces a file of a
+version that is already in `releases.json`.
 
 ```
 monologvault-site\downloads\0.2.0\MonoLog-Setup-0.2.0-alpha.exe
