@@ -1,0 +1,16 @@
+{
+ "product": "MonoLog",
+ "version": "0.1.6",
+ "channel": "Alpha",
+ "protocol": 1,
+ "summary": "Upgrade without pairing again, and optional update checks.",
+ "notes_url": "https://monologvault.org/releases/0.1.6/",
+ "files": {
+  "windows": {
+   "name": "MonoLog-Setup-0.1.6-alpha.exe",
+   "url": "https://monologvault.org/downloads/0.1.6/MonoLog-Setup-0.1.6-alpha.exe",
+   "size": 30822621,
+   "sha256": "9d35e7c3e5628541ac490cca2447b4b7d059e6ed70aef977379be34066d996bb"
+  }
+ }
+}
