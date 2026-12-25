@@ -1,0 +1,56 @@
+<!--
+version: 0.1.6
+The release notes of 0.1.6 (Alpha). Use <h3> and below: the page puts this under "Release notes".
+-->
+      <p>Easier updating, because the next releases will change how devices sync. Released 25 December 2026. 0.1.6
+        pairs and syncs with 0.1.1 to 0.1.5, and opens their vaults unchanged.</p>
+
+      <h3>New</h3>
+      <ul>
+        <li><b>Upgrade in place.</b> Setup now offers <b>Upgrade</b> when an older version is installed. Your vaults,
+          device identity, trusted devices and settings are kept, so your devices stay paired. This also works when
+          upgrading from 0.1.5 and older.</li>
+        <li><b>MonoLog can tell you about new versions, if you want.</b> The first time it starts, it asks whether it
+          may look for updates once a day. If you say no, it never does. An update is only accepted if it is signed
+          with the MonoLog release key, it is only downloaded when you say so, and its installer only starts after its
+          checksum has been verified. You can change your answer, or check at once, in <b>Settings &rarr; General</b>.</li>
+        <li><b>Devices say which version they run.</b> If two devices can't sync because one needs an update, MonoLog
+          says which one, instead of failing halfway. Devices with 0.1.x all sync with each other.</li>
+        <li><b>A vault remembers which version last opened it.</b> <b>File &rarr; Vault Properties</b> shows it. Vaults
+          from older versions always open in newer ones, and 0.1.0 to 0.1.5 still open vaults saved by 0.1.6.</li>
+        <li><b>A vault in a newer format is recognised.</b> If a later release ever has to change the format, 0.1.6 says
+          so and leaves the vault as it is, instead of reporting a wrong password.</li>
+      </ul>
+
+      <h3>Changed</h3>
+      <ul>
+        <li><b>Uninstalling asks before it removes your device identity,</b> trusted devices and settings. Until now they
+          were always removed. The default is to keep them.</li>
+        <li>Setup no longer installs an older version over a newer one.</li>
+        <li>The command-line app can now repair a vault after an interrupted write, as the desktop app does.</li>
+      </ul>
+
+      <h3>Fixes</h3>
+      <ul>
+        <li>If reading a vault's file list from disk failed, locking the vault afterwards could save an empty list over
+          the real one.</li>
+        <li>Creating a vault in the command-line app and then changing its password failed.</li>
+        <li>A device cloned from in the command-line app was not remembered as trusted (M12).</li>
+        <li>The command-line app reported success after some operations that had failed.</li>
+        <li>The desktop app now says when a file or folder could not be added, moved, copied or saved, and why.</li>
+        <li>Restoring an older version of a file that still exists could fail with an internal error.</li>
+        <li>Deleting a file again within a second of restoring it failed and left the vault's records out of step (M13).</li>
+      </ul>
+
+      <h3>Upgrading from an earlier release</h3>
+      <p>Run the new installer and choose <b>Upgrade</b>. Close MonoLog first, or let Setup close it: it saves your work
+        and locks the vault. You don't need to pair your devices again.</p>
+
+      <h3>Security</h3>
+      <p>0.1.6 fixes two medium-severity issues, <b>M12</b> and <b>M13</b> (see Fixes). It does not fix the serious ones
+        in pairing and remote wipe; 0.2.0 will. Two of those, <b>C1</b> and <b>C2</b>, are now listed as
+        <i>Observed</i>, because we have reproduced them in a test. They are present in every release so far. See
+        <a href="#security">this version's security limitations</a>.</p>
+      <p class="small">The same notes are in
+        <a href="{{gh}}/blob/main/docs/release-notes/0.1.6-alpha.md">docs/release-notes/0.1.6-alpha.md</a>, and
+        every change is in the <a href="{{gh}}/blob/main/CHANGELOG.md">changelog</a>.</p>

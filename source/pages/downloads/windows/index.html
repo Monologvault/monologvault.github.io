@@ -29,9 +29,9 @@ sidebar: downloads
         <li>Read and accept the <a href="/license/#release-terms">Alpha Release Terms</a> and the
           <a href="/license/">license</a>.</li>
         <li>The app is installed in <code>%LOCALAPPDATA%\Programs\MonoLog</code> with a Start menu entry.</li>
-        <li>If MonoLog is <b>already installed</b>, Setup does not install over it. It offers three choices:
-          <b>Close</b> (leave it as it is), <b>Uninstall</b>, or <b>Report a problem</b> (opens the
-          <a href="/contact/#report">contact page</a>; in 0.1.0 it started an email instead).</li>
+        <li>If MonoLog is <b>already installed</b>, Setup offers <b>Upgrade</b> (or <b>Reinstall</b>, if it is the same
+          version), <b>Uninstall</b>, <b>Report a problem</b> (opens the <a href="/contact/#report">contact page</a>)
+          and <b>Close</b>. It never replaces a newer version with an older one.</li>
         <li>The first time it starts, allow it through Windows Firewall on <b>private networks</b>
           if you want to sync between devices.</li>
       </ol>
@@ -49,19 +49,21 @@ sidebar: downloads
 
       <h2>Upgrading and uninstalling</h2>
       <p>To uninstall, use <b>Settings &rarr; Apps &rarr; Installed apps &rarr; MonoLog</b>, or run the
-        installer and choose <b>Uninstall</b>. To upgrade, uninstall first, then run the new installer.</p>
+        installer and choose <b>Uninstall</b>. To upgrade, run the new installer and choose <b>Upgrade</b>: everything
+        is kept and your devices stay paired. Don't uninstall 0.1.5 or older first, because that removes the device
+        identity.</p>
       <table class="data">
-        <tr><th style="width:50%">Uninstalling keeps</th><th>Uninstalling removes</th></tr>
+        <tr><th style="width:50%">Uninstalling 0.1.6 always keeps</th><th>Uninstalling 0.1.6 removes</th></tr>
         <tr><td><ul style="margin:0">
             <li>your vaults (<code>.scaf</code>), wherever they are;</li>
             <li>their sync ledgers;</li>
             <li>crash-recovery backups next to a vault (<code>.ahs</code>, <code>.als</code>, <code>.ams</code>),
-              which only exist after an interrupted write.</li></ul></td>
+              which only exist after an interrupted write.</li></ul>
+            <p>Unless you choose to remove them, it also keeps this device's identity key, the list of trusted
+              devices, the settings, the log and the Home page's list of vaults. Without the identity key, devices
+              must <b>pair again</b> after a reinstall.</p></td>
           <td><ul style="margin:0">
             <li>the program;</li>
-            <li>this device's identity key, so devices must <b>pair again</b> after a reinstall;</li>
-            <li>the list of trusted devices;</li>
-            <li>settings, the log and the Home page's list of vaults;</li>
             <li>leftover Ghost Mode temp files (overwritten first) and lock files.</li></ul></td></tr>
       </table>
 

@@ -39,15 +39,18 @@ sidebar: none
       </table>
 
       <h2 id="privacy">Privacy</h2>
-      <p>MonoLog Vault has no accounts, telemetry, analytics or update checks, and it does not contact any server
-        run by this project. It uses the network only for this:</p>
+      <p>MonoLog Vault has no accounts, telemetry or analytics. It uses the network only for this:</p>
       <ul>
         <li><b>Finding your devices on the local network.</b> While a vault is open, MonoLog announces itself on the
           local network so your other devices can find it. The announcement includes the computer's name, a device
-          identifier and a network port, and anyone on the same network can see it
+          identifier, a network port and the MonoLog version, and anyone on the same network can see it
           (<a href="/security/#known-issues">known issue M4</a>).</li>
         <li><b>Pairing, cloning and syncing</b> with devices you paired yourself. Vault data travels only between those
           devices, encrypted.</li>
+        <li><b>Looking for updates, only if you agree.</b> The app asks the first time it starts, and you can change
+          your answer in Settings. If you agree, it asks monologvault.org once a day whether there is a newer version.
+          The request contains nothing about you, your vaults or your computer; the server, hosted by GitHub, sees your
+          IP address.</li>
       </ul>
       <p>The bundled third-party components do not contact the internet on their own. {{site_privacy_signing}}</p>
 

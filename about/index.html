@@ -34,7 +34,7 @@
       <a href="/contact/">Contact</a>
     </nav>
     <a class="release-chip" href="/downloads/" title="Latest release">
-      <span class="dot"></span>0.1.5 (Alpha) <span class="sep">&middot;</span> 23 Dec 2026</a>
+      <span class="dot"></span>0.1.6 (Alpha) <span class="sep">&middot;</span> 25 Dec 2026</a>
   </div>
 </header>
 <main id="content">
@@ -120,15 +120,19 @@
 
       <h2 id="privacy">Privacy</h2>
       <ul>
-        <li>The app contains <b>no telemetry and no analytics</b>, and it makes no internet connections.</li>
-        <li>On the local network it announces the computer's hostname, a device identifier and the port
-          it listens on (via mDNS), so that your other devices can find it. Anyone on the same network
+        <li>The app contains <b>no telemetry and no analytics</b>, and it makes no internet
+          connections unless you agree to the update check (0.1.6 and later). If you do, it asks monologvault.org
+          once a day whether there is a newer version. The request contains nothing about you, your vaults or your
+          computer; like any website, the server, hosted by GitHub, sees your IP address. You can turn it off in
+          <b>Settings &rarr; General</b>.</li>
+        <li>On the local network it announces the computer's hostname, a device identifier, the port
+          it listens on and, since 0.1.6, its version (via mDNS), so that your other devices can find it. Anyone on the same network
           can see that announcement.</li>
         <li>When two devices pair, they exchange device names and models.</li>
         <li><b>This website counts page visits</b> with <a href="https://www.goatcounter.com/">GoatCounter</a>.
           It sets no cookies and does not store your IP address. For each visit it records the page, the
           site you came from, your browser and operating system, your screen size and your country. The
-          app itself is not affected: it sends nothing to this website.</li>
+          app itself is not counted.</li>
       </ul>
 
       <h2 id="built-with">Built with</h2>
@@ -147,7 +151,7 @@
         <a href="https://github.com/Monologvault/monolog/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
 
       <h2 id="status">Project status</h2>
-      <p>MonoLog Vault is in <b>alpha releases</b>; the latest is 0.1.5 (Alpha)
+      <p>MonoLog Vault is in <b>alpha releases</b>; the latest is 0.1.6 (Alpha)
         (<a href="/releases/">all releases</a>). It is free software under the GNU AGPL, written and maintained by
         Varun Panicker.
         It works end to end, but it has open security issues and rough edges. Work still to be done
@@ -180,7 +184,7 @@
     <div class="foot-brand">
       <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt=""><span>MonoLog Vault</span></a>
       <p>Your files, on your devices, encrypted. No server. No account.</p>
-      <p class="foot-release">Latest: <a href="/downloads/">0.1.5 (Alpha)</a></p>
+      <p class="foot-release">Latest: <a href="/downloads/">0.1.6 (Alpha)</a></p>
     </div>
     <div><h4>About</h4><ul>
       <li><a href="/about/">What it is</a></li>

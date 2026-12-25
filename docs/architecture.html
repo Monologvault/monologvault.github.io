@@ -34,7 +34,7 @@
       <a href="/contact/">Contact</a>
     </nav>
     <a class="release-chip" href="/downloads/" title="Latest release">
-      <span class="dot"></span>0.1.5 (Alpha) <span class="sep">&middot;</span> 23 Dec 2026</a>
+      <span class="dot"></span>0.1.6 (Alpha) <span class="sep">&middot;</span> 25 Dec 2026</a>
   </div>
 </header>
 <main id="content">
@@ -85,10 +85,10 @@
         <tr><td><code>0 &ndash; 22</code></td><td>0: Header</td><td><code>"SCAF"</code> magic, format version (major, minor, patch), 16-byte key-derivation salt</td></tr>
         <tr><td><code>23 &ndash; 82</code></td><td>1: Lockbox</td><td>12-byte IV + 48-byte AES-GCM wrapped data key (DEK)</td></tr>
         <tr><td><code>83 &ndash; 126</code></td><td>2: Pointer</td><td>Encrypted (offset, length) of the metadata map</td></tr>
-        <tr><td><code>127 &ndash; end</code></td><td>3: Stream</td><td>Encrypted file chunks, then the encrypted metadata map</td></tr>
+        <tr><td><code>127 &ndash; end</code></td><td>3: Stream</td><td>Encrypted file chunks, then the encrypted metadata map and, since 0.1.6, a 44-byte version note</td></tr>
       </table>
       <p>Files are split into 2 MiB chunks, each encrypted with AES-256-GCM under a fresh random 96-bit IV
-        and appended to Zone 3. Nothing in Zone 3 is overwritten in place; defragmenting rewrites the
+        and appended to Zone 3. Your data in Zone 3 is never overwritten in place; defragmenting rewrites the
         whole file without the data that is no longer needed.</p>
       <p>Before Zones 0, 1 or 2 are rewritten, the old bytes are saved to sidecar files
         (<code>.ahs</code>, <code>.als</code>, <code>.ams</code>) next to the vault and removed after the
@@ -190,7 +190,7 @@
     <div class="foot-brand">
       <a class="brand" href="/"><img src="/assets/logo-64.png" width="36" height="36" alt=""><span>MonoLog Vault</span></a>
       <p>Your files, on your devices, encrypted. No server. No account.</p>
-      <p class="foot-release">Latest: <a href="/downloads/">0.1.5 (Alpha)</a></p>
+      <p class="foot-release">Latest: <a href="/downloads/">0.1.6 (Alpha)</a></p>
     </div>
     <div><h4>About</h4><ul>
       <li><a href="/about/">What it is</a></li>

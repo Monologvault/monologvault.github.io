@@ -79,9 +79,13 @@ sidebar: none
 
       <h2 id="privacy">Privacy</h2>
       <ul>
-        <li>The app contains <b>no telemetry and no analytics</b>, and it makes no internet connections.</li>
-        <li>On the local network it announces the computer's hostname, a device identifier and the port
-          it listens on (via mDNS), so that your other devices can find it. Anyone on the same network
+        <li>The app contains <b>no telemetry and no analytics</b>, and it makes no internet
+          connections unless you agree to the update check (0.1.6 and later). If you do, it asks monologvault.org
+          once a day whether there is a newer version. The request contains nothing about you, your vaults or your
+          computer; like any website, the server, hosted by GitHub, sees your IP address. You can turn it off in
+          <b>Settings &rarr; General</b>.</li>
+        <li>On the local network it announces the computer's hostname, a device identifier, the port
+          it listens on and, since 0.1.6, its version (via mDNS), so that your other devices can find it. Anyone on the same network
           can see that announcement.</li>
         <li>When two devices pair, they exchange device names and models.</li>
         <li>{{site_privacy_about}}</li>

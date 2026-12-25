@@ -195,6 +195,16 @@ monologvault-site\downloads\0.2.0\MonoLog-linux-x86_64.tar.gz
 Never replace files inside an existing version folder unless you are fixing that release. People's
 checksums would stop matching. If you do, say so in a news item (as the 17 December update did).
 
+**b2. Sign the update information.** Installed copies (0.1.6 and later) only hear of a release through
+`latest.json` and `latest.json.sig` in this folder. In the source repo, still at the released version:
+
+```powershell
+python packaging\release.py sign "<your key file>" --summary "One or two sentences about the release."
+```
+
+It writes both files here. Publish them together with the downloads, and never edit `latest.json` by hand:
+the signature would no longer match, and every copy would ignore it.
+
 **c. Add the release to `source/releases.json`,** at the top of the `"releases"` list:
 
 ```json

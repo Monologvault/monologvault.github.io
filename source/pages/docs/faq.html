@@ -14,9 +14,14 @@ sidebar: docs
       <h3>Does it sync over the internet?</h3>
       <p>No. Devices sync only when they are on the same local network. There is no server.</p>
       <h3>Does it send any data to you?</h3>
-      <p>No. The app has no telemetry and makes no internet connections. On your local network it
-        announces your computer's hostname, a device identifier and its port, so that your devices can
-        find each other.</p>
+      <p>No. The app has no telemetry. It makes no internet connections unless you agree to the update check, which
+        sends nothing about you, your vaults or your computer (<a href="/about/#privacy">details</a>). On your local
+        network it announces your computer's hostname, a device identifier, its port and its version, so that your
+        devices can find each other.</p>
+      <h3>Does it update itself?</h3>
+      <p>Not by itself. Since 0.1.6 the desktop app can look for a new version once a day, if you agree. It downloads
+        and starts the installer only when you tell it to, after checking the release signature and the checksum.
+        Older versions don't check: <a href="/downloads/">download</a> the new installer yourself.</p>
       <h3>Why does Windows say "Windows protected your PC"?</h3>
       <p>The installer is not code-signed yet, so Windows does not know the publisher. Check the file's
         <a href="/downloads/#verify">checksum</a>, then click <b>More info &rarr; Run anyway</b>.</p>
@@ -39,15 +44,20 @@ sidebar: docs
       <h3>How many devices can share a vault?</h3>
       <p>Up to 5.</p>
       <h3>Does uninstalling delete my vaults?</h3>
-      <p>No. Your vaults and their sync ledgers stay. Everything else MonoLog keeps on the computer is
-        removed, including the device key and the list of trusted devices, so pair your devices again after
-        reinstalling.</p>
+      <p>No. Your vaults and their sync ledgers stay. Since 0.1.6, Setup asks whether to also remove the device key,
+        the list of trusted devices and the settings; it keeps them unless you say yes. Uninstalling 0.1.5 or older
+        always removes them, so upgrade it with the 0.1.6 installer instead of uninstalling it first.</p>
+      <h3>Will a new version open my old vaults?</h3>
+      <p>Yes. A newer MonoLog always opens vaults made by an older one. The other way round works as long as the vault
+        format has not changed: 0.1.0 to 0.1.6 all open each other's vaults.</p>
       <h3>Can I move a vault with a USB drive?</h3>
       <p>Yes. Copy the <code>.scaf</code> file and open it on the other computer. MonoLog rebuilds that
         computer's sync ledger for it automatically.</p>
       <h3>The installer says MonoLog is already installed.</h3>
-      <p>Setup does not install over an existing copy. Choose <b>Uninstall</b> to remove it (your vaults are
-        kept) and then run the installer again, <b>Close</b> to leave it, or <b>Report a problem</b> to email us.</p>
+      <p>Choose <b>Upgrade</b> (or <b>Reinstall</b>, if it is the same version): your vaults, device identity, trusted
+        devices and settings are kept. <b>Uninstall</b> removes MonoLog, <b>Close</b> leaves it as it is, and
+        <b>Report a problem</b> opens the <a href="/contact/#report">contact page</a>. Installers before 0.1.6 can't
+        upgrade; use the newest one.</p>
       <h3>Can I contribute?</h3>
       <p>Pull requests are not accepted yet. Bug reports and testing are welcome on
         <a href="https://github.com/Monologvault/monolog/issues">GitHub</a>; security problems should be <a href="/security/#reporting">reported privately</a>.</p>

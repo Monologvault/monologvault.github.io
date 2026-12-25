@@ -45,7 +45,7 @@ PRIVACY = {   # {{site_privacy}} (footer), {{site_privacy_about}}, {{site_privac
            "<b>This website counts page visits</b> with <a href=\"https://www.goatcounter.com/\">GoatCounter</a>.\n"
            "          It sets no cookies and does not store your IP address. For each visit it records the page, the\n"
            "          site you came from, your browser and operating system, your screen size and your country. The\n"
-           "          app itself is not affected: it sends nothing to this website.",
+           "          app itself is not counted.",
            "This website counts page\n        visits with GoatCounter, without cookies (<a href=\"/about/#privacy\">details</a>)."),
     False: ("This site uses no cookies, analytics or trackers.",
             "This website uses no cookies, analytics or trackers.",

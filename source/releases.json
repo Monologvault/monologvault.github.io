@@ -49,6 +49,33 @@
   },
   "releases": [
     {
+      "version": "0.1.6",
+      "label": "0.1.6 (Alpha)",
+      "date": "2026-12-25",
+      "checksums": "SHA256SUMS.txt",
+      "files": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "name": "Windows installer (64-bit)",
+          "file": "MonoLog-Setup-0.1.6-alpha.exe",
+          "kind": "installer",
+          "description": "Recommended. Installs for your account only, no administrator rights needed."
+        },
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "name": "Windows portable zip (64-bit)",
+          "file": "MonoLog-windows.zip",
+          "kind": "portable",
+          "description": "The same app, nothing to install: unzip and run <code>MonoLog.exe</code>."
+        }
+      ],
+      "unavailable": {
+        "windows/arm64": "Windows 11 on ARM can run x64 apps under emulation, so the 64-bit installer may work, but it has not been tested."
+      }
+    },
+    {
       "version": "0.1.5",
       "label": "0.1.5 (Alpha)",
       "date": "2026-12-23",
